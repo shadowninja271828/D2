@@ -24,13 +24,22 @@ export function getDefaultDishImage(category) {
   return CATEGORY_IMAGES[category] || CATEGORY_IMAGES['Main Course']
 }
 
+const withBase = (path) => {
+  const prefix =
+    typeof window !== 'undefined' &&
+    window.location.hostname.endsWith('github.io')
+      ? '/D2/'
+      : '/'
+  return `${prefix}${String(path).replace(/^\//, '')}`
+}
+
 export const restaurantConfig = {
   business: {
     name: 'Zarvera Restaurant',
     subtitle: 'Fine Family Dining • Tarkeshwar',
     tagline: 'Fine Family Dining • Tarkeshwar',
     city: 'Tarkeshwar',
-    logoUrl: '/zarvera-mark.svg',
+    logoUrl: withBase('zarvera-mark.svg'),
     address: '1st Floor, New Busstand, Saradapally, Tarkeshwar, West Bengal 712410',
     fullAddress:
       '1st Floor, New Busstand, Saradapally, Tarkeshwar, West Bengal 712410',

@@ -134,11 +134,13 @@ function AppShell() {
 }
 
 export default function App() {
+  const basename = window.location.hostname.endsWith('github.io') ? '/D2' : '/'
+
   return (
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
         <CafeProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={basename}>
             <AppShell />
           </BrowserRouter>
         </CafeProvider>

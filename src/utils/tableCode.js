@@ -100,5 +100,6 @@ export function decodeTableCode(input) {
 export function buildTableQrUrl(tableNumber) {
   const code = encodeTableCode(tableNumber)
   if (!code || typeof window === 'undefined') return ''
-  return `${window.location.origin}/?tc=${code}`
+  const pathPrefix = window.location.hostname.endsWith('github.io') ? '/D2/' : '/'
+  return `${window.location.origin}${pathPrefix}?tc=${code}`
 }
