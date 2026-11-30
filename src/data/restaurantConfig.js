@@ -4,8 +4,14 @@
  * and menu items right here for effortless client customization.
  */
 
-const withBase = (path) =>
-  `${import.meta.env.BASE_URL}${String(path).replace(/^\//, '')}`
+const withBase = (path) => {
+  const prefix =
+    typeof window !== 'undefined' &&
+    window.location.hostname.endsWith('github.io')
+      ? '/D2/'
+      : '/'
+  return `${prefix}${String(path).replace(/^\//, '')}`
+}
 
 // Compressed external image URLs (Firebase free-tier bandwidth safe)
 const CATEGORY_IMAGES = {
