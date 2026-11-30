@@ -267,6 +267,10 @@ export function CafeProvider({ children }) {
     })
   }
 
+  const clearCart = () => {
+    setCart({})
+  }
+
   const addPromoToCart = () => {
     const label =
       String(config.specialOffer.itemName || '').trim() ||
@@ -332,6 +336,7 @@ export function CafeProvider({ children }) {
       totalPrice,
       incrementItem,
       decrementItem,
+      clearCart,
       addPromoToCart,
       promoCartQty: cart[PROMO_ITEM_ID] || 0,
       updateWhatsappNumber,
