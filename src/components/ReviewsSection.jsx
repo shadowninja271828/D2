@@ -29,7 +29,7 @@ function StarRow({ count = 5, size = 'sm' }) {
   const cls = size === 'lg' ? 'h-5 w-5' : 'h-3.5 w-3.5'
   return (
     <div
-      className="inline-flex items-center gap-0.5 text-[#C48B28]"
+      className="inline-flex items-center gap-0.5 text-[#D4AF37]"
       aria-label={`${count} out of 5 stars`}
     >
       {Array.from({ length: 5 }).map((_, idx) => (
@@ -50,27 +50,27 @@ export function ReviewsSection() {
   return (
     <section
       id="reviews"
-      className="bg-[#FBF8F3] py-12 transition-colors duration-200 dark:bg-[#171311] md:py-20"
+      className="bg-[#FBF8F3] py-12 transition-colors duration-200 dark:bg-[#12100E] md:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Top Rating Summary Card */}
-        <div className="rounded-2xl border border-[#E5DBC9] bg-[#F3ECE1] p-5 dark:border-[#352C27] dark:bg-[#221C19] sm:p-7">
+        <div className="rounded-2xl border border-[#E5DBC9] bg-[#F3ECE1] p-5 dark:border-[#D4AF37]/25 dark:bg-[#1D1815] dark:shadow-[0_0_24px_rgba(212,175,55,0.1)] sm:p-7">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
             <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#DFD4C0] bg-[#FBF8F3] px-3 py-1 text-xs font-bold text-[#1F1A17] dark:border-[#3A302B] dark:bg-[#171311] dark:text-[#F6EFE6]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DFD4C0] bg-[#FBF8F3] px-3 py-1 text-xs font-bold text-[#1F1A17] dark:border-[#D4AF37]/25 dark:bg-[#12100E] dark:text-[#F5EFE6]">
                 <GoogleGIcon />
                 <span>Google Reviews</span>
               </div>
 
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="font-display text-4xl font-bold leading-none text-[#1F1A17] dark:text-[#F6EFE6] sm:text-5xl">
+                <span className="font-display text-5xl font-bold leading-none text-[#1F1A17] dark:text-[#D4AF37]">
                   {reviews.rating}
                 </span>
                 <div className="space-y-1">
                   <StarRow count={5} size="lg" />
-                  <p className="text-xs font-semibold text-[#5E544E] dark:text-[#B8ABA0] sm:text-sm">
+                  <p className="text-xs font-semibold text-[#5E544E] dark:text-[#B8AFA6] sm:text-sm">
                     Based on{' '}
-                    <span className="font-bold text-[#1F1A17] dark:text-[#F6EFE6]">
+                    <span className="font-bold text-[#1F1A17] dark:text-[#F5EFE6]">
                       {reviews.totalReviews}+ Google reviews
                     </span>{' '}
                     • {reviews.pricePerPerson}
@@ -82,7 +82,7 @@ export function ReviewsSection() {
                 {reviews.serviceHighlights.map((service) => (
                   <span
                     key={service}
-                    className="inline-flex items-center rounded-xl bg-[#FBF8F3] px-3 py-1 text-xs font-semibold text-[#1F1A17]/85 dark:bg-[#171311] dark:text-[#F6EFE6]/85"
+                    className="inline-flex items-center rounded-xl border border-[#E5DBC9] bg-[#FBF8F3] px-3 py-1 text-xs font-semibold text-[#1F1A17] dark:border-[#D4AF37]/20 dark:bg-[#12100E] dark:text-[#F5EFE6]/90"
                   >
                     ✓ {service}
                   </span>
@@ -95,7 +95,7 @@ export function ReviewsSection() {
               <a
                 href={reviews.reviewUrl}
                 {...externalLinkProps()}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#8E2929] px-5 py-3 text-sm font-bold text-[#FBF8F3] shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#752020]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#8E1E1E] px-5 py-3 text-sm font-bold text-[#F5EFE6] shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#A62626]"
               >
                 <MessageSquarePlus className="h-4 w-4 shrink-0" />
                 <span>Write a Review</span>
@@ -104,7 +104,7 @@ export function ReviewsSection() {
               <a
                 href={reviews.reviewUrl}
                 {...externalLinkProps()}
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#DFD4C0] bg-[#FBF8F3] px-4 py-3 text-sm font-bold text-[#1F1A17] transition-colors hover:border-[#8E2929] hover:text-[#8E2929] dark:border-[#3A302B] dark:bg-[#171311] dark:text-[#F6EFE6] dark:hover:border-[#D8A243] dark:hover:text-[#D8A243]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#DFD4C0] bg-[#FBF8F3] px-4 py-3 text-sm font-bold text-[#1F1A17] transition-colors hover:border-[#8E1E1E] dark:border-[#D4AF37]/30 dark:bg-[#12100E] dark:text-[#F5EFE6] dark:hover:border-[#D4AF37] dark:hover:text-[#D4AF37]"
               >
                 <span>See All {reviews.totalReviews}+ Reviews</span>
                 <ExternalLink className="h-3.5 w-3.5 opacity-75" />
@@ -118,38 +118,38 @@ export function ReviewsSection() {
           {reviews.items.map((review) => (
             <article
               key={review.id}
-              className="flex w-[84vw] max-w-[330px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-[#E5DBC9] bg-[#F3ECE1]/85 p-5 dark:border-[#352C27] dark:bg-[#221C19] md:w-auto md:max-w-none"
+              className="flex w-[84vw] max-w-[330px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-[#E5DBC9] bg-[#F3ECE1] p-5 dark:border-[#D4AF37]/20 dark:bg-[#1D1815] md:w-auto md:max-w-none"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C48B28]/25 font-display text-sm font-bold text-[#1F1A17] dark:bg-[#C48B28]/25 dark:text-[#D8A243]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/15 font-display text-base font-bold text-[#1F1A17] dark:text-[#D4AF37]">
                       {review.initials}
                     </span>
                     <div className="min-w-0">
-                      <h3 className="truncate font-display text-sm font-bold text-[#1F1A17] dark:text-[#F6EFE6]">
+                      <h3 className="truncate font-display text-base font-bold text-[#1F1A17] dark:text-[#F5EFE6]">
                         {review.author}
                       </h3>
-                      <p className="text-[11px] font-medium text-[#5E544E] dark:text-[#B8ABA0]">
+                      <p className="text-[11px] font-medium text-[#5E544E] dark:text-[#B8AFA6]">
                         {review.timeAgo}
                       </p>
                     </div>
                   </div>
-                  <Quote className="h-4 w-4 shrink-0 text-[#8E2929]/45 dark:text-[#C48B28]/45" />
+                  <Quote className="h-4 w-4 shrink-0 text-[#D4AF37]/50" />
                 </div>
 
                 <div className="mt-3">
                   <StarRow count={review.rating} />
                 </div>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-[#5E544E] dark:text-[#B8ABA0]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#5E544E] dark:text-[#B8AFA6]">
                   &ldquo;{review.text}&rdquo;
                 </p>
               </div>
 
               {review.dishTag && (
-                <div className="mt-4 border-t border-[#E2D7C5] pt-3 dark:border-[#352C27]">
-                  <span className="inline-block rounded-lg bg-[#FBF8F3] px-2.5 py-1 text-[11px] font-semibold text-[#5E544E] dark:bg-[#171311] dark:text-[#B8ABA0]">
+                <div className="mt-4 border-t border-[#E2D7C5] pt-3 dark:border-[#D4AF37]/15">
+                  <span className="inline-block rounded-lg border border-[#E5DBC9] bg-[#FBF8F3] px-2.5 py-1 text-[11px] font-semibold text-[#5E544E] dark:border-[#D4AF37]/15 dark:bg-[#12100E] dark:text-[#B8AFA6]">
                     Ordered: {review.dishTag}
                   </span>
                 </div>
@@ -158,7 +158,7 @@ export function ReviewsSection() {
           ))}
         </div>
 
-        <p className="mt-2 text-center text-xs font-medium text-[#5E544E]/75 dark:text-[#B8ABA0]/60 md:hidden">
+        <p className="mt-2 text-center text-xs font-medium text-[#5E544E]/75 dark:text-[#B8AFA6]/60 md:hidden">
           Swipe left to read more reviews &rarr;
         </p>
       </div>

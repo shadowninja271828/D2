@@ -155,12 +155,12 @@ export default function AdminPage() {
   // Full-Screen Centered PIN Lock Screen
   if (!unlocked) {
     return (
-      <div className="flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-hidden bg-[#FBF8F3] px-4 py-10 text-[#1F1A17] transition-colors duration-200 dark:bg-[#171311] dark:text-[#F6EFE6]">
-        <div className="w-full max-w-sm rounded-2xl border border-[#E5DBC9] bg-[#F3ECE1] p-6 shadow-[0_18px_45px_-24px_rgba(31,26,23,0.3)] dark:border-[#352C27] dark:bg-[#221C19] sm:p-7">
+      <div className="flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-hidden bg-[#FBF8F3] px-4 py-10 text-[#1F1A17] transition-colors duration-200 dark:bg-[#12100E] dark:text-[#F5EFE6]">
+        <div className="w-full max-w-sm rounded-2xl border border-[#E5DBC9] bg-[#F3ECE1] p-6 shadow-2xl dark:border-[#D4AF37]/25 dark:bg-[#1D1815] dark:shadow-[0_0_28px_rgba(212,175,55,0.12)] sm:p-7">
           <div className="flex items-center justify-between">
             <Link
               to="/"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-2.5 text-xs font-bold text-[#5E544E] transition-colors hover:bg-[#FBF8F3] hover:text-[#8E2929] dark:text-[#B8ABA0] dark:hover:bg-[#171311] dark:hover:text-[#D8A243]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-2.5 text-xs font-bold text-[#5E544E] transition-colors hover:bg-[#FBF8F3] hover:text-[#8E1E1E] dark:text-[#B8AFA6] dark:hover:bg-[#12100E] dark:hover:text-[#D4AF37]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back to Restaurant</span>
@@ -170,20 +170,20 @@ export default function AdminPage() {
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#FBF8F3] text-[#1F1A17] dark:border-[#3A302B] dark:bg-[#171311] dark:text-[#D8A243]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#FBF8F3] text-[#1F1A17] dark:border-[#D4AF37]/25 dark:bg-[#12100E] dark:text-[#D4AF37]"
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
 
           <div className="mt-5 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#C48B28]/25 text-[#8E2929] dark:bg-[#C48B28]/20 dark:text-[#D8A243]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4AF37]/35 bg-[#D4AF37]/15 text-[#D4AF37]">
               <KeyRound className="h-7 w-7" />
             </div>
-            <h1 className="mt-4 font-display text-2xl font-bold text-[#1F1A17] dark:text-[#F6EFE6]">
-              Zarvera Admin
+            <h1 className="mt-4 font-display text-3xl font-bold italic text-[#1F1A17] dark:text-[#D4AF37]">
+              ZarVera Admin
             </h1>
-            <p className="mt-1.5 text-sm text-[#5E544E] dark:text-[#B8ABA0]">
+            <p className="mt-1.5 text-sm text-[#5E544E] dark:text-[#B8AFA6]">
               Enter your PIN to manage table QR codes, menu dishes, trending selections,
               and restaurant settings.
             </p>
@@ -200,30 +200,30 @@ export default function AdminPage() {
                 }}
                 placeholder="••••"
                 autoFocus
-                className={`min-h-[52px] w-full rounded-xl border bg-[#FBF8F3] px-4 py-3 text-center font-sans text-2xl font-bold tracking-[0.5em] text-[#1F1A17] focus:outline-none focus:ring-2 dark:bg-[#171311] dark:text-[#F6EFE6] ${
+                className={`min-h-[52px] w-full rounded-xl border bg-[#FBF8F3] px-4 py-3 text-center font-sans text-2xl font-bold tracking-[0.5em] text-[#1F1A17] focus:outline-none focus:ring-2 dark:bg-[#12100E] dark:text-[#F5EFE6] ${
                   pinError
-                    ? 'border-[#8E2929] ring-[#8E2929]/30'
-                    : 'border-[#DFD4C0] focus:border-[#8E2929] focus:ring-[#8E2929]/20 dark:border-[#3A302B]'
+                    ? 'border-[#8E1E1E] ring-[#8E1E1E]/30'
+                    : 'border-[#DFD4C0] focus:border-[#D4AF37] focus:ring-[#D4AF37]/20 dark:border-[#D4AF37]/25'
                 }`}
               />
 
               {pinError && (
-                <p className="text-xs font-semibold text-[#8E2929] dark:text-[#E06464]">
+                <p className="text-xs font-semibold text-[#8E1E1E] dark:text-[#F56565]">
                   Incorrect PIN. Try 1234 for the demo pitch.
                 </p>
               )}
 
               <button
                 type="submit"
-                className="min-h-[48px] w-full rounded-xl bg-[#8E2929] px-4 py-3 text-sm font-bold text-[#FBF8F3] shadow-xs transition-colors hover:bg-[#752020]"
+                className="min-h-[48px] w-full rounded-xl bg-[#8E1E1E] px-4 py-3 text-sm font-bold text-[#F5EFE6] shadow-xs transition-colors hover:bg-[#A62626]"
               >
                 Unlock Admin Panel
               </button>
             </form>
 
-            <p className="mt-5 rounded-xl bg-[#FBF8F3] px-3 py-2 text-xs font-medium text-[#5E544E] dark:bg-[#171311] dark:text-[#B8ABA0]">
+            <p className="mt-5 rounded-xl border border-[#E5DBC9] bg-[#FBF8F3] px-3 py-2 text-xs font-medium text-[#5E544E] dark:border-[#D4AF37]/20 dark:bg-[#12100E] dark:text-[#B8AFA6]">
               Admin Demo PIN:{' '}
-              <span className="font-mono font-bold text-[#1F1A17] dark:text-[#D8A243]">
+              <span className="font-mono font-bold text-[#1F1A17] dark:text-[#D4AF37]">
                 1234
               </span>
             </p>
@@ -235,16 +235,16 @@ export default function AdminPage() {
 
   // Unlocked Full-Screen Admin Dashboard
   return (
-    <div className="min-h-[100dvh] w-full overflow-x-hidden bg-[#FBF8F3] text-[#1F1A17] transition-colors duration-200 dark:bg-[#171311] dark:text-[#F6EFE6]">
+    <div className="min-h-[100dvh] w-full overflow-x-hidden bg-[#FBF8F3] text-[#1F1A17] transition-colors duration-200 dark:bg-[#12100E] dark:text-[#F5EFE6]">
       {/* Compact Sticky Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#E5DBC9] bg-[#FBF8F3] transition-colors duration-200 dark:border-[#352C27] dark:bg-[#171311] md:bg-[#FBF8F3]/95 md:backdrop-blur-sm md:dark:bg-[#171311]/95">
+      <header className="sticky top-0 z-30 border-b border-[#E5DBC9] bg-[#FBF8F3] transition-colors duration-200 dark:border-[#D4AF37]/20 dark:bg-[#1D1815] md:bg-[#FBF8F3]/95 md:backdrop-blur-sm md:dark:bg-[#1D1815]/95">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
-            <h1 className="truncate font-display text-base font-bold leading-tight text-[#1F1A17] dark:text-[#F6EFE6] sm:text-xl">
-              Zarvera Admin
+            <h1 className="truncate font-display text-xl font-bold italic leading-tight text-[#1F1A17] dark:text-[#D4AF37] sm:text-2xl">
+              ZarVera Admin
             </h1>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#2F7D4E]/15 px-2 py-0.5 text-[10px] font-bold text-[#2F7D4E] dark:bg-[#48BB78]/20 dark:text-[#68D391]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#2F7D4E] dark:bg-[#68D391]" />
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#2F855A]/15 px-2 py-0.5 text-[10px] font-bold text-[#2F855A] dark:bg-[#48BB78]/20 dark:text-[#68D391]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2F855A] dark:bg-[#68D391]" />
               Live
             </span>
           </div>
@@ -254,7 +254,7 @@ export default function AdminPage() {
               type="button"
               onClick={handleResetAll}
               disabled={!hasCustomOverrides}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[#DFD4C0] bg-[#F3ECE1] px-2.5 text-xs font-bold text-[#1F1A17] transition-colors hover:border-[#8E2929] hover:text-[#8E2929] disabled:opacity-45 dark:border-[#3A302B] dark:bg-[#221C19] dark:text-[#F6EFE6] sm:px-3.5"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[#DFD4C0] bg-[#F3ECE1] px-2.5 text-xs font-bold text-[#1F1A17] transition-colors hover:border-[#D4AF37] disabled:opacity-45 dark:border-[#D4AF37]/25 dark:bg-[#12100E] dark:text-[#F5EFE6] sm:px-3.5"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset</span>
@@ -262,7 +262,7 @@ export default function AdminPage() {
 
             <Link
               to="/"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#8E2929] px-3 text-xs font-bold text-[#FBF8F3] shadow-xs transition-colors hover:bg-[#752020] sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#8E1E1E] px-3 text-xs font-bold text-[#F5EFE6] shadow-xs transition-colors hover:bg-[#A62626] sm:px-4 sm:text-sm"
             >
               <span>View Site</span>
             </Link>
@@ -833,7 +833,7 @@ export default function AdminPage() {
       {/* Mobile App-Style Bottom Navigation Bar (< 768px) */}
       <nav
         aria-label="Admin sections"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#1F1A17]/10 bg-[#F3ECE1]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-[#352C27] dark:bg-[#1E1916]/95 md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#1F1A17]/10 bg-[#F3ECE1]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-[#D4AF37]/25 dark:bg-[#1D1815]/95 md:hidden"
       >
         <div className="grid grid-cols-4">
           {MOBILE_TABS.map((tab) => {
@@ -850,14 +850,14 @@ export default function AdminPage() {
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative flex min-h-[60px] flex-col items-center justify-center gap-1 px-1 py-2 transition-colors ${
                   isActive
-                    ? 'text-[#8E2929] dark:text-[#D8A243]'
-                    : 'text-[#5E544E] hover:text-[#1F1A17] dark:text-[#B8ABA0] dark:hover:text-[#F6EFE6]'
+                    ? 'text-[#8E1E1E] dark:text-[#D4AF37]'
+                    : 'text-[#5E544E] hover:text-[#1F1A17] dark:text-[#B8AFA6] dark:hover:text-[#F5EFE6]'
                 }`}
               >
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-0 h-1 w-10 rounded-b-full bg-[#8E2929] dark:bg-[#D8A243]"
+                    className="absolute top-0 h-1 w-10 rounded-b-full bg-[#8E1E1E] dark:bg-[#D4AF37]"
                   />
                 )}
                 <Icon className="h-5 w-5" />

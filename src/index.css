@@ -2,15 +2,15 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-ivory: #FBF8F3;
-  --color-linen: #F3ECE1;
-  --color-espresso: #1F1A17;
-  --color-umber: #5E544E;
-  --color-burgundy: #8E2929;
-  --color-gold: #C48B28;
-  --color-veg: #2F7D4E;
-  --color-nonveg: #A62626;
-  --font-display: "Playfair Display", Georgia, serif;
+  --color-obsidian: #12100E;
+  --color-walnut: #1D1815;
+  --color-champagne: #F5EFE6;
+  --color-taupe: #B8AFA6;
+  --color-gold: #D4AF37;
+  --color-crimson: #8E1E1E;
+  --color-veg: #2F855A;
+  --color-nonveg: #C53030;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
@@ -21,7 +21,7 @@
     color: #1F1A17;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    -webkit-tap-highlight-color: rgba(142, 41, 41, 0.14);
+    -webkit-tap-highlight-color: rgba(212, 175, 55, 0.18);
   }
 
   button,
@@ -30,8 +30,8 @@
   }
 
   html.dark {
-    background-color: #171311;
-    color: #F6EFE6;
+    background-color: #12100E;
+    color: #F5EFE6;
   }
 
   h1,

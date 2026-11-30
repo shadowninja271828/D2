@@ -195,19 +195,19 @@ export function CheckoutModeModal({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative z-10 flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-[#DFD4C0] bg-[#FBF8F3] shadow-2xl dark:border-[#352C27] dark:bg-[#171311] sm:rounded-2xl"
+            className="relative z-10 flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-[#DFD4C0] bg-[#FBF8F3] shadow-2xl dark:border-[#D4AF37]/25 dark:bg-[#12100E] sm:rounded-2xl"
           >
             {/* Header */}
-            <div className="flex shrink-0 items-center justify-between border-b border-[#E5DBC9] bg-[#F3ECE1] px-5 py-4 dark:border-[#352C27] dark:bg-[#221C19]">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#E5DBC9] bg-[#F3ECE1] px-5 py-4 dark:border-[#D4AF37]/20 dark:bg-[#1D1815]">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#8E2929] text-[#FBF8F3]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#8E1E1E] text-[#D4AF37]">
                   <ShoppingBag className="h-4 w-4" />
                 </span>
                 <div>
-                  <h2 className="font-display text-lg font-bold leading-tight text-[#1F1A17] dark:text-[#F6EFE6]">
+                  <h2 className="font-display text-xl font-bold leading-tight text-[#1F1A17] dark:text-[#F5EFE6]">
                     Your Order &amp; Checkout
                   </h2>
-                  <p className="text-xs font-semibold text-[#8E2929] dark:text-[#D8A243]">
+                  <p className="text-xs font-semibold text-[#8E1E1E] dark:text-[#D4AF37]">
                     {totalCount} {totalCount === 1 ? 'item' : 'items'} • ₹{totalPrice}
                   </p>
                 </div>
@@ -220,7 +220,7 @@ export function CheckoutModeModal({
                   onClose()
                 }}
                 aria-label="Close cart and checkout"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#FBF8F3] text-[#1F1A17] hover:bg-[#ebe1d2] dark:border-[#3A302B] dark:bg-[#171311] dark:text-[#F6EFE6]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#FBF8F3] text-[#1F1A17] hover:bg-[#ebe1d2] dark:border-[#D4AF37]/25 dark:bg-[#12100E] dark:text-[#F5EFE6]"
               >
                 <X className="h-5 w-5" />
               </button>

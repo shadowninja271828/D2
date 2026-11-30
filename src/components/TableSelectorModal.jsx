@@ -176,20 +176,20 @@ export function TableSelectorModal({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative z-10 w-full max-w-md overflow-hidden rounded-t-2xl border border-[#DFD4C0] bg-[#FBF8F3] pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl dark:border-[#352C27] dark:bg-[#171311] sm:rounded-2xl sm:pb-5"
+            className="relative z-10 w-full max-w-md overflow-hidden rounded-t-2xl border border-[#DFD4C0] bg-[#FBF8F3] pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl dark:border-[#D4AF37]/25 dark:bg-[#12100E] sm:rounded-2xl sm:pb-5"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#E5DBC9] bg-[#F3ECE1] px-5 py-4 dark:border-[#352C27] dark:bg-[#221C19]">
+            <div className="flex items-center justify-between border-b border-[#E5DBC9] bg-[#F3ECE1] px-5 py-4 dark:border-[#D4AF37]/20 dark:bg-[#1D1815]">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C48B28]/30 text-[#8E2929] dark:bg-[#C48B28]/20 dark:text-[#D8A243]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D4AF37]/20 text-[#D4AF37]">
                   <QrCode className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="font-display text-lg font-bold leading-tight text-[#1F1A17] dark:text-[#F6EFE6]">
+                  <h2 className="font-display text-xl font-bold leading-tight text-[#1F1A17] dark:text-[#F5EFE6]">
                     Select Your Table
                   </h2>
-                  <p className="text-xs text-[#5E544E] dark:text-[#B8ABA0]">
-                    Scan the Zarvera table QR or enter your table number
+                  <p className="text-xs text-[#5E544E] dark:text-[#B8AFA6]">
+                    Scan the ZarVera table QR or enter your table number
                   </p>
                 </div>
               </div>
@@ -200,7 +200,7 @@ export function TableSelectorModal({
                   onClose()
                 }}
                 aria-label="Close table selector"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#FBF8F3] text-[#1F1A17] hover:bg-[#ebe1d2] dark:border-[#3A302B] dark:bg-[#171311] dark:text-[#F6EFE6]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#FBF8F3] text-[#1F1A17] hover:bg-[#ebe1d2] dark:border-[#D4AF37]/25 dark:bg-[#12100E] dark:text-[#F5EFE6]"
               >
                 <X className="h-5 w-5" />
               </button>

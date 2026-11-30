@@ -39,7 +39,7 @@ function HomePage() {
   const { tableNumber, openTableModal } = useCafe()
 
   return (
-    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#FBF8F3] text-[#1F1A17] transition-colors duration-200 dark:bg-[#171311] dark:text-[#F6EFE6]">
+    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#FBF8F3] text-[#1F1A17] transition-colors duration-200 dark:bg-[#12100E] dark:text-[#F5EFE6]">
       <SpecialOfferBanner />
       <Header />
       <TableBanner tableNumber={tableNumber} onChangeTable={openTableModal} />
@@ -57,8 +57,8 @@ function HomePage() {
 
 function AdminLoadingFallback() {
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-[#FBF8F3] text-sm font-bold text-[#5E544E] dark:bg-[#171311] dark:text-[#B8ABA0]">
-      Loading Zarvera Admin…
+    <div className="flex min-h-[100dvh] items-center justify-center bg-[#FBF8F3] text-sm font-bold text-[#5E544E] dark:bg-[#12100E] dark:text-[#D4AF37]">
+      Loading ZarVera Admin…
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ThemeContext } from './useTheme'
 
-const STORAGE_KEY = 'zarvera_theme'
+const STORAGE_KEY = 'zarvera_theme_v2'
 
 function getInitialTheme() {
   try {
@@ -10,7 +10,8 @@ function getInitialTheme() {
   } catch {
     // Ignore storage errors in restricted WebViews
   }
-  return 'light'
+  // Signature Dark-Luxe Obsidian & Metallic Gold is the default look
+  return 'dark'
 }
 
 export function ThemeProvider({ children }) {
@@ -23,7 +24,7 @@ export function ThemeProvider({ children }) {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', isDark ? '#171311' : '#FBF8F3')
+      metaTheme.setAttribute('content', isDark ? '#12100E' : '#FBF8F3')
     }
 
     try {

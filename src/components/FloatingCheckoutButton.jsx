@@ -93,9 +93,9 @@ export function FloatingCheckoutButton() {
             <button
               type="button"
               onClick={handleCheckoutClick}
-              className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2.5 rounded-xl bg-[#8E2929] px-5 py-3 text-sm font-bold text-[#FBF8F3] shadow-[0_14px_34px_-10px_rgba(142,41,41,0.65)] ring-2 ring-[#FBF8F3] transition-transform hover:-translate-y-0.5 hover:bg-[#752020] active:translate-y-0 dark:ring-[#171311] sm:min-w-[300px] sm:flex-none sm:text-base"
+              className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2.5 rounded-xl bg-[#8E1E1E] px-5 py-3 text-sm font-bold text-[#F5EFE6] shadow-[0_14px_34px_-10px_rgba(142,30,30,0.75)] ring-2 ring-[#D4AF37]/50 transition-transform hover:-translate-y-0.5 hover:bg-[#A62626] active:translate-y-0 sm:min-w-[300px] sm:flex-none sm:text-base"
             >
-              <ShoppingCart className="h-5 w-5 shrink-0 text-[#C48B28]" />
+              <ShoppingCart className="h-5 w-5 shrink-0 text-[#D4AF37]" />
               <span className="truncate">
                 Checkout • {totalCount} {totalCount === 1 ? 'item' : 'items'} • ₹
                 {totalPrice}
@@ -108,7 +108,7 @@ export function FloatingCheckoutButton() {
                 onClick={handleCopyOrder}
                 aria-label="Copy order text"
                 title="Copy order text"
-                className="inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-xl bg-[#1F1A17] text-[#FBF8F3] shadow-lg ring-2 ring-[#FBF8F3] dark:bg-[#F3ECE1] dark:text-[#1F1A17] dark:ring-[#171311]"
+                className="inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/40 bg-[#1D1815] text-[#D4AF37] shadow-lg"
               >
                 {copied ? (
                   <Check className="h-5 w-5 text-[#48BB78]" />
