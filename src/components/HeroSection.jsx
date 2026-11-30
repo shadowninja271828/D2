@@ -1,5 +1,13 @@
 import { motion } from 'framer-motion'
-import { ArrowDownRight, Flame, MapPin, MessageCircle, Sparkles } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Flame,
+  MapPin,
+  MessageCircle,
+  QrCode,
+  Sparkles,
+  UtensilsCrossed,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useCafe } from '../context/useCafe'
 import { buildWhatsappUrl, externalLinkProps } from '../utils/links'
@@ -64,35 +72,79 @@ export function HeroSection() {
               {config.hero.subheadline}
             </p>
 
-            {/* Primary CTA Buttons (Stacked on 375px–430px, inline on sm+) */}
-            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
+            {/* 3-Island Bento Action Widget (QR Focal Card + Menu & WhatsApp Islands) */}
+            <div className="mt-6 grid max-w-lg grid-cols-2 gap-3 sm:mt-7">
+              {/* Island 1 (Large Eye-Catching QR Table Box — Full Width) */}
+              <button
+                type="button"
+                onClick={openTableModal}
+                className="group col-span-2 flex min-h-[76px] w-full items-center justify-between gap-3.5 rounded-2xl border-2 border-[#D64045]/20 bg-[#E9B44C] p-4 text-left text-[#2D3748] shadow-[0_14px_30px_-14px_rgba(233,180,76,0.75)] transition-all hover:-translate-y-0.5 hover:bg-[#e3aa3a] active:translate-y-0 dark:border-[#E9B44C]/40 dark:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.6)] sm:p-4.5"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#2D3748] text-[#E9B44C] shadow-xs transition-transform duration-200 group-hover:scale-105">
+                    <QrCode className="h-6 w-6" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block font-display text-base font-bold leading-tight text-[#2D3748] sm:text-lg">
+                      {tableNumber
+                        ? `Table ${tableNumber} Unlocked`
+                        : 'Scan Table QR to Order'}
+                    </span>
+                    <span className="mt-0.5 block truncate text-xs font-semibold text-[#2D3748]/80">
+                      {tableNumber
+                        ? 'Tap to scan a different table or switch'
+                        : 'On-table ordering • Scan QR or pick table'}
+                    </span>
+                  </div>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#2D3748] px-3 py-2 text-xs font-bold text-[#FDFBF7] shadow-xs">
+                  <span>{tableNumber ? 'Change' : 'Scan'}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#E9B44C]" />
+                </span>
+              </button>
+
+              {/* Island 2: Explore Full Menu */}
               <Link
                 to="/menu"
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#2D3748] px-6 py-3 text-sm font-semibold text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1f2733] dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2] sm:w-auto sm:py-3.5 sm:text-base"
+                className="group flex min-h-[96px] flex-col justify-between rounded-2xl bg-[#2D3748] p-4 text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1f2733] active:translate-y-0 dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2]"
               >
-                <span>Explore Full Menu</span>
-                <ArrowDownRight className="h-4 w-4 text-[#E9B44C] dark:text-[#D64045]" />
+                <div className="flex items-center justify-between">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FDFBF7]/12 text-[#E9B44C] dark:bg-[#181512]/10 dark:text-[#D64045]">
+                    <UtensilsCrossed className="h-4 w-4" />
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[#E9B44C] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-[#D64045]" />
+                </div>
+                <div className="mt-3">
+                  <span className="block font-display text-sm font-bold leading-tight sm:text-base">
+                    Explore Full Menu
+                  </span>
+                  <span className="mt-0.5 block text-[11px] font-medium opacity-75">
+                    All 7 categories
+                  </span>
+                </div>
               </Link>
 
+              {/* Island 3: Order on WhatsApp */}
               <a
                 href={whatsappHref}
                 {...externalLinkProps()}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#D64045] px-6 py-3 text-sm font-semibold text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#c1353a] sm:w-auto sm:py-3.5 sm:text-base"
+                className="group flex min-h-[96px] flex-col justify-between rounded-2xl bg-[#D64045] p-4 text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#c1353a] active:translate-y-0"
               >
-                <MessageCircle className="h-4 w-4" />
-                <span>Order on WhatsApp</span>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FDFBF7]/18 text-[#FDFBF7]">
+                    <MessageCircle className="h-4 w-4" />
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[#FDFBF7]/85 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </div>
+                <div className="mt-3">
+                  <span className="block font-display text-sm font-bold leading-tight sm:text-base">
+                    Order on WhatsApp
+                  </span>
+                  <span className="mt-0.5 block text-[11px] font-medium text-[#FDFBF7]/80">
+                    Quick dine-in &amp; pickup
+                  </span>
+                </div>
               </a>
-
-              {!tableNumber && (
-                <button
-                  type="button"
-                  onClick={openTableModal}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E9B44C]/75 bg-[#F4F1EA] px-5 py-3 text-sm font-bold text-[#2D3748] shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#ebe5d8] dark:border-[#E9B44C]/45 dark:bg-[#231F1B] dark:text-[#F4EFE6] dark:hover:bg-[#2D2722] sm:w-auto sm:py-3.5 sm:text-base"
-                >
-                  <span aria-hidden="true">📍</span>
-                  <span>Select Table to Order</span>
-                </button>
-              )}
             </div>
 
             {/* Warm Brand Motto & Perks */}
