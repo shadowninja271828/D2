@@ -46,7 +46,14 @@ function HomePage({ adminOpen = false }) {
 }
 
 function AppShell() {
-  const { tableNumber, setTableNumber, tableModalOpen, closeTableModal } = useCafe()
+  const {
+    tableNumber,
+    setTableNumber,
+    tableModalOpen,
+    closeTableModal,
+    toastMessage,
+    showToast,
+  } = useCafe()
 
   return (
     <>
@@ -57,11 +64,23 @@ function AppShell() {
         <Route path="/admin" element={<HomePage adminOpen={true} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center px-4"
+        >
+          <div className="rounded-xl border border-[#2F855A]/40 bg-[#2D3748] px-4 py-2.5 text-xs font-bold text-[#FDFBF7] shadow-lg dark:bg-[#F4EFE6] dark:text-[#181512] sm:text-sm">
+            {toastMessage}
+          </div>
+        </div>
+      )}
       <FloatingCheckoutButton />
       <TableSelectorModal
         isOpen={tableModalOpen}
         currentTable={tableNumber}
         onSelectTable={setTableNumber}
+        onTableUnlocked={(table) => showToast(`✓ Unlocked Table ${table}`)}
         onClose={closeTableModal}
       />
     </>

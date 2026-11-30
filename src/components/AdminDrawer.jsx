@@ -17,6 +17,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCafe } from '../context/useCafe'
 import { buildWhatsappUrl } from '../utils/links'
+import { TableQrGeneratorCard } from './TableQrGeneratorCard'
 
 export function AdminDrawer({ isOpen }) {
   const navigate = useNavigate()
@@ -246,7 +247,10 @@ export function AdminDrawer({ isOpen }) {
                     </div>
                   )}
 
-                  {/* 1. WhatsApp Number Live Edit */}
+                  {/* 1. Table QR Code Generator */}
+                  <TableQrGeneratorCard onDownloaded={flashSaved} />
+
+                  {/* 2. WhatsApp Number Live Edit */}
                   <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4 dark:border-[#36302A] dark:bg-[#231F1B]">
                     <div className="flex items-center gap-2">
                       <MessageCircle className="h-4 w-4 text-[#D64045] dark:text-[#EA5E63]" />

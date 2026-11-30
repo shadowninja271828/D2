@@ -4,6 +4,7 @@ import {
   restaurantConfig as defaultConfig,
 } from '../data/restaurantConfig'
 import { sanitizeWhatsappNumber } from '../utils/links'
+import { decodeTableCode, encodeTableCode } from '../utils/tableCode'
 import { CafeContext } from './useCafe'
 
 const TABLE_SESSION_KEY = 'slice_n_sip_table_session'
@@ -22,12 +23,27 @@ function loadSavedOverrides() {
 function getInitialTable() {
   if (typeof window === 'undefined') return ''
   try {
-    const fromUrl = new URLSearchParams(window.location.search).get('table')
+    const params = new URLSearchParams(window.location.search)
+
+    // 1. Check hidden table code param (?tc=SNS-...)
+    const tcParam = params.get('tc')
+    if (tcParam) {
+      const decoded = decodeTableCode(tcParam)
+      if (decoded) {
+        window.sessionStorage.setItem(TABLE_SESSION_KEY, decoded)
+        return decoded
+      }
+    }
+
+    // 2. Backward-compatible fallback for plain ?table=4 links
+    const fromUrl = params.get('table')
     if (fromUrl && fromUrl.trim()) {
       const clean = fromUrl.trim().slice(0, 12)
       window.sessionStorage.setItem(TABLE_SESSION_KEY, clean)
       return clean
     }
+
+    // 3. Persist across route switches during the session
     const fromSession = window.sessionStorage.getItem(TABLE_SESSION_KEY)
     return fromSession ? fromSession.trim().slice(0, 12) : ''
   } catch {
@@ -64,7 +80,15 @@ export function CafeProvider({ children }) {
   const [overrides, setOverrides] = useState(() => loadSavedOverrides())
   const [tableNumber, setTableNumberState] = useState(getInitialTable)
   const [tableModalOpen, setTableModalOpen] = useState(false)
+  const [toastMessage, setToastMessage] = useState('')
   const [cart, setCart] = useState({})
+
+  const showToast = (message) => {
+    setToastMessage(message)
+    window.setTimeout(() => {
+      setToastMessage((prev) => (prev === message ? '' : prev))
+    }, 3000)
+  }
 
   useEffect(() => {
     try {
@@ -93,10 +117,12 @@ export function CafeProvider({ children }) {
         window.sessionStorage.removeItem(TABLE_SESSION_KEY)
       }
       const url = new URL(window.location.href)
+      url.searchParams.delete('table')
       if (clean) {
-        url.searchParams.set('table', clean)
+        const encoded = encodeTableCode(clean)
+        if (encoded) url.searchParams.set('tc', encoded)
       } else {
-        url.searchParams.delete('table')
+        url.searchParams.delete('tc')
       }
       window.history.replaceState({}, '', url.toString())
     } catch {
@@ -266,6 +292,8 @@ export function CafeProvider({ children }) {
       tableModalOpen,
       openTableModal: () => setTableModalOpen(true),
       closeTableModal: () => setTableModalOpen(false),
+      toastMessage,
+      showToast,
       cart,
       cartItems,
       totalCount,
@@ -280,7 +308,17 @@ export function CafeProvider({ children }) {
       resetMenuToDefaults,
       resetToDefaults,
     }),
-    [config, overrides, tableNumber, tableModalOpen, cart, cartItems, totalCount, totalPrice]
+    [
+      config,
+      overrides,
+      tableNumber,
+      tableModalOpen,
+      toastMessage,
+      cart,
+      cartItems,
+      totalCount,
+      totalPrice,
+    ]
   )
 
   return <CafeContext.Provider value={value}>{children}</CafeContext.Provider>

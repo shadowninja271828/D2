@@ -1,37 +1,22 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Camera, CameraOff, Check, Hash, QrCode, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { decodeTableCode } from '../utils/tableCode'
 
 const QUICK_TABLES = ['1', '2', '3', '4', '5', '6']
-
-function parseTableFromQr(rawText) {
-  const value = String(rawText || '').trim()
-  if (!value) return ''
-
-  // Try extracting ?table= from a full URL
-  try {
-    const parsedUrl = new URL(value)
-    const fromParam = parsedUrl.searchParams.get('table')
-    if (fromParam && fromParam.trim()) return fromParam.trim().slice(0, 12)
-  } catch {
-    // Not a URL — fall through to pattern matching
-  }
-
-  // Match patterns like "table=4", "Table 4", "T4", or plain "4"
-  const match = value.match(/(?:table[\s:=_-]*|t[\s:-]*)?([a-z0-9]{1,8})/i)
-  return match ? match[1].toUpperCase() : value.slice(0, 12)
-}
 
 export function TableSelectorModal({
   isOpen,
   currentTable,
   onSelectTable,
+  onTableUnlocked,
   onClose,
 }) {
   const [manualInput, setManualInput] = useState(currentTable || '')
   const [scannerActive, setScannerActive] = useState(false)
   const [scannerLoading, setScannerLoading] = useState(false)
   const [cameraError, setCameraError] = useState('')
+  const [invalidQrNotice, setInvalidQrNotice] = useState('')
 
   const videoRef = useRef(null)
   const scannerRef = useRef(null)
@@ -76,6 +61,7 @@ export function TableSelectorModal({
 
   const startQrScanner = async () => {
     setCameraError('')
+    setInvalidQrNotice('')
     setScannerLoading(true)
     setScannerActive(true)
 
@@ -87,7 +73,6 @@ export function TableSelectorModal({
       // Dynamically import qr-scanner ONLY when user clicks "Scan QR"
       const { default: QrScanner } = await import('qr-scanner')
 
-      // Wait one frame for the <video> element to mount
       await new Promise((resolve) => window.requestAnimationFrame(resolve))
       const videoEl = videoRef.current
       if (!videoEl) {
@@ -98,19 +83,27 @@ export function TableSelectorModal({
       const scanner = new QrScanner(
         videoEl,
         (result) => {
-          const decoded = typeof result === 'string' ? result : result?.data
-          const table = parseTableFromQr(decoded)
-          if (table) {
+          const scannedText = typeof result === 'string' ? result : result?.data
+          const decodedTable = decodeTableCode(scannedText)
+
+          if (decodedTable) {
+            setInvalidQrNotice('')
             stopScanner()
-            onSelectTable(table)
+            onSelectTable(decodedTable)
+            onTableUnlocked?.(decodedTable)
             onClose()
+          } else {
+            // Keep camera active and show a clean inline message
+            setInvalidQrNotice(
+              'Invalid table QR code. Please scan a Slice N Sip table QR or enter your table number below.'
+            )
           }
         },
         {
           preferredCamera: 'environment',
           highlightScanRegion: true,
           highlightCodeOutline: true,
-          maxScansPerSecond: 6,
+          maxScansPerSecond: 5,
         }
       )
 
@@ -180,7 +173,7 @@ export function TableSelectorModal({
             className="fixed inset-0 bg-[#2D3748]/50 dark:bg-black/70"
           />
 
-          {/* Modal Sheet (Bottom sheet on mobile, centered card on sm+) */}
+          {/* Modal Sheet */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -199,7 +192,7 @@ export function TableSelectorModal({
                     Select Your Table
                   </h2>
                   <p className="text-xs text-[#2D3748]/65 dark:text-[#F4EFE6]/60">
-                    Scan the table QR or enter your table number
+                    Scan the Slice N Sip table QR or enter your table number
                   </p>
                 </div>
               </div>
@@ -218,7 +211,7 @@ export function TableSelectorModal({
 
             {/* Body */}
             <div className="space-y-5 p-5">
-              {/* Option A: Live QR Camera Scanner (Dynamically Loaded) */}
+              {/* Option A: Live QR Camera Scanner (Verified Table Code) */}
               <div className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4 dark:border-[#36302A] dark:bg-[#231F1B]">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display text-sm font-bold text-[#2D3748] dark:text-[#F4EFE6]">
@@ -259,6 +252,15 @@ export function TableSelectorModal({
                       </div>
                     )}
                   </div>
+                )}
+
+                {invalidQrNotice && (
+                  <p
+                    role="alert"
+                    className="mt-2.5 rounded-xl border border-[#E9B44C]/60 bg-[#E9B44C]/20 px-3 py-2 text-xs font-semibold text-[#2D3748] dark:text-[#E9B44C]"
+                  >
+                    {invalidQrNotice}
+                  </p>
                 )}
 
                 {cameraError && (
