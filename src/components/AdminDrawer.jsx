@@ -95,7 +95,7 @@ export function AdminDrawer({ isOpen }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => navigate('/')}
-            className="fixed inset-0 bg-[#2D3748]/45"
+            className="fixed inset-0 bg-[#2D3748]/45 dark:bg-black/65"
           />
 
           {/* Slide-over Drawer Panel */}
@@ -104,19 +104,19 @@ export function AdminDrawer({ isOpen }) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 360, damping: 34 }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E4DDD0] bg-[#FDFBF7] shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E4DDD0] bg-[#FDFBF7] shadow-2xl dark:border-[#36302A] dark:bg-[#181512]"
           >
             {/* Drawer Header */}
-            <div className="flex items-center justify-between border-b border-[#EAE3D5] bg-[#F4F1EA] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[#EAE3D5] bg-[#F4F1EA] px-5 py-4 dark:border-[#36302A] dark:bg-[#231F1B]">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D64045] text-[#FDFBF7]">
                   <Lock className="h-4 w-4" />
                 </span>
                 <div>
-                  <h2 className="font-display text-lg font-bold leading-tight text-[#2D3748]">
+                  <h2 className="font-display text-lg font-bold leading-tight text-[#2D3748] dark:text-[#F4EFE6]">
                     Demo Pitch Admin
                   </h2>
-                  <p className="text-xs text-[#2D3748]/65">
+                  <p className="text-xs text-[#2D3748]/65 dark:text-[#F4EFE6]/60">
                     Live localStorage overrides • Instant preview
                   </p>
                 </div>
@@ -125,7 +125,7 @@ export function AdminDrawer({ isOpen }) {
                 type="button"
                 onClick={() => navigate('/')}
                 aria-label="Close admin panel"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2DBCC] bg-[#FDFBF7] text-[#2D3748] hover:bg-[#ebe5d8]"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2DBCC] bg-[#FDFBF7] text-[#2D3748] hover:bg-[#ebe5d8] dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6] dark:hover:bg-[#2D2722]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -136,13 +136,13 @@ export function AdminDrawer({ isOpen }) {
               {!unlocked ? (
                 /* PIN Lock Screen */
                 <div className="mx-auto mt-8 max-w-xs text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E9B44C]/30 text-[#D64045]">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E9B44C]/30 text-[#D64045] dark:bg-[#E9B44C]/20 dark:text-[#E9B44C]">
                     <KeyRound className="h-7 w-7" />
                   </div>
-                  <h3 className="mt-4 font-display text-2xl font-bold text-[#2D3748]">
+                  <h3 className="mt-4 font-display text-2xl font-bold text-[#2D3748] dark:text-[#F4EFE6]">
                     Enter Demo PIN
                   </h3>
-                  <p className="mt-1.5 text-sm text-[#2D3748]/70">
+                  <p className="mt-1.5 text-sm text-[#2D3748]/70 dark:text-[#F4EFE6]/70">
                     Unlock quick live editing for the WhatsApp number, Special Offer
                     banner, and top menu items.
                   </p>
@@ -159,15 +159,15 @@ export function AdminDrawer({ isOpen }) {
                       }}
                       placeholder="••••"
                       autoFocus
-                      className={`w-full rounded-xl border bg-[#F4F1EA] px-4 py-3 text-center font-sans text-2xl font-bold tracking-[0.5em] text-[#2D3748] focus:outline-none focus:ring-2 ${
+                      className={`w-full rounded-xl border bg-[#F4F1EA] px-4 py-3 text-center font-sans text-2xl font-bold tracking-[0.5em] text-[#2D3748] focus:outline-none focus:ring-2 dark:bg-[#231F1B] dark:text-[#F4EFE6] ${
                         pinError
                           ? 'border-[#D64045] ring-[#D64045]/30'
-                          : 'border-[#E2DBCC] focus:border-[#D64045] focus:ring-[#D64045]/20'
+                          : 'border-[#E2DBCC] focus:border-[#D64045] focus:ring-[#D64045]/20 dark:border-[#3A332C]'
                       }`}
                     />
 
                     {pinError && (
-                      <p className="text-xs font-semibold text-[#D64045]">
+                      <p className="text-xs font-semibold text-[#D64045] dark:text-[#EA5E63]">
                         Incorrect PIN. Try 1234 for the client pitch demo.
                       </p>
                     )}
@@ -180,30 +180,32 @@ export function AdminDrawer({ isOpen }) {
                     </button>
                   </form>
 
-                  <p className="mt-5 rounded-xl bg-[#F4F1EA] px-3 py-2 text-xs font-medium text-[#2D3748]/70">
+                  <p className="mt-5 rounded-xl bg-[#F4F1EA] px-3 py-2 text-xs font-medium text-[#2D3748]/70 dark:bg-[#231F1B] dark:text-[#F4EFE6]/70">
                     Client Demo PIN:{' '}
-                    <span className="font-mono font-bold text-[#2D3748]">1234</span>
+                    <span className="font-mono font-bold text-[#2D3748] dark:text-[#E9B44C]">
+                      1234
+                    </span>
                   </p>
                 </div>
               ) : (
                 /* Unlocked Controls */
                 <div className="space-y-6">
                   {savedNotice && (
-                    <div className="flex items-center gap-2 rounded-xl border border-[#2F855A]/30 bg-[#2F855A]/10 px-3.5 py-2.5 text-xs font-semibold text-[#2F855A]">
+                    <div className="flex items-center gap-2 rounded-xl border border-[#2F855A]/30 bg-[#2F855A]/10 px-3.5 py-2.5 text-xs font-semibold text-[#2F855A] dark:border-[#48BB78]/40 dark:bg-[#2F855A]/20 dark:text-[#68D391]">
                       <Check className="h-4 w-4 shrink-0" />
                       <span>{savedNotice}</span>
                     </div>
                   )}
 
                   {/* 1. WhatsApp Number Live Edit */}
-                  <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4">
+                  <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4 dark:border-[#36302A] dark:bg-[#231F1B]">
                     <div className="flex items-center gap-2">
-                      <MessageCircle className="h-4 w-4 text-[#D64045]" />
-                      <h3 className="font-display text-base font-bold text-[#2D3748]">
+                      <MessageCircle className="h-4 w-4 text-[#D64045] dark:text-[#EA5E63]" />
+                      <h3 className="font-display text-base font-bold text-[#2D3748] dark:text-[#F4EFE6]">
                         WhatsApp &amp; Phone Number
                       </h3>
                     </div>
-                    <p className="mt-1 text-xs text-[#2D3748]/70">
+                    <p className="mt-1 text-xs text-[#2D3748]/70 dark:text-[#F4EFE6]/65">
                       Updates all Order buttons &amp; click-to-call links instantly.
                     </p>
                     <form onSubmit={handleSaveWhatsapp} className="mt-3 flex gap-2">
@@ -212,7 +214,7 @@ export function AdminDrawer({ isOpen }) {
                         value={whatsappInput}
                         onChange={(e) => setWhatsappInput(e.target.value)}
                         placeholder="918972365233"
-                        className="min-w-0 flex-1 rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm font-semibold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none"
+                        className="min-w-0 flex-1 rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm font-semibold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
                       />
                       <button
                         type="submit"
@@ -228,7 +230,7 @@ export function AdminDrawer({ isOpen }) {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#2D3748]/65 hover:text-[#D64045]"
+                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#2D3748]/65 hover:text-[#D64045] dark:text-[#F4EFE6]/60 dark:hover:text-[#E9B44C]"
                     >
                       <span>Live link: wa.me/{config.business.whatsappNumber}</span>
                       <ExternalLink className="h-3 w-3" />
@@ -236,11 +238,11 @@ export function AdminDrawer({ isOpen }) {
                   </section>
 
                   {/* 2. Special Offer Banner Toggle & Editor */}
-                  <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4">
+                  <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4 dark:border-[#36302A] dark:bg-[#231F1B]">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <Sparkles className="h-4 w-4 text-[#E9B44C]" />
-                        <h3 className="font-display text-base font-bold text-[#2D3748]">
+                        <h3 className="font-display text-base font-bold text-[#2D3748] dark:text-[#F4EFE6]">
                           Special Offer Banner
                         </h3>
                       </div>
@@ -260,7 +262,9 @@ export function AdminDrawer({ isOpen }) {
                           )
                         }}
                         className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-                          config.specialOffer.enabled ? 'bg-[#D64045]' : 'bg-[#CBC4B5]'
+                          config.specialOffer.enabled
+                            ? 'bg-[#D64045]'
+                            : 'bg-[#CBC4B5] dark:bg-[#49413A]'
                         }`}
                       >
                         <span
@@ -275,7 +279,7 @@ export function AdminDrawer({ isOpen }) {
 
                     <div className="mt-3 space-y-2.5">
                       <div>
-                        <label className="block text-[11px] font-bold text-[#2D3748]/70 uppercase">
+                        <label className="block text-[11px] font-bold text-[#2D3748]/70 uppercase dark:text-[#F4EFE6]/65">
                           Badge Label
                         </label>
                         <input
@@ -284,11 +288,11 @@ export function AdminDrawer({ isOpen }) {
                           onChange={(e) =>
                             updateSpecialOffer({ badge: e.target.value })
                           }
-                          className="mt-1 w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm font-medium text-[#2D3748] focus:border-[#D64045] focus:outline-none"
+                          className="mt-1 w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm font-medium text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-[#2D3748]/70 uppercase">
+                        <label className="block text-[11px] font-bold text-[#2D3748]/70 uppercase dark:text-[#F4EFE6]/65">
                           Offer Message
                         </label>
                         <textarea
@@ -297,32 +301,32 @@ export function AdminDrawer({ isOpen }) {
                           onChange={(e) =>
                             updateSpecialOffer({ text: e.target.value })
                           }
-                          className="mt-1 w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm text-[#2D3748] focus:border-[#D64045] focus:outline-none"
+                          className="mt-1 w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
                         />
                       </div>
                     </div>
                   </section>
 
                   {/* 3. Edit Top Menu Items */}
-                  <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4">
+                  <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4 dark:border-[#36302A] dark:bg-[#231F1B]">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <Utensils className="h-4 w-4 text-[#D64045]" />
-                        <h3 className="font-display text-base font-bold text-[#2D3748]">
+                        <Utensils className="h-4 w-4 text-[#D64045] dark:text-[#EA5E63]" />
+                        <h3 className="font-display text-base font-bold text-[#2D3748] dark:text-[#F4EFE6]">
                           Edit Top Menu Items
                         </h3>
                       </div>
                       <button
                         type="button"
                         onClick={() => setShowAllMenu((prev) => !prev)}
-                        className="rounded-lg bg-[#FDFBF7] px-2.5 py-1 text-[11px] font-bold text-[#2D3748]/75 hover:text-[#D64045]"
+                        className="rounded-lg bg-[#FDFBF7] px-2.5 py-1 text-[11px] font-bold text-[#2D3748]/75 hover:text-[#D64045] dark:bg-[#181512] dark:text-[#F4EFE6]/75 dark:hover:text-[#E9B44C]"
                       >
                         {showAllMenu
                           ? 'Top Items Only'
                           : `Show All (${config.menuItems.length})`}
                       </button>
                     </div>
-                    <p className="mt-1 text-xs text-[#2D3748]/70">
+                    <p className="mt-1 text-xs text-[#2D3748]/70 dark:text-[#F4EFE6]/65">
                       Changes save automatically to localStorage and update the menu live.
                     </p>
 
@@ -330,10 +334,10 @@ export function AdminDrawer({ isOpen }) {
                       {editableItems.map((item) => (
                         <div
                           key={item.id}
-                          className="rounded-xl border border-[#E4DDD0] bg-[#FDFBF7] p-3"
+                          className="rounded-xl border border-[#E4DDD0] bg-[#FDFBF7] p-3 dark:border-[#3A332C] dark:bg-[#181512]"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-bold text-[#D64045]">
+                            <span className="text-[11px] font-bold text-[#D64045] dark:text-[#E9B44C]">
                               {item.category}
                             </span>
                             <button
@@ -343,8 +347,8 @@ export function AdminDrawer({ isOpen }) {
                               }
                               className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
                                 item.isVeg
-                                  ? 'bg-[#2F855A]/15 text-[#2F855A]'
-                                  : 'bg-[#C53030]/15 text-[#C53030]'
+                                  ? 'bg-[#2F855A]/15 text-[#2F855A] dark:bg-[#48BB78]/20 dark:text-[#68D391]'
+                                  : 'bg-[#C53030]/15 text-[#C53030] dark:bg-[#F56565]/20 dark:text-[#FC8181]'
                               }`}
                             >
                               {item.isVeg ? '● Veg' : '● Non-Veg'}
@@ -359,10 +363,10 @@ export function AdminDrawer({ isOpen }) {
                               onChange={(e) =>
                                 updateMenuItem(item.id, { name: e.target.value })
                               }
-                              className="col-span-8 rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 px-2.5 py-1.5 text-xs font-semibold text-[#2D3748] focus:border-[#D64045] focus:outline-none"
+                              className="col-span-8 rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 px-2.5 py-1.5 text-xs font-semibold text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]"
                             />
                             <div className="relative col-span-4">
-                              <span className="pointer-events-none absolute left-2.5 top-1.5 text-xs font-bold text-[#2D3748]/60">
+                              <span className="pointer-events-none absolute left-2.5 top-1.5 text-xs font-bold text-[#2D3748]/60 dark:text-[#F4EFE6]/60">
                                 ₹
                               </span>
                               <input
@@ -375,7 +379,7 @@ export function AdminDrawer({ isOpen }) {
                                     price: Math.max(0, Number(e.target.value) || 0),
                                   })
                                 }
-                                className="w-full rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 py-1.5 pl-6 pr-2 text-xs font-bold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none"
+                                className="w-full rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 py-1.5 pl-6 pr-2 text-xs font-bold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]"
                               />
                             </div>
                           </div>
@@ -389,7 +393,7 @@ export function AdminDrawer({ isOpen }) {
                                 description: e.target.value,
                               })
                             }
-                            className="mt-2 w-full rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 px-2.5 py-1.5 text-xs text-[#2D3748]/85 focus:border-[#D64045] focus:outline-none"
+                            className="mt-2 w-full rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 px-2.5 py-1.5 text-xs text-[#2D3748]/85 focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]/85"
                           />
                         </div>
                       ))}
@@ -401,12 +405,12 @@ export function AdminDrawer({ isOpen }) {
 
             {/* Drawer Footer */}
             {unlocked && (
-              <div className="flex items-center justify-between gap-3 border-t border-[#EAE3D5] bg-[#F4F1EA] px-5 py-3.5">
+              <div className="flex items-center justify-between gap-3 border-t border-[#EAE3D5] bg-[#F4F1EA] px-5 py-3.5 dark:border-[#36302A] dark:bg-[#231F1B]">
                 <button
                   type="button"
                   onClick={handleReset}
                   disabled={!hasCustomOverrides}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3.5 py-2 text-xs font-semibold text-[#2D3748] transition-colors hover:border-[#D64045] hover:text-[#D64045] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3.5 py-2 text-xs font-semibold text-[#2D3748] transition-colors hover:border-[#D64045] hover:text-[#D64045] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6] dark:hover:border-[#E9B44C] dark:hover:text-[#E9B44C]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Reset Defaults</span>
@@ -414,7 +418,7 @@ export function AdminDrawer({ isOpen }) {
                 <button
                   type="button"
                   onClick={() => navigate('/')}
-                  className="rounded-xl bg-[#2D3748] px-4 py-2 text-xs font-bold text-[#FDFBF7] hover:bg-[#1e2633]"
+                  className="rounded-xl bg-[#2D3748] px-4 py-2 text-xs font-bold text-[#FDFBF7] hover:bg-[#1e2633] dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2]"
                 >
                   Done &amp; View Site
                 </button>

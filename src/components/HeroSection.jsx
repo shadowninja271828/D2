@@ -13,16 +13,16 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative overflow-x-clip bg-[#FDFBF7] pb-12 pt-8 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-16"
+      className="relative overflow-x-clip bg-[#FDFBF7] pb-12 pt-8 transition-colors duration-200 dark:bg-[#181512] sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-16"
     >
-      {/* Subtle warm ambient accents (soft paper shapes, zero glassmorphism) */}
+      {/* Subtle warm ambient accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#E9B44C]/12 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#E9B44C]/12 blur-3xl dark:bg-[#E9B44C]/8"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-8 h-64 w-64 rounded-full bg-[#D64045]/8 blur-3xl"
+        className="pointer-events-none absolute -left-24 bottom-8 h-64 w-64 rounded-full bg-[#D64045]/8 blur-3xl dark:bg-[#D64045]/10"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
@@ -34,14 +34,14 @@ export function HeroSection() {
             transition={{ duration: 0.45, ease: 'easeOut' }}
             className="lg:col-span-6"
           >
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E6DFD1] bg-[#F4F1EA] px-3.5 py-1.5 text-xs font-semibold text-[#2D3748]/85 sm:text-sm">
-              <MapPin className="h-3.5 w-3.5 text-[#D64045]" />
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E6DFD1] bg-[#F4F1EA] px-3.5 py-1.5 text-xs font-semibold text-[#2D3748]/85 dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]/85 sm:text-sm">
+              <MapPin className="h-3.5 w-3.5 text-[#D64045] dark:text-[#E05257]" />
               <span>{config.hero.eyebrow}</span>
             </div>
 
-            <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-[#2D3748] sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-[#2D3748] dark:text-[#F4EFE6] sm:text-5xl lg:text-[3.5rem]">
               Tarakeswar&apos;s{' '}
-              <span className="relative inline-block text-[#D64045]">
+              <span className="relative inline-block text-[#D64045] dark:text-[#EA5E63]">
                 Aesthetic Café.
                 <svg
                   aria-hidden="true"
@@ -59,7 +59,7 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#2D3748]/80 sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#2D3748]/80 dark:text-[#F4EFE6]/75 sm:text-lg">
               {config.hero.subheadline}
             </p>
 
@@ -67,10 +67,10 @@ export function HeroSection() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#menu"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#2D3748] px-6 py-3.5 text-sm font-semibold text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1f2733] sm:flex-none sm:text-base"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#2D3748] px-6 py-3.5 text-sm font-semibold text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1f2733] dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2] sm:flex-none sm:text-base"
               >
                 <span>Explore Menu</span>
-                <ArrowDownRight className="h-4 w-4 text-[#E9B44C]" />
+                <ArrowDownRight className="h-4 w-4 text-[#E9B44C] dark:text-[#D64045]" />
               </a>
 
               <a
@@ -85,15 +85,15 @@ export function HeroSection() {
             </div>
 
             {/* Warm Brand Motto & Perks */}
-            <div className="mt-8 border-t border-[#EAE3D5] pt-5">
-              <p className="font-display text-sm font-bold tracking-wide text-[#2D3748]/75">
+            <div className="mt-8 border-t border-[#EAE3D5] pt-5 dark:border-[#36302A]">
+              <p className="font-display text-sm font-bold tracking-wide text-[#2D3748]/75 dark:text-[#F4EFE6]/75">
                 {config.business.tagline}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {config.hero.quickPerks.map((perk) => (
                   <span
                     key={perk}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#F4F1EA] px-3 py-1.5 text-xs font-medium text-[#2D3748]/85"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#F4F1EA] px-3 py-1.5 text-xs font-medium text-[#2D3748]/85 dark:bg-[#231F1B] dark:text-[#F4EFE6]/85"
                   >
                     <Sparkles className="h-3 w-3 text-[#E9B44C]" />
                     {perk}
@@ -110,8 +110,8 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.08, ease: 'easeOut' }}
             className="relative lg:col-span-6"
           >
-            <div className="relative rounded-2xl border border-[#E7E0D2] bg-[#F4F1EA] p-2.5 shadow-[0_20px_50px_-24px_rgba(45,55,72,0.28)] sm:p-3">
-              <div className="overflow-hidden rounded-xl bg-[#EDE7DB]">
+            <div className="relative rounded-2xl border border-[#E7E0D2] bg-[#F4F1EA] p-2.5 shadow-[0_20px_50px_-24px_rgba(45,55,72,0.28)] dark:border-[#36302A] dark:bg-[#231F1B] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] sm:p-3">
+              <div className="overflow-hidden rounded-xl bg-[#EDE7DB] dark:bg-[#2D2722]">
                 <img
                   src={config.hero.image}
                   alt={config.hero.imageAlt}
@@ -125,7 +125,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 12, rotate: -2 }}
                 animate={{ opacity: 1, y: 0, rotate: -2 }}
                 transition={{ duration: 0.45, delay: 0.25, ease: 'easeOut' }}
-                className="absolute -bottom-4 left-4 flex items-center gap-2.5 rounded-2xl border-2 border-[#FDFBF7] bg-[#E9B44C] px-4 py-2.5 text-[#2D3748] shadow-[0_12px_28px_-10px_rgba(45,55,72,0.35)] sm:-bottom-5 sm:left-6 sm:px-5 sm:py-3"
+                className="absolute -bottom-4 left-4 flex items-center gap-2.5 rounded-2xl border-2 border-[#FDFBF7] bg-[#E9B44C] px-4 py-2.5 text-[#2D3748] shadow-[0_12px_28px_-10px_rgba(45,55,72,0.35)] dark:border-[#181512] sm:-bottom-5 sm:left-6 sm:px-5 sm:py-3"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#D64045] text-[#FDFBF7] shadow-xs">
                   <Flame className="h-4 w-4" />
@@ -141,7 +141,7 @@ export function HeroSection() {
               </motion.div>
 
               {/* Subtle Top-Right Hours Pill */}
-              <div className="absolute right-5 top-5 hidden rounded-xl bg-[#FDFBF7]/95 px-3 py-1.5 text-xs font-semibold text-[#2D3748] shadow-xs sm:block">
+              <div className="absolute right-5 top-5 hidden rounded-xl bg-[#FDFBF7]/95 px-3 py-1.5 text-xs font-semibold text-[#2D3748] shadow-xs dark:bg-[#181512]/90 dark:text-[#F4EFE6] sm:block">
                 {config.business.hours}
               </div>
             </div>

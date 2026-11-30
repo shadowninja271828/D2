@@ -9,10 +9,11 @@ import { SpecialOfferBanner } from './components/SpecialOfferBanner'
 import { VibeGallery } from './components/VibeGallery'
 import { VisitSection } from './components/VisitSection'
 import { RestaurantProvider } from './context/RestaurantContext'
+import { ThemeProvider } from './context/ThemeContext'
 
 function CafeBrochurePage({ adminOpen = false }) {
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#2D3748]">
+    <div className="min-h-screen bg-[#FDFBF7] text-[#2D3748] transition-colors duration-200 dark:bg-[#181512] dark:text-[#F4EFE6]">
       <SpecialOfferBanner />
       <Header />
       <main>
@@ -30,15 +31,17 @@ function CafeBrochurePage({ adminOpen = false }) {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <RestaurantProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<CafeBrochurePage adminOpen={false} />} />
-            <Route path="/admin" element={<CafeBrochurePage adminOpen={true} />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </BrowserRouter>
-      </RestaurantProvider>
+      <ThemeProvider>
+        <RestaurantProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<CafeBrochurePage adminOpen={false} />} />
+              <Route path="/admin" element={<CafeBrochurePage adminOpen={true} />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </RestaurantProvider>
+      </ThemeProvider>
     </MotionConfig>
   )
 }

@@ -36,6 +36,12 @@ export const restaurantConfig = {
     secondaryAccent: '#E9B44C', // Warm Mustard (Logo Yellow)
     vegGreen: '#2F855A',
     nonVegRed: '#C53030',
+    dark: {
+      primaryBg: '#181512', // Warm Espresso
+      secondarySurface: '#231F1B', // Roasted Paper
+      primaryText: '#F4EFE6', // Soft Warm Cream
+      border: '#36302A',
+    },
   },
 
   specialOffer: {

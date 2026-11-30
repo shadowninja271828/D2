@@ -42,20 +42,20 @@ export function VibeGallery() {
   return (
     <section
       id="vibe"
-      className="border-y border-[#EAE3D5] bg-[#F4F1EA] py-14 sm:py-20"
+      className="border-y border-[#EAE3D5] bg-[#F4F1EA] py-14 transition-colors duration-200 dark:border-[#36302A] dark:bg-[#201C18] sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header Row */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FDFBF7] px-3 py-1 text-xs font-bold tracking-wide text-[#D64045] uppercase">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FDFBF7] px-3 py-1 text-xs font-bold tracking-wide text-[#D64045] uppercase dark:bg-[#2A2520] dark:text-[#EA5E63]">
               <Sparkles className="h-3.5 w-3.5 text-[#E9B44C]" />
               <span>The Vibe &amp; Events</span>
             </div>
-            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#2D3748] sm:text-4xl">
+            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#2D3748] dark:text-[#F4EFE6] sm:text-4xl">
               Made for Unhurried Hangouts
             </h2>
-            <p className="mt-1.5 max-w-xl text-sm text-[#2D3748]/75 sm:text-base">
+            <p className="mt-1.5 max-w-xl text-sm text-[#2D3748]/75 dark:text-[#F4EFE6]/70 sm:text-base">
               Warm lights, good playlists, and comfort plates worth sharing—swipe through
               what makes Slice N Sip Tarakeswar&apos;s favorite evening adda.
             </p>
@@ -67,7 +67,7 @@ export function VibeGallery() {
               type="button"
               onClick={() => scrollStrip('prev')}
               aria-label="Scroll gallery left"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3DCCD] bg-[#FDFBF7] text-[#2D3748] transition-colors hover:border-[#D64045] hover:text-[#D64045]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3DCCD] bg-[#FDFBF7] text-[#2D3748] transition-colors hover:border-[#D64045] hover:text-[#D64045] dark:border-[#3A332C] dark:bg-[#2A2520] dark:text-[#F4EFE6] dark:hover:border-[#E9B44C] dark:hover:text-[#E9B44C]"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -75,7 +75,7 @@ export function VibeGallery() {
               type="button"
               onClick={() => scrollStrip('next')}
               aria-label="Scroll gallery right"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3DCCD] bg-[#FDFBF7] text-[#2D3748] transition-colors hover:border-[#D64045] hover:text-[#D64045]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3DCCD] bg-[#FDFBF7] text-[#2D3748] transition-colors hover:border-[#D64045] hover:text-[#D64045] dark:border-[#3A332C] dark:bg-[#2A2520] dark:text-[#F4EFE6] dark:hover:border-[#E9B44C] dark:hover:text-[#E9B44C]"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -94,25 +94,25 @@ export function VibeGallery() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35, delay: index * 0.06, ease: 'easeOut' }}
-              className="group flex w-[84vw] max-w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-[#E6DFD1] bg-[#FDFBF7] shadow-[0_10px_28px_-18px_rgba(45,55,72,0.25)] sm:w-[320px]"
+              className="group flex w-[84vw] max-w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-[#E6DFD1] bg-[#FDFBF7] shadow-[0_10px_28px_-18px_rgba(45,55,72,0.25)] dark:border-[#3A332C] dark:bg-[#29241F] sm:w-[320px]"
             >
-              <div className="relative overflow-hidden bg-[#EDE7DB]">
+              <div className="relative overflow-hidden bg-[#EDE7DB] dark:bg-[#1E1A16]">
                 <VibeCardImage
                   src={card.image}
                   alt={card.title}
                   fallbackSrc={config.hero.image}
                 />
-                <span className="absolute left-3 top-3 rounded-xl bg-[#FDFBF7]/95 px-3 py-1 font-display text-xs font-bold text-[#2D3748] shadow-xs">
+                <span className="absolute left-3 top-3 rounded-xl bg-[#FDFBF7]/95 px-3 py-1 font-display text-xs font-bold text-[#2D3748] shadow-xs dark:bg-[#181512]/90 dark:text-[#F4EFE6]">
                   {card.tag}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <h3 className="font-display text-xl font-bold text-[#2D3748]">
+                  <h3 className="font-display text-xl font-bold text-[#2D3748] dark:text-[#F4EFE6]">
                     {card.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#2D3748]/75">
+                  <p className="mt-2 text-sm leading-relaxed text-[#2D3748]/75 dark:text-[#F4EFE6]/70">
                     {card.description}
                   </p>
                 </div>
@@ -122,7 +122,7 @@ export function VibeGallery() {
                     href={eventBookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#D64045] transition-colors hover:text-[#b42f34]"
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#D64045] transition-colors hover:text-[#b42f34] dark:text-[#E9B44C] dark:hover:text-[#f2c975]"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     <span>Enquire for Birthday / Group Booking</span>
@@ -134,7 +134,7 @@ export function VibeGallery() {
         </div>
 
         {/* Mobile Swipe Hint */}
-        <p className="mt-2 text-center text-xs font-medium text-[#2D3748]/55 sm:hidden">
+        <p className="mt-2 text-center text-xs font-medium text-[#2D3748]/55 dark:text-[#F4EFE6]/50 sm:hidden">
           Swipe left to explore more vibes &rarr;
         </p>
       </div>
