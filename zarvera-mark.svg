@@ -1,16 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Zarvera Restaurant">
-  <circle cx="60" cy="60" r="58" fill="#8E2929" />
-  <circle cx="60" cy="60" r="51" fill="none" stroke="#C48B28" stroke-width="2.5" />
-  <circle cx="60" cy="60" r="46" fill="none" stroke="#C48B28" stroke-width="1" stroke-opacity="0.55" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="ZarVera Restaurant">
+  <circle cx="60" cy="60" r="58" fill="#12100E" />
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#D4AF37" stroke-width="2.5" />
+  <path
+    d="M42 42c-6 0-10-4.2-10-9.5 0-4.8 3.6-8.8 8.4-9.4C42.2 17.5 47.7 14 54 14h12c6.3 0 11.8 3.5 13.6 9.1 4.8.6 8.4 4.6 8.4 9.4 0 5.3-4 9.5-10 9.5H42Z"
+    fill="none"
+    stroke="#D4AF37"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path d="M43 42v8h34v-8" fill="none" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" />
   <text
     x="60"
-    y="78"
+    y="87"
     text-anchor="middle"
-    font-family="Georgia, 'Playfair Display', serif"
-    font-size="60"
+    font-family="Georgia, 'Cormorant Garamond', serif"
+    font-style="italic"
+    font-size="40"
     font-weight="700"
-    fill="#FBF8F3"
-  >Z</text>
-  <circle cx="60" cy="22" r="3" fill="#C48B28" />
-  <circle cx="60" cy="98" r="3" fill="#C48B28" />
+    fill="#D4AF37"
+  >ZV</text>
 </svg>
