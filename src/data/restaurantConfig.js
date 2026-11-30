@@ -1,0 +1,430 @@
+/**
+ * Centralized configuration for Slice N Sip (Tarakeswar).
+ * Edit business details, brand palette, special offer banner, gallery cards,
+ * and menu items right here for effortless client customization.
+ */
+
+export const restaurantConfig = {
+  business: {
+    name: 'Slice N Sip',
+    tagline: 'Good Slice. Good Sip. Good Times.',
+    city: 'Tarakeswar',
+    logoUrl: '/logo.jpg',
+    address: 'Padmapukur, Bhimpur Road, Tarakeswar',
+    fullAddress: 'Padmapukur, Bhimpur Road, Tarakeswar, West Bengal 712410',
+    landmark: 'Near Padmapukur, Bhimpur Road',
+    phoneDisplay: '8972365233',
+    phoneFormatted: '+91 89723 65233',
+    whatsappNumber: '918972365233',
+    whatsappDefaultMessage:
+      "Hi Slice N Sip! I'd like to place an order from your menu.",
+    hours: 'Open Daily • 11:00 AM – 10:30 PM',
+    instagramHandle: '@slicensip_tarakeswar',
+    instagramUrl: 'https://www.instagram.com/',
+    mapsQuery: 'Padmapukur, Bhimpur Road, Tarakeswar',
+    mapsExternalUrl:
+      'https://www.google.com/maps/search/?api=1&query=Padmapukur%2C+Bhimpur+Road%2C+Tarakeswar',
+    mapsEmbedUrl:
+      'https://maps.google.com/maps?q=Padmapukur%2C%20Bhimpur%20Road%2C%20Tarakeswar&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  },
+
+  brandColors: {
+    primaryBg: '#FDFBF7', // Warm Cream
+    secondarySurface: '#F4F1EA', // Soft Paper
+    primaryText: '#2D3748', // Deep Charcoal
+    primaryAccent: '#D64045', // Soft Tomato (Logo Red)
+    secondaryAccent: '#E9B44C', // Warm Mustard (Logo Yellow)
+    vegGreen: '#2F855A',
+    nonVegRed: '#C53030',
+  },
+
+  specialOffer: {
+    enabled: true,
+    badge: 'Crispy Deal',
+    text: 'Free Iced Tea on orders above ₹499 — Dine-in & WhatsApp Pickup!',
+  },
+
+  hero: {
+    eyebrow: 'Padmapukur, Tarakeswar • Open Daily',
+    headline: "Tarakeswar's Aesthetic Café.",
+    subheadline:
+      'Multi-cuisine comfort food—Pizza, Burger, Momo, Sandwich & Pasta.',
+    floatingBadge: 'Crispy Break.',
+    floatingBadgeSub: 'Freshly baked & brewed',
+    image: '/images/hero-cafe.jpg',
+    imageAlt:
+      'Warm table at Slice N Sip cafe with cheesy pizza, crispy burger, momos, and chilled drinks',
+    quickPerks: [
+      'Freshly Made to Order',
+      'Pocket-Friendly Hangout',
+      'Cozy Dine-In & Quick Pickup',
+    ],
+  },
+
+  menuCategories: [
+    'Pizza',
+    'Burger',
+    'Momo',
+    'Sandwiches & Pasta',
+    'Juice & Shakes',
+    'Tea/Coffee',
+    'Ice Cream',
+  ],
+
+  menuItems: [
+    // Pizza
+    {
+      id: 'pizza-margherita',
+      category: 'Pizza',
+      name: 'Classic Cheese Margherita',
+      description:
+        'Hand-stretched crust layered with tangy herb tomato sauce, melted mozzarella & fresh basil.',
+      price: 149,
+      isVeg: true,
+      featured: true,
+      tag: 'Bestseller',
+    },
+    {
+      id: 'pizza-tandoori-paneer',
+      category: 'Pizza',
+      name: 'Tandoori Paneer Pizza',
+      description:
+        'Smoky spiced paneer cubes, crunchy capsicum, red onions & creamy tandoori drizzle.',
+      price: 219,
+      isVeg: true,
+      featured: true,
+      tag: "Chef's Pick",
+    },
+    {
+      id: 'pizza-farmhouse',
+      category: 'Pizza',
+      name: 'Farmhouse Veggie Crunch',
+      description:
+        'Sweet golden corn, bell peppers, black olives, mushrooms & generous cheese pull.',
+      price: 199,
+      isVeg: true,
+      featured: false,
+    },
+    {
+      id: 'pizza-bbq-chicken',
+      category: 'Pizza',
+      name: 'BBQ Chicken Overload',
+      description:
+        'Juicy roasted chicken chunks, smoky barbecue glaze, jalapeños & bubbling mozzarella.',
+      price: 249,
+      isVeg: false,
+      featured: true,
+      tag: 'Popular',
+    },
+    {
+      id: 'pizza-peri-peri-chicken',
+      category: 'Pizza',
+      name: 'Peri-Peri Chicken Feast',
+      description:
+        'Fiery peri-peri tossed chicken, charred onions & cool house garlic mayo swirl.',
+      price: 259,
+      isVeg: false,
+      featured: false,
+    },
+
+    // Burger
+    {
+      id: 'burger-crispy-veg',
+      category: 'Burger',
+      name: 'Crispy Veg Supreme',
+      description:
+        'Golden herb-potato patty, crisp iceberg lettuce, juicy tomato & zesty house burger sauce.',
+      price: 99,
+      isVeg: true,
+      featured: true,
+      tag: 'Crispy',
+    },
+    {
+      id: 'burger-paneer-melt',
+      category: 'Burger',
+      name: 'Double Cheese Paneer Burger',
+      description:
+        'Crumb-fried cottage cheese fillet stacked with double cheddar melt & creamy mint mayo.',
+      price: 139,
+      isVeg: true,
+      featured: false,
+    },
+    {
+      id: 'burger-crispy-chicken',
+      category: 'Burger',
+      name: 'Classic Crispy Chicken',
+      description:
+        'Crunchy spiced chicken fillet, fresh slaw, pickled gherkins & smoky chipotle dressing.',
+      price: 129,
+      isVeg: false,
+      featured: true,
+      tag: 'Bestseller',
+    },
+    {
+      id: 'burger-bbq-chicken',
+      category: 'Burger',
+      name: 'Smoky BBQ Chicken Burger',
+      description:
+        'Tender grilled chicken patty, caramelized onions, cheddar slice & rich barbecue sauce.',
+      price: 159,
+      isVeg: false,
+      featured: false,
+    },
+
+    // Momo
+    {
+      id: 'momo-veg-steam',
+      category: 'Momo',
+      name: 'Classic Veg Steam Momo (6 pcs)',
+      description:
+        'Delicate hand-folded dumplings stuffed with seasoned garden veggies & fiery red chutney.',
+      price: 79,
+      isVeg: true,
+      featured: false,
+    },
+    {
+      id: 'momo-kurkure-veg',
+      category: 'Momo',
+      name: 'Crispy Kurkure Veg Momo (6 pcs)',
+      description:
+        'Crunchy golden-crusted momos served piping hot with creamy mayo & spicy Schezwan dip.',
+      price: 109,
+      isVeg: true,
+      featured: true,
+      tag: 'Must Try',
+    },
+    {
+      id: 'momo-chicken-steam',
+      category: 'Momo',
+      name: 'Juicy Chicken Steam Momo (6 pcs)',
+      description:
+        'Succulent herb-spiced minced chicken dumplings paired with our signature tomato-chili dip.',
+      price: 99,
+      isVeg: false,
+      featured: true,
+      tag: 'Bestseller',
+    },
+    {
+      id: 'momo-tandoori-chicken',
+      category: 'Momo',
+      name: 'Pan-Tossed Tandoori Chicken Momo',
+      description:
+        'Wok-tossed chicken momos glazed in smoky spiced masala gravy & topped with fresh coriander.',
+      price: 139,
+      isVeg: false,
+      featured: false,
+    },
+
+    // Sandwiches & Pasta
+    {
+      id: 'sp-cheese-grill-sandwich',
+      category: 'Sandwiches & Pasta',
+      name: 'Bombay Cheese Grilled Sandwich',
+      description:
+        'Golden-buttered triple-decker toast packed with fresh veggies, mint chutney & melted cheese.',
+      price: 99,
+      isVeg: true,
+      featured: false,
+    },
+    {
+      id: 'sp-chicken-club-sandwich',
+      category: 'Sandwiches & Pasta',
+      name: 'Smoky Chicken Club Sandwich',
+      description:
+        'Toasted sandwich layered with herb-shredded chicken, crisp lettuce & peppery house mayo.',
+      price: 139,
+      isVeg: false,
+      featured: false,
+    },
+    {
+      id: 'sp-alfredo-pasta',
+      category: 'Sandwiches & Pasta',
+      name: 'Creamy Alfredo White Sauce Pasta',
+      description:
+        'Penne tossed in velvety roasted-garlic cream sauce with sweet corn, olives & Italian herbs.',
+      price: 169,
+      isVeg: true,
+      featured: true,
+      tag: 'Popular',
+    },
+    {
+      id: 'sp-arrabbiata-pasta',
+      category: 'Sandwiches & Pasta',
+      name: 'Tangy Arrabbiata Red Sauce Pasta',
+      description:
+        'Slow-simmered tomato-basil sauce with chili flakes, sautéed peppers & parmesan dust.',
+      price: 159,
+      isVeg: true,
+      featured: false,
+    },
+    {
+      id: 'sp-pink-chicken-pasta',
+      category: 'Sandwiches & Pasta',
+      name: 'Pink Sauce Chicken Penne',
+      description:
+        'Creamy tomato-alfredo blend tossed with tender grilled chicken strips & toasted garlic bread.',
+      price: 199,
+      isVeg: false,
+      featured: false,
+    },
+
+    // Juice & Shakes
+    {
+      id: 'js-belgian-choco-shake',
+      category: 'Juice & Shakes',
+      name: 'Belgian Chocolate Thick Shake',
+      description:
+        'Rich dark cocoa and creamy ice cream blended ultra-thick with glossy chocolate fudge swirl.',
+      price: 129,
+      isVeg: true,
+      featured: true,
+      tag: 'Bestseller',
+    },
+    {
+      id: 'js-oreo-shake',
+      category: 'Juice & Shakes',
+      name: 'Oreo Crumble Thick Shake',
+      description:
+        'Crunchy Oreo cookies whipped into chilled vanilla cream and topped with cookie crumble.',
+      price: 139,
+      isVeg: true,
+      featured: false,
+    },
+    {
+      id: 'js-virgin-mojito',
+      category: 'Juice & Shakes',
+      name: 'Fresh Mint Virgin Mojito',
+      description:
+        'Muddled garden mint, tangy lime squeeze, chilled sparkling soda & crushed ice.',
+      price: 89,
+      isVeg: true,
+      featured: false,
+    },
+    {
+      id: 'js-mango-cooler',
+      category: 'Juice & Shakes',
+      name: 'Mango Berry Fizz Cooler',
+      description:
+        'Bright tropical mango-berry cooler crafted for sunny Tarakeswar afternoons.',
+      price: 99,
+      isVeg: true,
+      featured: false,
+    },
+
+    // Tea/Coffee
+    {
+      id: 'tc-cold-coffee',
+      category: 'Tea/Coffee',
+      name: 'Signature Cold Coffee',
+      description:
+        'Frothy chilled espresso blended silky smooth with creamy milk & a light cocoa dusting.',
+      price: 109,
+      isVeg: true,
+      featured: true,
+      tag: 'Fan Fav',
+    },
+    {
+      id: 'tc-hazelnut-latte',
+      category: 'Tea/Coffee',
+      name: 'Hazelnut Iced Latte',
+      description:
+        'Bold freshly pulled espresso over chilled milk & aromatic toasted hazelnut syrup.',
+      price: 129,
+      isVeg: true,
+      featured: false,
+    },
+    {
+      id: 'tc-masala-chai',
+      category: 'Tea/Coffee',
+      name: 'Masala Kulhad Chai',
+      description:
+        'Strong Assam tea simmered with crushed ginger, green cardamom & cozy evening warmth.',
+      price: 49,
+      isVeg: true,
+      featured: false,
+    },
+    {
+      id: 'tc-cappuccino',
+      category: 'Tea/Coffee',
+      name: 'Classic Hot Cappuccino',
+      description:
+        'Balanced double-shot espresso crowned with velvety micro-foam for unhurried conversations.',
+      price: 89,
+      isVeg: true,
+      featured: false,
+    },
+
+    // Ice Cream
+    {
+      id: 'ic-brownie-sundae',
+      category: 'Ice Cream',
+      name: 'Warm Brownie Fudge Sundae',
+      description:
+        'Gooey chocolate brownie topped with vanilla bean scoop, warm fudge sauce & roasted nuts.',
+      price: 139,
+      isVeg: true,
+      featured: true,
+      tag: 'Sweet Hit',
+    },
+    {
+      id: 'ic-double-scoop',
+      category: 'Ice Cream',
+      name: 'Double Scoop Classic',
+      description:
+        'Pick any two scoops: Belgian Chocolate, Butterscotch Crunch, Vanilla Bean or Strawberry.',
+      price: 89,
+      isVeg: true,
+      featured: false,
+    },
+    {
+      id: 'ic-waffle-bowl',
+      category: 'Ice Cream',
+      name: 'Caramel Waffle Crunch Bowl',
+      description:
+        'Creamy ice cream scoops nestled inside a crisp waffle bowl with salted caramel drizzle.',
+      price: 119,
+      isVeg: true,
+      featured: false,
+    },
+  ],
+
+  vibeCards: [
+    {
+      id: 'vibe-interiors',
+      tag: 'Aesthetic Interiors',
+      title: 'Warm Glow & Cozy Corners',
+      description:
+        'Soft pendant lighting, rustic wood seating, and leafy corners designed for slow evenings and great photos.',
+      image: '/images/vibe-interiors.jpg',
+    },
+    {
+      id: 'vibe-hangouts',
+      tag: 'Multi-Cuisine Hangouts',
+      title: 'One Table, Every Craving',
+      description:
+        'Cheesy pizzas, crispy burgers, steaming momos, grilled sandwiches & creamy pasta—made for sharing with your squad.',
+      image: '/images/vibe-hangouts.jpg',
+    },
+    {
+      id: 'vibe-events',
+      tag: 'Special Events',
+      title: 'Birthdays & Mini Celebrations',
+      description:
+        'Planning a birthday surprise, college reunion, or evening get-together? Book a cozy decorated corner with custom platters.',
+      image: '/images/vibe-events.jpg',
+    },
+    {
+      id: 'vibe-sips',
+      tag: 'Sip & Chill',
+      title: 'Cold Coffee, Shakes & Chai',
+      description:
+        'From thick Belgian chocolate shakes to frothy cold coffee and kulhad chai—always a good time to sip.',
+      image: '/images/vibe-sips.jpg',
+    },
+  ],
+
+  admin: {
+    demoPin: '1234',
+    storageKey: 'slice_n_sip_demo_config_v1',
+  },
+}

@@ -1,0 +1,428 @@
+import { AnimatePresence, motion } from 'framer-motion'
+import {
+  Check,
+  ExternalLink,
+  KeyRound,
+  Lock,
+  MessageCircle,
+  RotateCcw,
+  Sparkles,
+  Utensils,
+  X,
+} from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useRestaurant } from '../context/useRestaurant'
+import { buildWhatsappUrl } from '../utils/links'
+
+export function AdminDrawer({ isOpen }) {
+  const navigate = useNavigate()
+  const {
+    config,
+    defaultConfig,
+    hasCustomOverrides,
+    updateWhatsappNumber,
+    updateSpecialOffer,
+    updateMenuItem,
+    resetToDefaults,
+  } = useRestaurant()
+
+  const [unlocked, setUnlocked] = useState(false)
+  const [pinInput, setPinInput] = useState('')
+  const [pinError, setPinError] = useState(false)
+
+  const [whatsappInput, setWhatsappInput] = useState(config.business.whatsappNumber)
+  const [savedNotice, setSavedNotice] = useState('')
+  const [showAllMenu, setShowAllMenu] = useState(false)
+
+  // Close on Escape
+  useEffect(() => {
+    if (!isOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') navigate('/')
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isOpen, navigate])
+
+  const editableItems = useMemo(() => {
+    if (showAllMenu) return config.menuItems
+    return config.menuItems.filter((item) => item.featured)
+  }, [config.menuItems, showAllMenu])
+
+  const flashSaved = (label) => {
+    setSavedNotice(label)
+    window.setTimeout(() => setSavedNotice(''), 2000)
+  }
+
+  const handlePinSubmit = (e) => {
+    e.preventDefault()
+    if (pinInput.trim() === defaultConfig.admin.demoPin) {
+      setUnlocked(true)
+      setPinError(false)
+    } else {
+      setPinError(true)
+      setPinInput('')
+    }
+  }
+
+  const handleSaveWhatsapp = (e) => {
+    e.preventDefault()
+    updateWhatsappNumber(whatsappInput)
+    flashSaved('WhatsApp number updated live!')
+  }
+
+  const handleReset = () => {
+    resetToDefaults()
+    setWhatsappInput(defaultConfig.business.whatsappNumber)
+    flashSaved('Restored default restaurantConfig.js values')
+  }
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-50 flex justify-end"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Slice N Sip Local Demo Admin Drawer"
+        >
+          {/* Backdrop */}
+          <motion.button
+            type="button"
+            aria-label="Close admin drawer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => navigate('/')}
+            className="fixed inset-0 bg-[#2D3748]/45"
+          />
+
+          {/* Slide-over Drawer Panel */}
+          <motion.aside
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E4DDD0] bg-[#FDFBF7] shadow-2xl"
+          >
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between border-b border-[#EAE3D5] bg-[#F4F1EA] px-5 py-4">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D64045] text-[#FDFBF7]">
+                  <Lock className="h-4 w-4" />
+                </span>
+                <div>
+                  <h2 className="font-display text-lg font-bold leading-tight text-[#2D3748]">
+                    Demo Pitch Admin
+                  </h2>
+                  <p className="text-xs text-[#2D3748]/65">
+                    Live localStorage overrides • Instant preview
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                aria-label="Close admin panel"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2DBCC] bg-[#FDFBF7] text-[#2D3748] hover:bg-[#ebe5d8]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Drawer Body */}
+            <div className="flex-1 overflow-y-auto p-5">
+              {!unlocked ? (
+                /* PIN Lock Screen */
+                <div className="mx-auto mt-8 max-w-xs text-center">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E9B44C]/30 text-[#D64045]">
+                    <KeyRound className="h-7 w-7" />
+                  </div>
+                  <h3 className="mt-4 font-display text-2xl font-bold text-[#2D3748]">
+                    Enter Demo PIN
+                  </h3>
+                  <p className="mt-1.5 text-sm text-[#2D3748]/70">
+                    Unlock quick live editing for the WhatsApp number, Special Offer
+                    banner, and top menu items.
+                  </p>
+
+                  <form onSubmit={handlePinSubmit} className="mt-6 space-y-3">
+                    <input
+                      type="password"
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={pinInput}
+                      onChange={(e) => {
+                        setPinInput(e.target.value)
+                        if (pinError) setPinError(false)
+                      }}
+                      placeholder="••••"
+                      autoFocus
+                      className={`w-full rounded-xl border bg-[#F4F1EA] px-4 py-3 text-center font-sans text-2xl font-bold tracking-[0.5em] text-[#2D3748] focus:outline-none focus:ring-2 ${
+                        pinError
+                          ? 'border-[#D64045] ring-[#D64045]/30'
+                          : 'border-[#E2DBCC] focus:border-[#D64045] focus:ring-[#D64045]/20'
+                      }`}
+                    />
+
+                    {pinError && (
+                      <p className="text-xs font-semibold text-[#D64045]">
+                        Incorrect PIN. Try 1234 for the client pitch demo.
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      className="w-full rounded-xl bg-[#D64045] px-4 py-3 text-sm font-bold text-[#FDFBF7] transition-colors hover:bg-[#c1353a]"
+                    >
+                      Unlock Demo Controls
+                    </button>
+                  </form>
+
+                  <p className="mt-5 rounded-xl bg-[#F4F1EA] px-3 py-2 text-xs font-medium text-[#2D3748]/70">
+                    Client Demo PIN:{' '}
+                    <span className="font-mono font-bold text-[#2D3748]">1234</span>
+                  </p>
+                </div>
+              ) : (
+                /* Unlocked Controls */
+                <div className="space-y-6">
+                  {savedNotice && (
+                    <div className="flex items-center gap-2 rounded-xl border border-[#2F855A]/30 bg-[#2F855A]/10 px-3.5 py-2.5 text-xs font-semibold text-[#2F855A]">
+                      <Check className="h-4 w-4 shrink-0" />
+                      <span>{savedNotice}</span>
+                    </div>
+                  )}
+
+                  {/* 1. WhatsApp Number Live Edit */}
+                  <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4">
+                    <div className="flex items-center gap-2">
+                      <MessageCircle className="h-4 w-4 text-[#D64045]" />
+                      <h3 className="font-display text-base font-bold text-[#2D3748]">
+                        WhatsApp &amp; Phone Number
+                      </h3>
+                    </div>
+                    <p className="mt-1 text-xs text-[#2D3748]/70">
+                      Updates all Order buttons &amp; click-to-call links instantly.
+                    </p>
+                    <form onSubmit={handleSaveWhatsapp} className="mt-3 flex gap-2">
+                      <input
+                        type="tel"
+                        value={whatsappInput}
+                        onChange={(e) => setWhatsappInput(e.target.value)}
+                        placeholder="918972365233"
+                        className="min-w-0 flex-1 rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm font-semibold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none"
+                      />
+                      <button
+                        type="submit"
+                        className="shrink-0 rounded-xl bg-[#D64045] px-4 py-2 text-xs font-bold text-[#FDFBF7] hover:bg-[#c1353a]"
+                      >
+                        Apply
+                      </button>
+                    </form>
+                    <a
+                      href={buildWhatsappUrl(
+                        config.business.whatsappNumber,
+                        config.business.whatsappDefaultMessage
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#2D3748]/65 hover:text-[#D64045]"
+                    >
+                      <span>Live link: wa.me/{config.business.whatsappNumber}</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </section>
+
+                  {/* 2. Special Offer Banner Toggle & Editor */}
+                  <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <Sparkles className="h-4 w-4 text-[#E9B44C]" />
+                        <h3 className="font-display text-base font-bold text-[#2D3748]">
+                          Special Offer Banner
+                        </h3>
+                      </div>
+
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={config.specialOffer.enabled}
+                        onClick={() => {
+                          updateSpecialOffer({
+                            enabled: !config.specialOffer.enabled,
+                          })
+                          flashSaved(
+                            !config.specialOffer.enabled
+                              ? 'Special Offer banner enabled'
+                              : 'Special Offer banner hidden'
+                          )
+                        }}
+                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                          config.specialOffer.enabled ? 'bg-[#D64045]' : 'bg-[#CBC4B5]'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 rounded-full bg-[#FDFBF7] shadow-xs transition-transform ${
+                            config.specialOffer.enabled
+                              ? 'translate-x-6'
+                              : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    <div className="mt-3 space-y-2.5">
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#2D3748]/70 uppercase">
+                          Badge Label
+                        </label>
+                        <input
+                          type="text"
+                          value={config.specialOffer.badge}
+                          onChange={(e) =>
+                            updateSpecialOffer({ badge: e.target.value })
+                          }
+                          className="mt-1 w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm font-medium text-[#2D3748] focus:border-[#D64045] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#2D3748]/70 uppercase">
+                          Offer Message
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={config.specialOffer.text}
+                          onChange={(e) =>
+                            updateSpecialOffer({ text: e.target.value })
+                          }
+                          className="mt-1 w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm text-[#2D3748] focus:border-[#D64045] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* 3. Edit Top Menu Items */}
+                  <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Utensils className="h-4 w-4 text-[#D64045]" />
+                        <h3 className="font-display text-base font-bold text-[#2D3748]">
+                          Edit Top Menu Items
+                        </h3>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowAllMenu((prev) => !prev)}
+                        className="rounded-lg bg-[#FDFBF7] px-2.5 py-1 text-[11px] font-bold text-[#2D3748]/75 hover:text-[#D64045]"
+                      >
+                        {showAllMenu
+                          ? 'Top Items Only'
+                          : `Show All (${config.menuItems.length})`}
+                      </button>
+                    </div>
+                    <p className="mt-1 text-xs text-[#2D3748]/70">
+                      Changes save automatically to localStorage and update the menu live.
+                    </p>
+
+                    <div className="mt-3 space-y-3">
+                      {editableItems.map((item) => (
+                        <div
+                          key={item.id}
+                          className="rounded-xl border border-[#E4DDD0] bg-[#FDFBF7] p-3"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-bold text-[#D64045]">
+                              {item.category}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateMenuItem(item.id, { isVeg: !item.isVeg })
+                              }
+                              className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                                item.isVeg
+                                  ? 'bg-[#2F855A]/15 text-[#2F855A]'
+                                  : 'bg-[#C53030]/15 text-[#C53030]'
+                              }`}
+                            >
+                              {item.isVeg ? '● Veg' : '● Non-Veg'}
+                            </button>
+                          </div>
+
+                          <div className="mt-2 grid grid-cols-12 gap-2">
+                            <input
+                              type="text"
+                              aria-label={`${item.name} title`}
+                              value={item.name}
+                              onChange={(e) =>
+                                updateMenuItem(item.id, { name: e.target.value })
+                              }
+                              className="col-span-8 rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 px-2.5 py-1.5 text-xs font-semibold text-[#2D3748] focus:border-[#D64045] focus:outline-none"
+                            />
+                            <div className="relative col-span-4">
+                              <span className="pointer-events-none absolute left-2.5 top-1.5 text-xs font-bold text-[#2D3748]/60">
+                                ₹
+                              </span>
+                              <input
+                                type="number"
+                                min={1}
+                                aria-label={`${item.name} price`}
+                                value={item.price}
+                                onChange={(e) =>
+                                  updateMenuItem(item.id, {
+                                    price: Math.max(0, Number(e.target.value) || 0),
+                                  })
+                                }
+                                className="w-full rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 py-1.5 pl-6 pr-2 text-xs font-bold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none"
+                              />
+                            </div>
+                          </div>
+
+                          <textarea
+                            rows={2}
+                            aria-label={`${item.name} description`}
+                            value={item.description}
+                            onChange={(e) =>
+                              updateMenuItem(item.id, {
+                                description: e.target.value,
+                              })
+                            }
+                            className="mt-2 w-full rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 px-2.5 py-1.5 text-xs text-[#2D3748]/85 focus:border-[#D64045] focus:outline-none"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+              )}
+            </div>
+
+            {/* Drawer Footer */}
+            {unlocked && (
+              <div className="flex items-center justify-between gap-3 border-t border-[#EAE3D5] bg-[#F4F1EA] px-5 py-3.5">
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  disabled={!hasCustomOverrides}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3.5 py-2 text-xs font-semibold text-[#2D3748] transition-colors hover:border-[#D64045] hover:text-[#D64045] disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Reset Defaults</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/')}
+                  className="rounded-xl bg-[#2D3748] px-4 py-2 text-xs font-bold text-[#FDFBF7] hover:bg-[#1e2633]"
+                >
+                  Done &amp; View Site
+                </button>
+              </div>
+            )}
+          </motion.aside>
+        </div>
+      )}
+    </AnimatePresence>
+  )
+}

@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FDFBF7;
+  --color-paper: #F4F1EA;
+  --color-charcoal: #2D3748;
+  --color-tomato: #D64045;
+  --color-mustard: #E9B44C;
+  --color-veg: #2F855A;
+  --color-nonveg: #C53030;
+  --font-display: "Quicksand", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FDFBF7;
+    color: #2D3748;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: rgba(214, 64, 69, 0.14);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Soft custom scrollbar for horizontal menu tabs & vibe gallery */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Offset anchor jumps below sticky header */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
