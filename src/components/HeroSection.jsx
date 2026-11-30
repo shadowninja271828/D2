@@ -3,7 +3,7 @@ import { ArrowDownRight, Flame, MapPin, MessageCircle, Sparkles } from 'lucide-r
 import { useRestaurant } from '../context/useRestaurant'
 import { buildWhatsappUrl, externalLinkProps } from '../utils/links'
 
-export function HeroSection() {
+export function HeroSection({ tableNumber, onOpenTableModal }) {
   const { config } = useRestaurant()
   const whatsappHref = buildWhatsappUrl(
     config.business.whatsappNumber,
@@ -81,6 +81,17 @@ export function HeroSection() {
                 <MessageCircle className="h-4 w-4" />
                 <span>Order on WhatsApp</span>
               </a>
+
+              {!tableNumber && (
+                <button
+                  type="button"
+                  onClick={onOpenTableModal}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E9B44C]/75 bg-[#F4F1EA] px-5 py-3 text-sm font-bold text-[#2D3748] shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#ebe5d8] dark:border-[#E9B44C]/45 dark:bg-[#231F1B] dark:text-[#F4EFE6] dark:hover:bg-[#2D2722] sm:w-auto sm:py-3.5 sm:text-base"
+                >
+                  <span aria-hidden="true">📍</span>
+                  <span>Select Table to Order</span>
+                </button>
+              )}
             </div>
 
             {/* Warm Brand Motto & Perks */}

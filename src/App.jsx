@@ -9,6 +9,7 @@ import { HeroSection } from './components/HeroSection'
 import { MenuSection } from './components/MenuSection'
 import { SpecialOfferBanner } from './components/SpecialOfferBanner'
 import { TableBanner } from './components/TableBanner'
+import { TableSelectorModal } from './components/TableSelectorModal'
 import { VibeGallery } from './components/VibeGallery'
 import { VisitSection } from './components/VisitSection'
 import { RestaurantProvider } from './context/RestaurantContext'
@@ -23,8 +24,24 @@ function readTableParam() {
 
 function CafeBrochurePage({ adminOpen = false }) {
   const { config } = useRestaurant()
-  const [tableNumber] = useState(readTableParam)
+  const [tableNumber, setTableNumber] = useState(readTableParam)
+  const [tableModalOpen, setTableModalOpen] = useState(false)
   const [cart, setCart] = useState({})
+
+  const handleSelectTable = (nextTable) => {
+    setTableNumber(nextTable)
+    try {
+      const url = new URL(window.location.href)
+      if (nextTable) {
+        url.searchParams.set('table', nextTable)
+      } else {
+        url.searchParams.delete('table')
+      }
+      window.history.replaceState({}, '', url.toString())
+    } catch {
+      // Ignore history errors in restricted WebViews
+    }
+  }
 
   const handleIncrement = (itemId) => {
     setCart((prev) => ({ ...prev, [itemId]: (prev[itemId] || 0) + 1 }))
@@ -61,9 +78,15 @@ function CafeBrochurePage({ adminOpen = false }) {
     <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#FDFBF7] text-[#2D3748] transition-colors duration-200 dark:bg-[#181512] dark:text-[#F4EFE6]">
       <SpecialOfferBanner />
       <Header />
-      <TableBanner tableNumber={tableNumber} />
+      <TableBanner
+        tableNumber={tableNumber}
+        onChangeTable={() => setTableModalOpen(true)}
+      />
       <main className="w-full overflow-x-clip">
-        <HeroSection />
+        <HeroSection
+          tableNumber={tableNumber}
+          onOpenTableModal={() => setTableModalOpen(true)}
+        />
         <MenuSection
           cart={cart}
           onIncrement={handleIncrement}
@@ -78,6 +101,12 @@ function CafeBrochurePage({ adminOpen = false }) {
         totalCount={totalCount}
         totalPrice={totalPrice}
         tableNumber={tableNumber}
+      />
+      <TableSelectorModal
+        isOpen={tableModalOpen}
+        currentTable={tableNumber}
+        onSelectTable={handleSelectTable}
+        onClose={() => setTableModalOpen(false)}
       />
       <AdminDrawer isOpen={adminOpen} />
     </div>
