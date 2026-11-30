@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   getDefaultDishImage,
   restaurantConfig as defaultConfig,
@@ -84,12 +84,12 @@ export function CafeProvider({ children }) {
   const [toastMessage, setToastMessage] = useState('')
   const [cart, setCart] = useState({})
 
-  const showToast = (message) => {
+  const showToast = useCallback((message) => {
     setToastMessage(message)
     window.setTimeout(() => {
       setToastMessage((prev) => (prev === message ? '' : prev))
     }, 3000)
-  }
+  }, [])
 
   useEffect(() => {
     try {
@@ -274,7 +274,7 @@ export function CafeProvider({ children }) {
     setCart({})
   }
 
-  const addPromoToCart = () => {
+  const addPromoToCart = useCallback(() => {
     const label =
       String(config.specialOffer.itemName || '').trim() ||
       config.specialOffer.badge ||
@@ -284,7 +284,7 @@ export function CafeProvider({ children }) {
       [PROMO_ITEM_ID]: (prev[PROMO_ITEM_ID] || 0) + 1,
     }))
     showToast(`✓ Added "${label}" to cart`)
-  }
+  }, [config.specialOffer.badge, config.specialOffer.itemName, showToast])
 
   const { cartItems, totalCount, totalPrice } = useMemo(() => {
     const items = []
@@ -356,10 +356,12 @@ export function CafeProvider({ children }) {
       tableNumber,
       tableModalOpen,
       toastMessage,
+      showToast,
       cart,
       cartItems,
       totalCount,
       totalPrice,
+      addPromoToCart,
     ]
   )
 

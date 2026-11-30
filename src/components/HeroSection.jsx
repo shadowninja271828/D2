@@ -1,206 +1,187 @@
-import { motion } from 'framer-motion'
-import {
-  ArrowUpRight,
-  Flame,
-  MessageCircle,
-  QrCode,
-  Sparkles,
-  Star,
-  UtensilsCrossed,
-} from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCafe } from '../context/useCafe'
-import { buildWhatsappUrl, externalLinkProps } from '../utils/links'
+import { GoldDiamondDivider } from './GoldDiamondDivider'
+
+const SLIDE_INTERVAL_MS = 6500
 
 export function HeroSection() {
-  const { config, tableNumber, openTableModal } = useCafe()
-  const whatsappHref = buildWhatsappUrl(
-    config.business.whatsappNumber,
-    config.business.whatsappDefaultMessage
-  )
+  const { config } = useCafe()
+  const slides = config.hero.slides || []
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  const totalSlides = slides.length
+
+  useEffect(() => {
+    if (paused || totalSlides <= 1) return undefined
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % totalSlides)
+    }, SLIDE_INTERVAL_MS)
+    return () => window.clearInterval(timer)
+  }, [paused, totalSlides])
+
+  if (totalSlides === 0) return null
+
+  const currentSlide = slides[activeIndex] || slides[0]
+
+  const goPrev = () => {
+    setActiveIndex((prev) => (prev - 1 + totalSlides) % totalSlides)
+  }
+
+  const goNext = () => {
+    setActiveIndex((prev) => (prev + 1) % totalSlides)
+  }
 
   return (
     <section
       id="top"
-      className="relative overflow-x-hidden bg-[#FBF8F3] pb-12 pt-6 transition-colors duration-200 dark:bg-[#12100E] sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-16"
+      aria-label="ZarVera Restaurant showcase"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative flex min-h-[88vh] w-full items-center justify-center overflow-hidden bg-[#12100E] pt-20 sm:min-h-[94vh] sm:pt-28"
     >
-      {/* Backlit amber shelf lighting ambient glows */}
+      {/* Full-Bleed Animated Background Slide with Subtle Zoom-In */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentSlide.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.75, ease: 'easeInOut' }}
+          className="absolute inset-0"
+        >
+          <motion.img
+            src={currentSlide.image}
+            alt={currentSlide.alt}
+            loading={activeIndex === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            initial={{ scale: 1 }}
+            animate={{ scale: 1.07 }}
+            transition={{ duration: 7.2, ease: 'easeOut' }}
+            className="h-full w-full object-cover object-center"
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Deep Obsidian Cinematic Scrim for Crisp Typography */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#D4AF37]/12 blur-3xl dark:bg-[#D4AF37]/10"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#12100E]/82 via-[#12100E]/58 to-[#12100E]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-4 h-72 w-72 rounded-full bg-[#8E1E1E]/10 blur-3xl dark:bg-[#8E1E1E]/15"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.08)_0%,rgba(18,16,14,0.45)_65%,rgba(18,16,14,0.85)_100%)]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 items-center gap-8 md:gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Copy Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="lg:col-span-6"
+      {/* Desktop Side Rotated Gold Diamond Arrows */}
+      {totalSlides > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous showcase slide"
+            className="group absolute left-6 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 rotate-45 items-center justify-center border border-[#D4AF37]/60 bg-[#12100E]/45 text-[#E4C590] backdrop-blur-xs transition-all duration-200 hover:border-[#E4C590] hover:bg-[#E4C590] hover:text-[#12100E] md:inline-flex lg:left-10"
           >
-            {/* Trust Badge */}
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E2D7C5] bg-[#F3ECE1] px-3.5 py-1.5 text-xs font-semibold text-[#1F1A17] dark:border-[#D4AF37]/30 dark:bg-[#1D1815] dark:text-[#F5EFE6] dark:shadow-[0_0_24px_rgba(212,175,55,0.1)] sm:text-sm">
-              <Star className="h-3.5 w-3.5 shrink-0 fill-[#D4AF37] text-[#D4AF37]" />
-              <span>{config.hero.trustBadge}</span>
-            </div>
+            <ChevronLeft className="h-5 w-5 -rotate-45" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next showcase slide"
+            className="group absolute right-6 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 rotate-45 items-center justify-center border border-[#D4AF37]/60 bg-[#12100E]/45 text-[#E4C590] backdrop-blur-xs transition-all duration-200 hover:border-[#E4C590] hover:bg-[#E4C590] hover:text-[#12100E] md:inline-flex lg:right-10"
+          >
+            <ChevronRight className="h-5 w-5 -rotate-45" />
+          </button>
+        </>
+      )}
 
-            <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#1F1A17] dark:text-[#F5EFE6] sm:text-5xl lg:text-[3.6rem]">
-              Tarkeshwar’s Finest{' '}
-              <span className="italic text-[#8E1E1E] dark:text-[#D4AF37]">
-                Family Dining
-              </span>{' '}
-              &amp; Multi-Cuisine Kitchen.
-            </h1>
-
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#5E544E] dark:text-[#B8AFA6] sm:mt-5 sm:text-base md:text-lg">
-              {config.hero.subheadline}
+      {/* Centered Editorial Copy Stack */}
+      <div className="relative z-10 mx-auto max-w-4xl px-5 pb-20 pt-8 text-center sm:px-8 md:pb-16">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSlide.id}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
+            className="flex flex-col items-center"
+          >
+            <p className="text-[11px] font-semibold tracking-[0.28em] text-[#E4C590] uppercase sm:text-xs">
+              {currentSlide.eyebrow}
             </p>
 
-            {/* 3-Island Bento Action Widget */}
-            <div className="mt-6 grid max-w-lg grid-cols-2 gap-3 sm:mt-7">
-              {/* Island 1: Eye-Catching Backlit Gold QR Table Box */}
-              <button
-                type="button"
-                onClick={openTableModal}
-                className="group col-span-2 flex min-h-[78px] w-full items-center justify-between gap-3.5 rounded-2xl border border-[#D4AF37]/50 bg-[#F3ECE1] p-4 text-left text-[#1F1A17] shadow-[0_0_24px_rgba(212,175,55,0.14)] transition-all hover:-translate-y-0.5 hover:border-[#D4AF37] active:translate-y-0 dark:bg-[#1D1815] dark:text-[#F5EFE6] dark:shadow-[0_0_28px_rgba(212,175,55,0.16)] sm:p-4.5"
-              >
-                <div className="flex min-w-0 items-center gap-3.5">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#D4AF37] text-[#12100E] shadow-xs transition-transform duration-200 group-hover:scale-105">
-                    <QrCode className="h-6 w-6" />
-                  </span>
-                  <div className="min-w-0">
-                    <span className="block font-display text-xl font-bold leading-tight text-[#1F1A17] dark:text-[#F5EFE6] sm:text-[1.35rem]">
-                      {tableNumber
-                        ? `Table ${tableNumber} Unlocked`
-                        : 'Scan Table QR to Order'}
-                    </span>
-                    <span className="mt-0.5 block truncate text-xs font-medium text-[#5E544E] dark:text-[#B8AFA6]">
-                      {tableNumber
-                        ? 'Tap to scan another table or switch to delivery'
-                        : 'Dining in? Scan table QR or enter table number'}
-                    </span>
-                  </div>
-                </div>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#D4AF37] px-3 py-2 text-xs font-bold text-[#12100E] shadow-xs">
-                  <span>{tableNumber ? 'Change' : 'Scan'}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </button>
+            <GoldDiamondDivider className="mt-3.5 mb-5 sm:mt-4 sm:mb-6" />
 
-              {/* Island 2: Explore Full Menu */}
+            <h1 className="max-w-3xl font-display text-4xl font-semibold leading-[1.06] tracking-tight text-[#F5EFE6] sm:text-6xl lg:text-[4.6rem]">
+              {currentSlide.headline}
+            </h1>
+
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#F5EFE6]/85 sm:mt-6 sm:text-base md:text-lg">
+              {currentSlide.subtitle}
+            </p>
+
+            <div className="mt-8 sm:mt-10">
               <Link
-                to="/menu"
-                className="group flex min-h-[96px] flex-col justify-between rounded-2xl border border-[#DFD4C0] bg-[#1F1A17] p-4 text-[#F5EFE6] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#D4AF37]/60 active:translate-y-0 dark:border-[#D4AF37]/25 dark:bg-[#1D1815] dark:hover:shadow-[0_0_24px_rgba(212,175,55,0.12)]"
+                to="/order"
+                className="inline-flex min-h-[50px] items-center justify-center rounded-[2px] border border-[#D4AF37] bg-[#12100E]/40 px-9 py-3.5 text-xs font-semibold tracking-[0.24em] text-[#E4C590] uppercase backdrop-blur-xs transition-all duration-200 hover:bg-[#D4AF37] hover:text-[#12100E] sm:min-h-[54px] sm:px-11"
               >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D4AF37]/15 text-[#D4AF37]">
-                    <UtensilsCrossed className="h-4 w-4" />
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#D4AF37] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </div>
-                <div className="mt-3">
-                  <span className="block font-display text-lg font-bold leading-tight sm:text-xl">
-                    Explore Full Menu
-                  </span>
-                  <span className="mt-0.5 block text-[11px] font-medium text-[#B8AFA6]">
-                    {config.menuCategories.length} signature kitchens
-                  </span>
-                </div>
+                EXPLORE MENU
               </Link>
-
-              {/* Island 3: Deep Crimson Order on WhatsApp */}
-              <a
-                href={whatsappHref}
-                {...externalLinkProps()}
-                className="group flex min-h-[96px] flex-col justify-between rounded-2xl bg-[#8E1E1E] p-4 text-[#F5EFE6] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#A62626] active:translate-y-0"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F5EFE6]/15 text-[#F5EFE6]">
-                    <MessageCircle className="h-4 w-4" />
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#F5EFE6]/85 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </div>
-                <div className="mt-3">
-                  <span className="block font-display text-lg font-bold leading-tight sm:text-xl">
-                    Order on WhatsApp
-                  </span>
-                  <span className="mt-0.5 block text-[11px] font-medium text-[#F5EFE6]/80">
-                    Dine-in &amp; home delivery
-                  </span>
-                </div>
-              </a>
-            </div>
-
-            {/* Specialty Tagline & Perks */}
-            <div className="mt-7 border-t border-[#E5DBC9] pt-5 dark:border-[#D4AF37]/15 sm:mt-8">
-              <p className="text-xs font-bold tracking-wide text-[#8E1E1E] dark:text-[#D4AF37] sm:text-sm">
-                {config.business.tagline}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {config.hero.quickPerks.map((perk) => (
-                  <span
-                    key={perk}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5DBC9] bg-[#F3ECE1] px-3 py-1.5 text-xs font-medium text-[#1F1A17] dark:border-[#D4AF37]/20 dark:bg-[#1D1815] dark:text-[#F5EFE6]/90"
-                  >
-                    <Sparkles className="h-3 w-3 text-[#D4AF37]" />
-                    {perk}
-                  </span>
-                ))}
-              </div>
             </div>
           </motion.div>
-
-          {/* Right Visual Column */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: 'easeOut' }}
-            className="relative pb-4 lg:col-span-6 lg:pb-0"
-          >
-            <div className="relative rounded-2xl border border-[#E2D7C5] bg-[#F3ECE1] p-2 shadow-[0_22px_50px_-24px_rgba(18,16,14,0.45)] dark:border-[#D4AF37]/25 dark:bg-[#1D1815] dark:shadow-[0_0_28px_rgba(212,175,55,0.12)] sm:p-3">
-              <div className="overflow-hidden rounded-xl bg-[#12100E]">
-                <img
-                  src={config.hero.image}
-                  alt={config.hero.imageAlt}
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-
-              {/* Floating Backlit Gold Dining Badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.25, ease: 'easeOut' }}
-                className="absolute -bottom-4 left-3 flex items-center gap-2.5 rounded-2xl border border-[#D4AF37]/45 bg-[#12100E] px-3.5 py-2.5 text-[#F5EFE6] shadow-[0_14px_30px_-10px_rgba(0,0,0,0.65)] sm:-bottom-5 sm:left-6 sm:px-5 sm:py-3"
-              >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#8E1E1E] text-[#D4AF37]">
-                  <Flame className="h-4 w-4" />
-                </span>
-                <div>
-                  <span className="block font-display text-base font-bold leading-none text-[#F5EFE6] sm:text-lg">
-                    {config.hero.floatingBadge}
-                  </span>
-                  <span className="mt-0.5 block text-[11px] font-medium text-[#D4AF37]">
-                    {config.hero.floatingBadgeSub}
-                  </span>
-                </div>
-              </motion.div>
-
-              {/* Top-Right Hours Pill */}
-              <div className="absolute right-5 top-5 hidden rounded-xl border border-[#D4AF37]/30 bg-[#12100E]/90 px-3 py-1.5 text-xs font-semibold text-[#F5EFE6] shadow-xs sm:block">
-                {config.business.hours}
-              </div>
-            </div>
-          </motion.div>
-        </div>
+        </AnimatePresence>
       </div>
+
+      {/* Bottom Controls: Slide Indicators + Compact Mobile Arrows */}
+      {totalSlides > 1 && (
+        <div className="absolute inset-x-0 bottom-7 z-20 flex items-center justify-center gap-5 px-4 sm:bottom-9">
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous slide"
+            className="inline-flex h-9 w-9 rotate-45 items-center justify-center border border-[#D4AF37]/50 bg-[#12100E]/60 text-[#E4C590] transition-colors hover:bg-[#D4AF37] hover:text-[#12100E] md:hidden"
+          >
+            <ChevronLeft className="h-4 w-4 -rotate-45" />
+          </button>
+
+          <div className="flex items-center gap-3" role="tablist" aria-label="Hero slides">
+            {slides.map((slide, idx) => {
+              const isCurrent = idx === activeIndex
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isCurrent}
+                  aria-label={`View slide ${idx + 1}: ${slide.headline}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className="inline-flex h-8 w-8 items-center justify-center"
+                >
+                  <span
+                    className={`block rotate-45 transition-all duration-300 ${
+                      isCurrent
+                        ? 'h-2.5 w-2.5 border border-[#E4C590] bg-[#D4AF37] shadow-[0_0_10px_rgba(212,175,55,0.65)]'
+                        : 'h-2 w-2 border border-[#D4AF37]/55 bg-transparent hover:border-[#E4C590]'
+                    }`}
+                  />
+                </button>
+              )
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next slide"
+            className="inline-flex h-9 w-9 rotate-45 items-center justify-center border border-[#D4AF37]/50 bg-[#12100E]/60 text-[#E4C590] transition-colors hover:bg-[#D4AF37] hover:text-[#12100E] md:hidden"
+          >
+            <ChevronRight className="h-4 w-4 -rotate-45" />
+          </button>
+        </div>
+      )}
     </section>
   )
 }

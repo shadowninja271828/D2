@@ -8,23 +8,17 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router-dom'
-import { FloatingCheckoutButton } from './components/FloatingCheckoutButton'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { HeroSection } from './components/HeroSection'
-import { ReviewsSection } from './components/ReviewsSection'
-import { SpecialOfferBanner } from './components/SpecialOfferBanner'
-import { TableBanner } from './components/TableBanner'
-import { TableSelectorModal } from './components/TableSelectorModal'
+import { StorySection } from './components/StorySection'
 import { TrendingSection } from './components/TrendingSection'
-import { VibeGallery } from './components/VibeGallery'
-import { VisitSection } from './components/VisitSection'
 import { CafeProvider } from './context/CafeContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { useCafe } from './context/useCafe'
-import { MenuPage } from './pages/MenuPage'
 
-// Lazy-load AdminPage so regular guests never download admin or QR generator code
+// Lazy-load /order and /admin so the editorial Home showcase stays ultra-fast
+const OrderPage = lazy(() => import('./pages/OrderPage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 
 function ScrollToTop() {
@@ -36,99 +30,90 @@ function ScrollToTop() {
 }
 
 function HomePage() {
-  const { tableNumber, openTableModal } = useCafe()
-
   return (
-    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#FBF8F3] text-[#1F1A17] transition-colors duration-200 dark:bg-[#12100E] dark:text-[#F5EFE6]">
-      <SpecialOfferBanner />
+    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#12100E] text-[#F5EFE6]">
       <Header />
-      <TableBanner tableNumber={tableNumber} onChangeTable={openTableModal} />
       <main className="w-full overflow-x-clip">
         <HeroSection />
+        <StorySection />
         <TrendingSection />
-        <VibeGallery />
-        <ReviewsSection />
-        <VisitSection />
       </main>
       <Footer />
     </div>
   )
 }
 
-function AdminLoadingFallback() {
+function MenuRedirect() {
+  const { search } = useLocation()
+  return <Navigate to={`/order${search}`} replace />
+}
+
+function RouteLoadingFallback({ label }) {
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-[#FBF8F3] text-sm font-bold text-[#5E544E] dark:bg-[#12100E] dark:text-[#D4AF37]">
-      Loading ZarVera Admin…
+    <div className="flex min-h-[100dvh] items-center justify-center bg-[#12100E] text-sm font-semibold tracking-wider text-[#E4C590] uppercase">
+      {label}
     </div>
   )
 }
 
 function AppShell() {
-  const {
-    tableNumber,
-    setTableNumber,
-    tableModalOpen,
-    closeTableModal,
-    toastMessage,
-    showToast,
-  } = useCafe()
+  const { tableNumber, toastMessage, showToast } = useCafe()
   const navigate = useNavigate()
   const location = useLocation()
-  const didAutoOpenMenuRef = useRef(false)
+  const didAutoRedirectRef = useRef(false)
 
-  const isAdminRoute = location.pathname === '/admin'
-
-  // If guest landed via a scanned table QR URL (?tc=ZRV-...), automatically open /menu
+  // Automatic QR sticker redirect: /?tc=ZRV-... -> /order?tc=ZRV-...
   useEffect(() => {
-    if (didAutoOpenMenuRef.current) return
-    didAutoOpenMenuRef.current = true
-    const params = new URLSearchParams(window.location.search)
-    if (params.get('tc') && tableNumber && location.pathname === '/') {
+    if (didAutoRedirectRef.current) return
+    didAutoRedirectRef.current = true
+    const params = new URLSearchParams(location.search)
+    const hasTableParam = Boolean(params.get('tc') || params.get('table'))
+    if (hasTableParam && tableNumber && location.pathname === '/') {
       showToast(`✓ Unlocked Table ${tableNumber}`)
-      navigate('/menu', { replace: true })
+      navigate(`/order${location.search}`, { replace: true })
     }
-  }, [location.pathname, navigate, showToast, tableNumber])
+  }, [location.pathname, location.search, navigate, showToast, tableNumber])
 
   return (
     <>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/menu" element={<MenuPage />} />
+        <Route
+          path="/order"
+          element={
+            <Suspense
+              fallback={<RouteLoadingFallback label="Loading ZarVera Menu…" />}
+            >
+              <OrderPage />
+            </Suspense>
+          }
+        />
+        <Route path="/menu" element={<MenuRedirect />} />
         <Route
           path="/admin"
           element={
-            <Suspense fallback={<AdminLoadingFallback />}>
+            <Suspense
+              fallback={<RouteLoadingFallback label="Loading ZarVera Admin…" />}
+            >
               <AdminPage />
             </Suspense>
           }
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
           className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center px-4"
         >
-          <div className="rounded-xl border border-[#C48B28]/45 bg-[#1F1A17] px-4 py-2.5 text-xs font-bold text-[#FBF8F3] shadow-lg dark:bg-[#F3ECE1] dark:text-[#1F1A17] sm:text-sm">
+          <div className="rounded-xl border border-[#D4AF37]/50 bg-[#1D1815] px-4 py-2.5 text-xs font-bold text-[#F5EFE6] shadow-[0_12px_30px_rgba(0,0,0,0.65)] sm:text-sm">
             {toastMessage}
           </div>
         </div>
       )}
-      {!isAdminRoute && <FloatingCheckoutButton />}
-      <TableSelectorModal
-        isOpen={tableModalOpen}
-        currentTable={tableNumber}
-        onSelectTable={setTableNumber}
-        onTableUnlocked={(table) => {
-          showToast(`✓ Unlocked Table ${table}`)
-          if (location.pathname !== '/menu') {
-            navigate('/menu')
-          }
-        }}
-        onClose={closeTableModal}
-      />
     </>
   )
 }

@@ -88,7 +88,7 @@ export function FloatingCheckoutButton() {
   return (
     <>
       {totalCount > 0 && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6">
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6">
           <div className="pointer-events-auto flex w-full max-w-md items-center gap-2 sm:w-auto">
             <button
               type="button"

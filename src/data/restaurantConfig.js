@@ -39,7 +39,8 @@ export const restaurantConfig = {
     whatsappNumber: '919339954211',
     whatsappDefaultMessage:
       "Hi Zarvera Restaurant! 🍽️ I'd like to place an order or reserve a table.",
-    hours: 'Open Daily • 11:30 AM – 11:00 PM',
+    hours: 'Daily: 11:00 AM – 11:00 PM',
+    shortAddress: '1st Floor, New Bus Stand, Saradapally, Tarkeshwar 712410',
     priceRangeNote: '₹200–1,000 per person • Dine-In, Delivery & Special Events',
     instagramHandle: '@zarverarestaurant',
     instagramUrl: 'https://instagram.com/zarverarestaurant',
@@ -88,6 +89,55 @@ export const restaurantConfig = {
       'Dine-In & Home Delivery',
       'Special Events & Family Dining',
     ],
+    slides: [
+      {
+        id: 'slide-authentic',
+        eyebrow: 'TRADITIONAL & HYGIENE',
+        headline: 'For the Love of Authentic Flavors',
+        subtitle:
+          'Come with family and savor Tarkeshwar’s finest Indian curries, slow-roasted tandoor, aromatic biriyani & sizzling Chinese.',
+        image:
+          'https://images.unsplash.com/photo-1728910156510-77488f19b152?auto=format&fit=crop&q=65&w=1200',
+        alt: 'Rich Indian curries and royal dining spread at Zarvera Restaurant',
+      },
+      {
+        id: 'slide-tandoor-biriyani',
+        eyebrow: 'INDIAN • TANDOOR • BIRIYANI • CHINESE',
+        headline: 'Smoky Tandoor & Royal Biriyani',
+        subtitle:
+          'Hand-marinated clay-oven kebabs and saffron-kissed Kolkata dum biriyani, prepared fresh to order every evening.',
+        image:
+          'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&q=65&w=1200',
+        alt: 'Fragrant saffron dum biriyani and smoky tandoor specialties',
+      },
+      {
+        id: 'slide-family-dining',
+        eyebrow: 'FINE FAMILY DINING • TARKESHWAR',
+        headline: 'Tarkeshwar’s Warmest Family Dining',
+        subtitle:
+          'Backlit walnut interiors, velvet comfort, and bespoke banquet hospitality for birthdays, anniversaries & family feasts.',
+        image:
+          'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=65&w=1200',
+        alt: 'Warm evening dining ambiance inside Zarvera Restaurant in Tarkeshwar',
+      },
+    ],
+  },
+
+  story: {
+    eyebrow: 'OUR STORY & AMBIENCE',
+    headline: 'Every Flavor Tells a Story',
+    lead:
+      'Tucked on the 1st Floor of New Bus Stand, Saradapally, Zarvera Restaurant brings together warm backlit walnut interiors, crimson velvet seating, and the rich aromas of four dedicated kitchens.',
+    body:
+      'Whether it is a quiet weeknight dinner with parents, a weekend biriyani feast with friends, or a grand birthday, anniversary, or family banquet—our chefs craft every curry, kebab, and wok-tossed dish with uncompromising hygiene and warmth.',
+    cateringNote:
+      'Private family seating, custom celebration menus & group banquet catering available on request.',
+    image:
+      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=60&w=800',
+    imageAlt: 'Warm dark-luxe dining room with backlit amber lighting at Zarvera Restaurant',
+    insetImage:
+      'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=60&w=500',
+    insetAlt: 'Special events and celebratory table spread at Zarvera Restaurant',
   },
 
   menuCategories: [
