@@ -7,7 +7,7 @@ import { sanitizeWhatsappNumber } from '../utils/links'
 import { decodeTableCode, encodeTableCode } from '../utils/tableCode'
 import { CafeContext } from './useCafe'
 
-const TABLE_SESSION_KEY = 'slice_n_sip_table_session'
+const TABLE_SESSION_KEY = 'zarvera_table_session'
 const PROMO_ITEM_ID = 'promo-special-offer'
 
 function loadSavedOverrides() {
@@ -26,7 +26,7 @@ function getInitialTable() {
   try {
     const params = new URLSearchParams(window.location.search)
 
-    // 1. Check hidden table code param (?tc=SNS-...)
+    // 1. Check hidden table code param (?tc=ZRV-...)
     const tcParam = params.get('tc')
     if (tcParam) {
       const decoded = decodeTableCode(tcParam)
@@ -143,7 +143,10 @@ export function CafeProvider({ children }) {
       business: {
         ...((prev && prev.business) || {}),
         whatsappNumber: cleanWhatsapp,
-        phoneDisplay: displayTenDigit,
+        phoneDisplay:
+          displayTenDigit.length === 10
+            ? `0${displayTenDigit.slice(0, 5)} ${displayTenDigit.slice(5)}`
+            : displayTenDigit,
         phoneFormatted:
           displayTenDigit.length === 10
             ? `+91 ${displayTenDigit.slice(0, 5)} ${displayTenDigit.slice(5)}`
@@ -198,7 +201,7 @@ export function CafeProvider({ children }) {
       name: cleanName,
       description:
         String(description || '').trim() ||
-        'Freshly prepared to order at Slice N Sip.',
+        'Freshly prepared to order at Zarvera Restaurant.',
       price: Math.max(1, Number(price) || 99),
       isVeg: Boolean(isVeg),
       isTrending: Boolean(isTrending),

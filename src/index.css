@@ -2,25 +2,26 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-cream: #FDFBF7;
-  --color-paper: #F4F1EA;
-  --color-charcoal: #2D3748;
-  --color-tomato: #D64045;
-  --color-mustard: #E9B44C;
-  --color-veg: #2F855A;
-  --color-nonveg: #C53030;
-  --font-display: "Quicksand", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-ivory: #FBF8F3;
+  --color-linen: #F3ECE1;
+  --color-espresso: #1F1A17;
+  --color-umber: #5E544E;
+  --color-burgundy: #8E2929;
+  --color-gold: #C48B28;
+  --color-veg: #2F7D4E;
+  --color-nonveg: #A62626;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FDFBF7;
-    color: #2D3748;
+    background-color: #FBF8F3;
+    color: #1F1A17;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    -webkit-tap-highlight-color: rgba(214, 64, 69, 0.14);
+    -webkit-tap-highlight-color: rgba(142, 41, 41, 0.14);
   }
 
   button,
@@ -29,8 +30,8 @@
   }
 
   html.dark {
-    background-color: #181512;
-    color: #F4EFE6;
+    background-color: #171311;
+    color: #F6EFE6;
   }
 
   h1,

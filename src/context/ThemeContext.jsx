@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ThemeContext } from './useTheme'
 
-const STORAGE_KEY = 'slice_n_sip_theme'
+const STORAGE_KEY = 'zarvera_theme'
 
 function getInitialTheme() {
   try {
@@ -23,7 +23,7 @@ export function ThemeProvider({ children }) {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', isDark ? '#181512' : '#FDFBF7')
+      metaTheme.setAttribute('content', isDark ? '#171311' : '#FBF8F3')
     }
 
     try {

@@ -1,541 +1,410 @@
 /**
- * Centralized configuration for Slice N Sip (Tarakeswar).
- * Edit business details, brand palette, special offer banner, gallery cards,
- * and menu items right here for effortless client customization.
+ * Centralized configuration for Zarvera Restaurant (Tarkeshwar, West Bengal).
+ * Edit business details, brand palette, promo banner, ambience cards,
+ * Google Reviews, and menu dishes here for effortless customization.
  */
 
-const withBase = (path) => {
-  const prefix =
-    typeof window !== 'undefined' &&
-    window.location.hostname.endsWith('github.io')
-      ? '/D2/'
-      : '/'
-  return `${prefix}${String(path).replace(/^\//, '')}`
-}
-
-// Compressed external image URLs (Firebase free-tier bandwidth safe)
+// Compressed external image URLs (Firebase / Vercel bandwidth safe)
 const CATEGORY_IMAGES = {
-  Pizza:
-    'https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&q=60&w=600',
-  Burger:
-    'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=60&w=600',
-  Momo:
-    'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=60&w=600',
-  'Sandwiches & Pasta':
+  'Starters & Tandoor':
+    'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=60&w=600',
+  'Main Course':
     'https://images.unsplash.com/photo-1728910156510-77488f19b152?auto=format&fit=crop&q=60&w=600',
-  'Juice & Shakes':
+  'Biryani & Rice':
+    'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&q=60&w=600',
+  'Indian Breads':
+    'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=60&w=600',
+  'Chinese & Noodles':
+    'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&q=60&w=600',
+  'Desserts & Mocktails':
     'https://images.unsplash.com/photo-1583192396700-1b69002b6eb4?auto=format&fit=crop&q=60&w=600',
-  'Tea/Coffee':
-    'https://images.unsplash.com/photo-1583192396700-1b69002b6eb4?auto=format&fit=crop&q=60&w=600',
-  'Ice Cream':
-    'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=60&w=600',
 }
 
 export function getDefaultDishImage(category) {
-  return CATEGORY_IMAGES[category] || CATEGORY_IMAGES.Pizza
+  return CATEGORY_IMAGES[category] || CATEGORY_IMAGES['Main Course']
 }
 
 export const restaurantConfig = {
   business: {
-    name: 'Slice N Sip',
-    tagline: 'Good Slice. Good Sip. Good Times.',
-    city: 'Tarakeswar',
-    logoUrl: withBase('logo.jpg'),
-    address: 'Padmapukur, Bhimpur Road, Tarakeswar',
-    fullAddress: 'Padmapukur, Bhimpur Road, Tarakeswar, West Bengal 712410',
-    landmark: 'Near Padmapukur, Bhimpur Road',
-    phoneDisplay: '8972365233',
-    phoneFormatted: '+91 89723 65233',
-    whatsappNumber: '918972365233',
+    name: 'Zarvera Restaurant',
+    subtitle: 'Fine Family Dining • Tarkeshwar',
+    tagline: 'Fine Family Dining • Tarkeshwar',
+    city: 'Tarkeshwar',
+    logoUrl: '/zarvera-mark.svg',
+    address: '1st Floor, New Busstand, Saradapally, Tarkeshwar, West Bengal 712410',
+    fullAddress:
+      '1st Floor, New Busstand, Saradapally, Tarkeshwar, West Bengal 712410',
+    landmark: '1st Floor, New Busstand, Saradapally',
+    phoneDisplay: '093399 54211',
+    phoneFormatted: '+91 93399 54211',
+    whatsappNumber: '919339954211',
     whatsappDefaultMessage:
-      "Hi Slice N Sip! I'd like to place an order from your menu.",
-    hours: 'Open Daily • Closes 10:00 PM',
-    instagramHandle: '@slicensip_tarakeswar',
-    instagramUrl: 'https://www.instagram.com/',
-    mapsQuery: 'Slice n Sip, Padmapukur Road, Bhimpur, Tarkeshwar',
+      "Hi Zarvera Restaurant! 🍽️ I'd like to place an order or reserve a table.",
+    hours: 'Open Daily • 11:30 AM – 11:00 PM',
+    priceRangeNote: '₹200–1,000 per person • Dine-In & Home Delivery',
+    mapsQuery:
+      'Zarvera Restaurant, 1st Floor, New Busstand, Saradapally, Tarkeshwar, West Bengal 712410',
     mapsExternalUrl:
-      'https://www.google.com/maps/search/?api=1&query=Slice+n+Sip+Padmapukur+Road+Bhimpur+Tarkeshwar',
+      'https://www.google.com/maps/search/?api=1&query=Zarvera+Restaurant+New+Busstand+Saradapally+Tarkeshwar+West+Bengal',
     mapsEmbedUrl:
-      'https://maps.google.com/maps?q=Slice%20n%20Sip%2C%20Padmapukur%20Road%2C%20Bhimpur%2C%20Tarkeshwar&t=&z=16&ie=UTF8&iwloc=&output=embed',
+      'https://maps.google.com/maps?q=Zarvera%20Restaurant%2C%20Saradapally%2C%20Tarkeshwar%2C%20West%20Bengal&t=&z=16&ie=UTF8&iwloc=&output=embed',
   },
 
   brandColors: {
-    primaryBg: '#FDFBF7', // Warm Cream
-    secondarySurface: '#F4F1EA', // Soft Paper
-    primaryText: '#2D3748', // Deep Charcoal
-    primaryAccent: '#D64045', // Soft Tomato (Logo Red)
-    secondaryAccent: '#E9B44C', // Warm Mustard (Logo Yellow)
-    vegGreen: '#2F855A',
-    nonVegRed: '#C53030',
+    primaryBg: '#FBF8F3', // Warm Ivory
+    secondarySurface: '#F3ECE1', // Soft Linen
+    primaryText: '#1F1A17', // Deep Espresso
+    mutedText: '#5E544E', // Warm Umber
+    primaryAccent: '#8E2929', // Rich Burgundy / Terracotta
+    secondaryAccent: '#C48B28', // Warm Antique Gold
+    vegGreen: '#2F7D4E',
+    nonVegRed: '#A62626',
     dark: {
-      primaryBg: '#181512', // Warm Espresso
-      secondarySurface: '#231F1B', // Roasted Paper
-      primaryText: '#F4EFE6', // Soft Warm Cream
-      border: '#36302A',
+      primaryBg: '#171311',
+      secondarySurface: '#221C19',
+      primaryText: '#F6EFE6',
+      mutedText: '#B8ABA0',
+      border: '#352C27',
     },
   },
 
   specialOffer: {
     enabled: true,
-    badge: 'Crispy Deal',
-    text: 'Free Iced Tea on orders above ₹499 — Dine-in & WhatsApp Pickup!',
-    itemName: 'Crispy Deal (Free Iced Tea)',
+    badge: "Chef's Feast",
+    text: 'Complimentary Gulab Jamun on family orders above ₹999 — Dine-In & Delivery!',
+    itemName: "Chef's Feast (Complimentary Gulab Jamun)",
     price: 0,
   },
 
   hero: {
-    eyebrow: 'Padmapukur, Tarakeswar • Open Daily',
-    headline: "Tarakeswar's Aesthetic Café.",
+    trustBadge: '4.6 ★ on Google (235+ Reviews) • Open Daily till 11 PM',
+    headline: 'Tarkeshwar’s Warmest Family Dining Experience.',
     subheadline:
-      'Multi-cuisine comfort food—Pizza, Burger, Momo, Sandwich & Pasta.',
-    floatingBadge: 'Crispy Break.',
-    floatingBadgeSub: 'Freshly baked & brewed',
+      'Authentic Indian curries, smoky tandoor platters, aromatic biryani & Indo-Chinese favorites—crafted fresh daily.',
+    floatingBadge: 'Tandoor & Royal Curries',
+    floatingBadgeSub: 'Freshly prepared for family dining',
     image:
-      'https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&q=60&w=600',
+      'https://images.unsplash.com/photo-1728910156510-77488f19b152?auto=format&fit=crop&q=60&w=600',
     imageAlt:
-      'Warm table at Slice N Sip cafe with cheesy pizza, crispy burger, momos, and chilled drinks',
+      'Warm Indian family dining feast at Zarvera Restaurant with rich curries, naan, and tandoor dishes',
     quickPerks: [
-      'Freshly Made to Order',
-      'Pocket-Friendly Hangout',
-      'Cozy Dine-In & Quick Pickup',
+      '₹200–1,000 per person',
+      'Cozy Velvet Booth Seating',
+      'Dine-In & Home Delivery',
     ],
   },
 
   menuCategories: [
-    'Pizza',
-    'Burger',
-    'Momo',
-    'Sandwiches & Pasta',
-    'Juice & Shakes',
-    'Tea/Coffee',
-    'Ice Cream',
+    'Starters & Tandoor',
+    'Main Course',
+    'Biryani & Rice',
+    'Indian Breads',
+    'Chinese & Noodles',
+    'Desserts & Mocktails',
   ],
 
   menuItems: [
-    // Pizza
+    // Starters & Tandoor
     {
-      id: 'pizza-margherita',
-      category: 'Pizza',
-      name: 'Classic Cheese Margherita',
+      id: 'st-paneer-tikka',
+      category: 'Starters & Tandoor',
+      name: 'Paneer Tikka',
       description:
-        'Hand-stretched crust layered with tangy herb tomato sauce, melted mozzarella & fresh basil.',
-      price: 149,
-      isVeg: true,
-      isTrending: true,
-      tag: 'Bestseller',
-      image: CATEGORY_IMAGES.Pizza,
-    },
-    {
-      id: 'pizza-tandoori-paneer',
-      category: 'Pizza',
-      name: 'Tandoori Paneer Pizza',
-      description:
-        'Smoky spiced paneer cubes, crunchy capsicum, red onions & creamy tandoori drizzle.',
-      price: 219,
+        'Char-grilled cottage cheese cubes marinated in hung curd, Kashmiri chili, and aromatic garam masala.',
+      price: 220,
       isVeg: true,
       isTrending: true,
       tag: "Chef's Pick",
-      image: CATEGORY_IMAGES.Pizza,
+      image: CATEGORY_IMAGES['Starters & Tandoor'],
     },
     {
-      id: 'pizza-farmhouse',
-      category: 'Pizza',
-      name: 'Farmhouse Veggie Crunch',
+      id: 'st-chicken-reshmi-kebab',
+      category: 'Starters & Tandoor',
+      name: 'Chicken Reshmi Kebab',
       description:
-        'Sweet golden corn, bell peppers, black olives, mushrooms & generous cheese pull.',
-      price: 199,
-      isVeg: true,
-      isTrending: false,
-      image: CATEGORY_IMAGES.Pizza,
-    },
-    {
-      id: 'pizza-bbq-chicken',
-      category: 'Pizza',
-      name: 'BBQ Chicken Overload',
-      description:
-        'Juicy roasted chicken chunks, smoky barbecue glaze, jalapeños & bubbling mozzarella.',
-      price: 249,
-      isVeg: false,
-      isTrending: false,
-      tag: 'Popular',
-      image: CATEGORY_IMAGES.Pizza,
-    },
-    {
-      id: 'pizza-peri-peri-chicken',
-      category: 'Pizza',
-      name: 'Peri-Peri Chicken Feast',
-      description:
-        'Fiery peri-peri tossed chicken, charred onions & cool house garlic mayo swirl.',
-      price: 259,
-      isVeg: false,
-      isTrending: false,
-      image: CATEGORY_IMAGES.Pizza,
-    },
-
-    // Burger
-    {
-      id: 'burger-crispy-veg',
-      category: 'Burger',
-      name: 'Crispy Veg Supreme',
-      description:
-        'Golden herb-potato patty, crisp iceberg lettuce, juicy tomato & zesty house burger sauce.',
-      price: 99,
-      isVeg: true,
-      isTrending: false,
-      tag: 'Crispy',
-      image: CATEGORY_IMAGES.Burger,
-    },
-    {
-      id: 'burger-paneer-melt',
-      category: 'Burger',
-      name: 'Double Cheese Paneer Burger',
-      description:
-        'Crumb-fried cottage cheese fillet stacked with double cheddar melt & creamy mint mayo.',
-      price: 139,
-      isVeg: true,
-      isTrending: false,
-      image: CATEGORY_IMAGES.Burger,
-    },
-    {
-      id: 'burger-crispy-chicken',
-      category: 'Burger',
-      name: 'Classic Crispy Chicken',
-      description:
-        'Crunchy spiced chicken fillet, fresh slaw, pickled gherkins & smoky chipotle dressing.',
-      price: 129,
+        'Silky tender boneless chicken skewers marinated with cashew paste, fresh cream, and roasted spices.',
+      price: 280,
       isVeg: false,
       isTrending: true,
       tag: 'Bestseller',
-      image: CATEGORY_IMAGES.Burger,
+      image: CATEGORY_IMAGES['Starters & Tandoor'],
     },
     {
-      id: 'burger-bbq-chicken',
-      category: 'Burger',
-      name: 'Smoky BBQ Chicken Burger',
+      id: 'st-crispy-chilli-baby-corn',
+      category: 'Starters & Tandoor',
+      name: 'Crispy Chilli Baby Corn',
       description:
-        'Tender grilled chicken patty, caramelized onions, cheddar slice & rich barbecue sauce.',
-      price: 159,
+        'Golden batter-fried baby corn wok-tossed with bell peppers, spring onions, and tangy garlic-chili glaze.',
+      price: 190,
+      isVeg: true,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Starters & Tandoor'],
+    },
+    {
+      id: 'st-tandoori-chicken',
+      category: 'Starters & Tandoor',
+      name: 'Smoky Tandoori Chicken (Half)',
+      description:
+        'Classic bone-in chicken slow-roasted in our clay tandoor, brushed with butter and served with mint chutney.',
+      price: 290,
       isVeg: false,
       isTrending: false,
-      image: CATEGORY_IMAGES.Burger,
+      tag: 'Smoky',
+      image: CATEGORY_IMAGES['Starters & Tandoor'],
     },
 
-    // Momo
+    // Main Course
     {
-      id: 'momo-veg-steam',
-      category: 'Momo',
-      name: 'Classic Veg Steam Momo (6 pcs)',
+      id: 'mc-paneer-butter-masala',
+      category: 'Main Course',
+      name: 'Paneer Butter Masala',
       description:
-        'Delicate hand-folded dumplings stuffed with seasoned garden veggies & fiery red chutney.',
-      price: 79,
+        'Soft paneer cubes simmered in a velvety tomato-cashew gravy finished with butter and kasuri methi.',
+      price: 240,
       isVeg: true,
-      isTrending: false,
-      image: CATEGORY_IMAGES.Momo,
+      isTrending: true,
+      tag: 'Family Fav',
+      image: CATEGORY_IMAGES['Main Course'],
     },
     {
-      id: 'momo-kurkure-veg',
-      category: 'Momo',
-      name: 'Crispy Kurkure Veg Momo (6 pcs)',
+      id: 'mc-chicken-kosha',
+      category: 'Main Course',
+      name: 'Chicken Kosha',
       description:
-        'Crunchy golden-crusted momos served piping hot with creamy mayo & spicy Schezwan dip.',
-      price: 109,
+        'Slow-braised Bengali-style spiced chicken cooked in caramelized onions, ginger, and rich dark masala.',
+      price: 270,
+      isVeg: false,
+      isTrending: true,
+      tag: 'Signature',
+      image: CATEGORY_IMAGES['Main Course'],
+    },
+    {
+      id: 'mc-mutton-rogan-josh',
+      category: 'Main Course',
+      name: 'Mutton Rogan Josh',
+      description:
+        'Succulent mutton cuts slow-cooked with Kashmiri spices, saffron warmth, and fragrant whole aromatics.',
+      price: 360,
+      isVeg: false,
+      isTrending: false,
+      tag: 'Royal Curry',
+      image: CATEGORY_IMAGES['Main Course'],
+    },
+    {
+      id: 'mc-dal-makhani',
+      category: 'Main Course',
+      name: 'Slow-Simmered Dal Makhani',
+      description:
+        'Whole black lentils cooked overnight with vine-ripened tomatoes, ginger juliennes, and velvety cream.',
+      price: 190,
       isVeg: true,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Main Course'],
+    },
+
+    // Biryani & Rice
+    {
+      id: 'br-chicken-dum-biryani',
+      category: 'Biryani & Rice',
+      name: 'Chicken Dum Biryani',
+      description:
+        'Fragrant long-grain basmati rice layered with spiced chicken, golden potato, saffron milk, and kewra aroma.',
+      price: 240,
+      isVeg: false,
+      isTrending: true,
+      tag: 'Bestseller',
+      image: CATEGORY_IMAGES['Biryani & Rice'],
+    },
+    {
+      id: 'br-mutton-dum-biryani',
+      category: 'Biryani & Rice',
+      name: 'Mutton Dum Biryani',
+      description:
+        'Melt-in-the-mouth mutton sealed and slow-steamed with aromatic Kolkata-style basmati rice & spices.',
+      price: 320,
+      isVeg: false,
       isTrending: true,
       tag: 'Must Try',
-      image: CATEGORY_IMAGES.Momo,
+      image: CATEGORY_IMAGES['Biryani & Rice'],
     },
     {
-      id: 'momo-chicken-steam',
-      category: 'Momo',
-      name: 'Juicy Chicken Steam Momo (6 pcs)',
+      id: 'br-veg-pulao',
+      category: 'Biryani & Rice',
+      name: 'Veg Pulao',
       description:
-        'Succulent herb-spiced minced chicken dumplings paired with our signature tomato-chili dip.',
-      price: 99,
-      isVeg: false,
+        'Aromatic ghee-tossed basmati rice studded with garden vegetables, toasted cashews, and mild whole spices.',
+      price: 160,
+      isVeg: true,
       isTrending: false,
-      tag: 'Bestseller',
-      image: CATEGORY_IMAGES.Momo,
-    },
-    {
-      id: 'momo-tandoori-chicken',
-      category: 'Momo',
-      name: 'Pan-Tossed Tandoori Chicken Momo',
-      description:
-        'Wok-tossed chicken momos glazed in smoky spiced masala gravy & topped with fresh coriander.',
-      price: 139,
-      isVeg: false,
-      isTrending: false,
-      image: CATEGORY_IMAGES.Momo,
+      image: CATEGORY_IMAGES['Biryani & Rice'],
     },
 
-    // Sandwiches & Pasta
+    // Indian Breads
     {
-      id: 'sp-cheese-grill-sandwich',
-      category: 'Sandwiches & Pasta',
-      name: 'Bombay Cheese Grilled Sandwich',
+      id: 'ib-butter-naan',
+      category: 'Indian Breads',
+      name: 'Butter Naan',
       description:
-        'Golden-buttered triple-decker toast packed with fresh veggies, mint chutney & melted cheese.',
-      price: 99,
+        'Pillow-soft leavened flatbread baked crisp on the clay tandoor walls and brushed generously with butter.',
+      price: 55,
       isVeg: true,
       isTrending: false,
-      image: CATEGORY_IMAGES['Sandwiches & Pasta'],
+      image: CATEGORY_IMAGES['Indian Breads'],
     },
     {
-      id: 'sp-chicken-club-sandwich',
-      category: 'Sandwiches & Pasta',
-      name: 'Smoky Chicken Club Sandwich',
+      id: 'ib-garlic-naan',
+      category: 'Indian Breads',
+      name: 'Garlic Naan',
       description:
-        'Toasted sandwich layered with herb-shredded chicken, crisp lettuce & peppery house mayo.',
-      price: 139,
-      isVeg: false,
-      isTrending: false,
-      image: CATEGORY_IMAGES['Sandwiches & Pasta'],
-    },
-    {
-      id: 'sp-alfredo-pasta',
-      category: 'Sandwiches & Pasta',
-      name: 'Creamy Alfredo White Sauce Pasta',
-      description:
-        'Penne tossed in velvety roasted-garlic cream sauce with sweet corn, olives & Italian herbs.',
-      price: 169,
+        'Tandoor-baked naan topped with roasted minced garlic, fresh coriander leaves, and melted butter.',
+      price: 70,
       isVeg: true,
-      isTrending: true,
+      isTrending: false,
       tag: 'Popular',
-      image: CATEGORY_IMAGES['Sandwiches & Pasta'],
+      image: CATEGORY_IMAGES['Indian Breads'],
     },
     {
-      id: 'sp-arrabbiata-pasta',
-      category: 'Sandwiches & Pasta',
-      name: 'Tangy Arrabbiata Red Sauce Pasta',
+      id: 'ib-tandoori-roti',
+      category: 'Indian Breads',
+      name: 'Tandoori Roti',
       description:
-        'Slow-simmered tomato-basil sauce with chili flakes, sautéed peppers & parmesan dust.',
-      price: 159,
+        'Wholesome whole-wheat flatbread roasted fresh in the tandoor for a light smoky char.',
+      price: 30,
       isVeg: true,
       isTrending: false,
-      image: CATEGORY_IMAGES['Sandwiches & Pasta'],
+      image: CATEGORY_IMAGES['Indian Breads'],
     },
+
+    // Chinese & Noodles
     {
-      id: 'sp-pink-chicken-pasta',
-      category: 'Sandwiches & Pasta',
-      name: 'Pink Sauce Chicken Penne',
+      id: 'cn-chilli-chicken-dry',
+      category: 'Chinese & Noodles',
+      name: 'Chilli Chicken Dry',
       description:
-        'Creamy tomato-alfredo blend tossed with tender grilled chicken strips & toasted garlic bread.',
-      price: 199,
+        'Crispy chicken morsels tossed on high flame with green chilies, crunchy capsicum, soy, and garlic.',
+      price: 240,
       isVeg: false,
       isTrending: false,
-      image: CATEGORY_IMAGES['Sandwiches & Pasta'],
+      tag: 'Indo-Chinese Fav',
+      image: CATEGORY_IMAGES['Chinese & Noodles'],
+    },
+    {
+      id: 'cn-mixed-hakka-noodles',
+      category: 'Chinese & Noodles',
+      name: 'Mixed Hakka Noodles',
+      description:
+        'Wok-tossed Kolkata-style Hakka noodles loaded with shredded chicken, egg, prawns, and crisp veggies.',
+      price: 210,
+      isVeg: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Chinese & Noodles'],
     },
 
-    // Juice & Shakes
+    // Desserts & Mocktails
     {
-      id: 'js-belgian-choco-shake',
-      category: 'Juice & Shakes',
-      name: 'Belgian Chocolate Thick Shake',
+      id: 'dm-virgin-mint-mojito',
+      category: 'Desserts & Mocktails',
+      name: 'Virgin Mint Mojito',
       description:
-        'Rich dark cocoa and creamy ice cream blended ultra-thick with glossy chocolate fudge swirl.',
-      price: 129,
+        'Chilled sparkling cooler muddled with fresh garden mint leaves, zesty lime, and crushed ice.',
+      price: 120,
       isVeg: true,
       isTrending: false,
-      tag: 'Bestseller',
-      image: CATEGORY_IMAGES['Juice & Shakes'],
+      image: CATEGORY_IMAGES['Desserts & Mocktails'],
     },
     {
-      id: 'js-oreo-shake',
-      category: 'Juice & Shakes',
-      name: 'Oreo Crumble Thick Shake',
+      id: 'dm-gulab-jamun-ice-cream',
+      category: 'Desserts & Mocktails',
+      name: 'Gulab Jamun with Ice Cream',
       description:
-        'Crunchy Oreo cookies whipped into chilled vanilla cream and topped with cookie crumble.',
-      price: 139,
+        'Warm cardamom-scented khoya gulab jamuns paired with a creamy scoop of vanilla bean ice cream.',
+      price: 110,
       isVeg: true,
       isTrending: false,
-      image: CATEGORY_IMAGES['Juice & Shakes'],
-    },
-    {
-      id: 'js-virgin-mojito',
-      category: 'Juice & Shakes',
-      name: 'Fresh Mint Virgin Mojito',
-      description:
-        'Muddled garden mint, tangy lime squeeze, chilled sparkling soda & crushed ice.',
-      price: 89,
-      isVeg: true,
-      isTrending: false,
-      image: CATEGORY_IMAGES['Juice & Shakes'],
-    },
-    {
-      id: 'js-mango-cooler',
-      category: 'Juice & Shakes',
-      name: 'Mango Berry Fizz Cooler',
-      description:
-        'Bright tropical mango-berry cooler crafted for sunny Tarakeswar afternoons.',
-      price: 99,
-      isVeg: true,
-      isTrending: false,
-      image: CATEGORY_IMAGES['Juice & Shakes'],
-    },
-
-    // Tea/Coffee
-    {
-      id: 'tc-cold-coffee',
-      category: 'Tea/Coffee',
-      name: 'Signature Cold Coffee',
-      description:
-        'Frothy chilled espresso blended silky smooth with creamy milk & a light cocoa dusting.',
-      price: 109,
-      isVeg: true,
-      isTrending: true,
-      tag: 'Fan Fav',
-      image: CATEGORY_IMAGES['Tea/Coffee'],
-    },
-    {
-      id: 'tc-hazelnut-latte',
-      category: 'Tea/Coffee',
-      name: 'Hazelnut Iced Latte',
-      description:
-        'Bold freshly pulled espresso over chilled milk & aromatic toasted hazelnut syrup.',
-      price: 129,
-      isVeg: true,
-      isTrending: false,
-      image: CATEGORY_IMAGES['Tea/Coffee'],
-    },
-    {
-      id: 'tc-masala-chai',
-      category: 'Tea/Coffee',
-      name: 'Masala Kulhad Chai',
-      description:
-        'Strong Assam tea simmered with crushed ginger, green cardamom & cozy evening warmth.',
-      price: 49,
-      isVeg: true,
-      isTrending: false,
-      image: CATEGORY_IMAGES['Tea/Coffee'],
-    },
-    {
-      id: 'tc-cappuccino',
-      category: 'Tea/Coffee',
-      name: 'Classic Hot Cappuccino',
-      description:
-        'Balanced double-shot espresso crowned with velvety micro-foam for unhurried conversations.',
-      price: 89,
-      isVeg: true,
-      isTrending: false,
-      image: CATEGORY_IMAGES['Tea/Coffee'],
-    },
-
-    // Ice Cream
-    {
-      id: 'ic-brownie-sundae',
-      category: 'Ice Cream',
-      name: 'Warm Brownie Fudge Sundae',
-      description:
-        'Gooey chocolate brownie topped with vanilla bean scoop, warm fudge sauce & roasted nuts.',
-      price: 139,
-      isVeg: true,
-      isTrending: false,
-      tag: 'Sweet Hit',
-      image: CATEGORY_IMAGES['Ice Cream'],
-    },
-    {
-      id: 'ic-double-scoop',
-      category: 'Ice Cream',
-      name: 'Double Scoop Classic',
-      description:
-        'Pick any two scoops: Belgian Chocolate, Butterscotch Crunch, Vanilla Bean or Strawberry.',
-      price: 89,
-      isVeg: true,
-      isTrending: false,
-      image: CATEGORY_IMAGES['Ice Cream'],
-    },
-    {
-      id: 'ic-waffle-bowl',
-      category: 'Ice Cream',
-      name: 'Caramel Waffle Crunch Bowl',
-      description:
-        'Creamy ice cream scoops nestled inside a crisp waffle bowl with salted caramel drizzle.',
-      price: 119,
-      isVeg: true,
-      isTrending: false,
-      image: CATEGORY_IMAGES['Ice Cream'],
+      tag: 'Sweet Finale',
+      image: CATEGORY_IMAGES['Desserts & Mocktails'],
     },
   ],
 
   vibeCards: [
     {
       id: 'vibe-interiors',
-      tag: 'Aesthetic Interiors',
-      title: 'Warm Glow & Cozy Corners',
+      tag: 'Warm Dining Hall',
+      title: 'Velvet Booths & Brass Lighting',
       description:
-        'Soft pendant lighting, rustic wood seating, and leafy corners designed for slow evenings and great photos.',
+        'Plush upholstered booths, rich dark wood tables, and soft warm lighting crafted for relaxed family dinners.',
       image:
-        'https://images.unsplash.com/photo-1767973162267-045128c9a991?auto=format&fit=crop&q=60&w=600',
+        'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=60&w=600',
     },
     {
       id: 'vibe-hangouts',
-      tag: 'Multi-Cuisine Hangouts',
-      title: 'One Table, Every Craving',
+      tag: 'Multi-Cuisine Feasts',
+      title: 'Tandoor, Curries & Dum Biryani',
       description:
-        'Cheesy pizzas, crispy burgers, steaming momos, grilled sandwiches & creamy pasta—made for sharing with your squad.',
-      image:
-        'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=60&w=600',
-    },
-    {
-      id: 'vibe-events',
-      tag: 'Special Events',
-      title: 'Birthdays & Mini Celebrations',
-      description:
-        'Planning a birthday surprise, college reunion, or evening get-together? Book a cozy decorated corner with custom platters.',
+        'From smoky kebabs and Bengali Chicken Kosha to Kolkata-style Dum Biryani and wok-tossed Indo-Chinese classics.',
       image:
         'https://images.unsplash.com/photo-1728910156510-77488f19b152?auto=format&fit=crop&q=60&w=600',
     },
     {
-      id: 'vibe-sips',
-      tag: 'Sip & Chill',
-      title: 'Cold Coffee, Shakes & Chai',
+      id: 'vibe-events',
+      tag: 'Family Celebrations',
+      title: 'Birthdays & Anniversaries',
       description:
-        'From thick Belgian chocolate shakes to frothy cold coffee and kulhad chai—always a good time to sip.',
+        'Hosting a family dinner, anniversary, or group celebration in Tarkeshwar? Reserve cozy group tables with custom spreads.',
+      image:
+        'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=60&w=600',
+    },
+    {
+      id: 'vibe-sips',
+      tag: 'Mocktails & Desserts',
+      title: 'Refreshing Coolers & Sweets',
+      description:
+        'Pair your meal with fresh mint coolers and end on a sweet note with warm Gulab Jamun and ice cream.',
       image:
         'https://images.unsplash.com/photo-1583192396700-1b69002b6eb4?auto=format&fit=crop&q=60&w=600',
     },
   ],
 
   googleReviews: {
-    rating: '4.7',
-    totalReviews: 64,
-    pricePerPerson: '₹1–200 per person',
-    serviceHighlights: ['Dine-in', 'Kerbside pickup', 'Delivery'],
+    rating: '4.6',
+    totalReviews: 235,
+    pricePerPerson: '₹200–1,000 per person',
+    serviceHighlights: ['Dine-in', 'Family Seating', 'Home Delivery'],
     reviewUrl:
-      'https://www.google.com/maps/search/?api=1&query=Slice+n+Sip+Padmapukur+Road+Bhimpur+Tarkeshwar',
+      'https://www.google.com/maps/search/?api=1&query=Zarvera+Restaurant+New+Busstand+Saradapally+Tarkeshwar+West+Bengal',
     items: [
       {
         id: 'rev-1',
-        author: 'Soham Chatterjee',
-        initials: 'SC',
+        author: 'Debashis Banerjee',
+        initials: 'DB',
         rating: 5,
         timeAgo: '2 weeks ago',
-        dishTag: 'Tandoori Paneer Pizza & Cold Coffee',
-        text: 'Hands down the most aesthetic hangout spot in Tarakeswar! Super cozy lighting, generous cheese on the pizza, and very pocket-friendly for college friends.',
+        dishTag: 'Mutton Dum Biryani & Chicken Reshmi Kebab',
+        text: 'Easily the finest family dining ambiance near Tarkeshwar New Busstand. Plush seating, courteous staff, and the Dum Biryani was fragrant and generous.',
       },
       {
         id: 'rev-2',
-        author: 'Ananya Mukherjee',
-        initials: 'AM',
+        author: 'Rituparna Sen',
+        initials: 'RS',
         rating: 5,
-        timeAgo: '1 month ago',
-        dishTag: 'Crispy Kurkure Momo & Thick Shake',
-        text: 'Loved the vibe and quick service. The Kurkure Momos and Belgian Chocolate Shake were spot on—great place for evening adda and small birthday treats.',
+        timeAgo: '3 weeks ago',
+        dishTag: 'Paneer Butter Masala & Garlic Naan',
+        text: 'Came here for a family birthday dinner—warm lighting, clean dining hall, and genuinely delicious Indian curries and Indo-Chinese starters.',
       },
       {
         id: 'rev-3',
-        author: 'Rohan Das',
-        initials: 'RD',
+        author: 'Arjun Ghosh',
+        initials: 'AG',
         rating: 5,
         timeAgo: '1 month ago',
-        dishTag: 'Crispy Chicken Burger & Pasta',
-        text: 'Clean interiors, warm staff, and genuinely tasty comfort food under ₹200 per person. Easy to find near Padmapukur on Bhimpur Road.',
+        dishTag: 'Chicken Kosha & Chilli Chicken Dry',
+        text: 'Great taste and very consistent quality. Both dine-in and home delivery around Saradapally have been prompt and piping hot every time.',
       },
     ],
   },
 
   admin: {
     demoPin: '1234',
-    storageKey: 'slice_n_sip_demo_config_v2',
+    storageKey: 'zarvera_restaurant_config_v1',
   },
 }

@@ -10,15 +10,15 @@ function DietaryDot({ isVeg }) {
     <span
       title={isVeg ? 'Vegetarian' : 'Non-Vegetarian'}
       aria-label={isVeg ? 'Vegetarian' : 'Non-Vegetarian'}
-      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border-[1.5px] bg-[#FDFBF7] dark:bg-[#181512] ${
+      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border-[1.5px] bg-[#FBF8F3] dark:bg-[#171311] ${
         isVeg
-          ? 'border-[#2F855A] dark:border-[#48BB78]'
-          : 'border-[#C53030] dark:border-[#F56565]'
+          ? 'border-[#2F7D4E] dark:border-[#48BB78]'
+          : 'border-[#A62626] dark:border-[#E05252]'
       }`}
     >
       <span
         className={`h-2 w-2 rounded-full ${
-          isVeg ? 'bg-[#2F855A] dark:bg-[#48BB78]' : 'bg-[#C53030] dark:bg-[#F56565]'
+          isVeg ? 'bg-[#2F7D4E] dark:bg-[#48BB78]' : 'bg-[#A62626] dark:bg-[#E05252]'
         }`}
       />
     </span>
@@ -59,24 +59,24 @@ export function MenuPage() {
   }, [config.menuItems, activeCategory, vegOnly, searchQuery])
 
   return (
-    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#FDFBF7] pb-36 text-[#2D3748] transition-colors duration-200 dark:bg-[#181512] dark:text-[#F4EFE6]">
+    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#FBF8F3] pb-36 text-[#1F1A17] transition-colors duration-200 dark:bg-[#171311] dark:text-[#F6EFE6]">
       {/* Sticky Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-[#E8E2D6] bg-[#FDFBF7] transition-colors duration-200 dark:border-[#36302A] dark:bg-[#181512] md:bg-[#FDFBF7]/95 md:backdrop-blur-sm md:dark:bg-[#181512]/95">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4 sm:h-[72px] sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-[#E5DBC9] bg-[#FBF8F3] transition-colors duration-200 dark:border-[#352C27] dark:bg-[#171311] md:bg-[#FBF8F3]/95 md:backdrop-blur-sm md:dark:bg-[#171311]/95">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4 sm:h-[74px] sm:px-6">
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5DFD2] bg-[#F4F1EA] px-3 text-xs font-bold text-[#2D3748] transition-colors hover:border-[#D64045] hover:text-[#D64045] dark:border-[#3A332C] dark:bg-[#231F1B] dark:text-[#F4EFE6] dark:hover:border-[#E9B44C] dark:hover:text-[#E9B44C] sm:px-3.5 sm:text-sm"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#DFD4C0] bg-[#F3ECE1] px-3 text-xs font-bold text-[#1F1A17] transition-colors hover:border-[#8E2929] hover:text-[#8E2929] dark:border-[#3A302B] dark:bg-[#221C19] dark:text-[#F6EFE6] dark:hover:border-[#D8A243] dark:hover:text-[#D8A243] sm:px-3.5 sm:text-sm"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
             <span>Back</span>
           </Link>
 
           <div className="min-w-0 text-center">
-            <h1 className="truncate font-display text-lg font-bold leading-tight text-[#2D3748] dark:text-[#F4EFE6] sm:text-xl">
+            <h1 className="truncate font-display text-lg font-bold leading-tight text-[#1F1A17] dark:text-[#F6EFE6] sm:text-xl">
               {config.business.name}
             </h1>
-            <p className="text-[11px] font-semibold text-[#D64045] dark:text-[#E9B44C]">
-              Full Digital Menu
+            <p className="text-[11px] font-semibold text-[#8E2929] dark:text-[#D8A243]">
+              Full Dining Menu
             </p>
           </div>
 
@@ -84,7 +84,7 @@ export function MenuPage() {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E5DFD2] bg-[#F4F1EA] text-[#2D3748] transition-colors hover:border-[#E9B44C] dark:border-[#3A332C] dark:bg-[#231F1B] dark:text-[#E9B44C]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#F3ECE1] text-[#1F1A17] transition-colors hover:border-[#C48B28] dark:border-[#3A302B] dark:bg-[#221C19] dark:text-[#D8A243]"
           >
             {isDark ? (
               <Sun className="h-[18px] w-[18px]" />
@@ -99,15 +99,15 @@ export function MenuPage() {
       {tableNumber ? (
         <TableBanner tableNumber={tableNumber} onChangeTable={openTableModal} />
       ) : (
-        <div className="sticky top-16 z-30 border-b border-[#EAE3D5] bg-[#F4F1EA] dark:border-[#36302A] dark:bg-[#231F1B] sm:top-[72px]">
+        <div className="sticky top-16 z-30 border-b border-[#E5DBC9] bg-[#F3ECE1] dark:border-[#352C27] dark:bg-[#221C19] sm:top-[74px]">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
-            <span className="text-xs font-semibold text-[#2D3748]/80 dark:text-[#F4EFE6]/80">
-              Dine-in at a table?
+            <span className="text-xs font-semibold text-[#5E544E] dark:text-[#B8ABA0]">
+              Dining at a table?
             </span>
             <button
               type="button"
               onClick={openTableModal}
-              className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#E9B44C]/35 px-3 text-xs font-bold text-[#2D3748] hover:bg-[#E9B44C]/55 dark:bg-[#E9B44C]/25 dark:text-[#E9B44C]"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#C48B28]/25 px-3 text-xs font-bold text-[#1F1A17] hover:bg-[#C48B28]/40 dark:bg-[#C48B28]/25 dark:text-[#D8A243]"
             >
               <span aria-hidden="true">📍</span>
               <span>Select Table</span>
@@ -121,21 +121,21 @@ export function MenuPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           {/* Lightweight Search Input */}
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#2D3748]/50 dark:text-[#F4EFE6]/50" />
+            <Search className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#5E544E] dark:text-[#B8ABA0]" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search pizza, momo, paneer, coffee..."
+              placeholder="Search biryani, paneer, kebab, naan, noodles..."
               aria-label="Search dishes"
-              className="min-h-[44px] w-full rounded-xl border border-[#E5DFD2] bg-[#F4F1EA] py-2.5 pl-10 pr-10 text-sm font-medium text-[#2D3748] placeholder:text-[#2D3748]/50 focus:border-[#D64045] focus:bg-[#FDFBF7] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6] dark:placeholder:text-[#F4EFE6]/45 dark:focus:bg-[#1E1A16]"
+              className="min-h-[44px] w-full rounded-xl border border-[#DFD4C0] bg-[#F3ECE1] py-2.5 pl-10 pr-10 text-sm font-medium text-[#1F1A17] placeholder:text-[#5E544E]/70 focus:border-[#8E2929] focus:bg-[#FBF8F3] focus:outline-none dark:border-[#352C27] dark:bg-[#221C19] dark:text-[#F6EFE6] dark:placeholder:text-[#B8ABA0]/60 dark:focus:bg-[#1B1613]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-1 top-0.5 inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#2D3748]/60 hover:text-[#D64045] dark:text-[#F4EFE6]/60"
+                className="absolute right-1 top-0.5 inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#5E544E] hover:text-[#8E2929] dark:text-[#B8ABA0]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -149,8 +149,8 @@ export function MenuPage() {
             aria-pressed={vegOnly}
             className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition-colors sm:text-sm ${
               vegOnly
-                ? 'border-[#2F855A] bg-[#2F855A] text-[#FDFBF7]'
-                : 'border-[#E5DFD2] bg-[#F4F1EA] text-[#2D3748] hover:border-[#2F855A]/60 dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]'
+                ? 'border-[#2F7D4E] bg-[#2F7D4E] text-[#FBF8F3]'
+                : 'border-[#DFD4C0] bg-[#F3ECE1] text-[#1F1A17] hover:border-[#2F7D4E]/60 dark:border-[#352C27] dark:bg-[#221C19] dark:text-[#F6EFE6]'
             }`}
           >
             <Leaf className="h-4 w-4" />
@@ -176,8 +176,8 @@ export function MenuPage() {
                   onClick={() => setActiveCategory(category)}
                   className={`inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#D64045] text-[#FDFBF7] shadow-xs'
-                      : 'border border-[#E7E0D2] bg-[#F4F1EA] text-[#2D3748]/85 hover:bg-[#ebe5d8] dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]/80 dark:hover:bg-[#2D2722]'
+                      ? 'bg-[#8E2929] text-[#FBF8F3] shadow-xs'
+                      : 'border border-[#E2D7C5] bg-[#F3ECE1] text-[#1F1A17]/85 hover:bg-[#ebe1d2] dark:border-[#352C27] dark:bg-[#221C19] dark:text-[#F6EFE6]/80 dark:hover:bg-[#2C2420]'
                   }`}
                 >
                   {category}
@@ -188,13 +188,13 @@ export function MenuPage() {
         </div>
 
         {/* Result Count */}
-        <p className="mt-3 text-xs font-semibold text-[#2D3748]/60 dark:text-[#F4EFE6]/55">
+        <p className="mt-3 text-xs font-semibold text-[#5E544E] dark:text-[#B8ABA0]">
           Showing {filteredItems.length}{' '}
           {filteredItems.length === 1 ? 'dish' : 'dishes'}
           {activeCategory !== 'All' ? ` in ${activeCategory}` : ''}
         </p>
 
-        {/* Detailed Menu Cards Grid (1-col Mobile / 2-col Desktop) */}
+        {/* Detailed Menu Cards Grid */}
         {filteredItems.length > 0 ? (
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             {filteredItems.map((item) => {
@@ -203,11 +203,11 @@ export function MenuPage() {
               return (
                 <article
                   key={item.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA]/80 transition-colors hover:border-[#E9B44C]/70 dark:border-[#36302A] dark:bg-[#231F1B]"
+                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5DBC9] bg-[#F3ECE1]/85 transition-colors hover:border-[#C48B28]/70 dark:border-[#352C27] dark:bg-[#221C19]"
                 >
                   <div className="flex gap-3.5 p-4">
                     {/* Dish Thumbnail */}
-                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#EDE7DB] dark:bg-[#1E1A16] sm:h-28 sm:w-28">
+                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#EAE0D0] dark:bg-[#1B1613] sm:h-28 sm:w-28">
                       <img
                         src={item.image}
                         alt={item.name}
@@ -217,11 +217,11 @@ export function MenuPage() {
                       />
                       {item.isTrending && (
                         <span
-                          title="Trending dish"
-                          className="absolute left-1.5 top-1.5 inline-flex items-center gap-0.5 rounded-md bg-[#E9B44C] px-1.5 py-0.5 text-[10px] font-bold text-[#2D3748] shadow-xs"
+                          title="Chef's Trending Dish"
+                          className="absolute left-1.5 top-1.5 inline-flex items-center gap-0.5 rounded-md bg-[#C48B28] px-1.5 py-0.5 text-[10px] font-bold text-[#1F1A17] shadow-xs"
                         >
-                          <Flame className="h-2.5 w-2.5 text-[#D64045]" />
-                          Hot
+                          <Flame className="h-2.5 w-2.5 text-[#8E2929]" />
+                          Top
                         </span>
                       )}
                     </div>
@@ -230,45 +230,45 @@ export function MenuPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <DietaryDot isVeg={item.isVeg} />
-                        <span className="text-[11px] font-semibold text-[#2D3748]/60 dark:text-[#F4EFE6]/55">
+                        <span className="text-[11px] font-semibold text-[#5E544E] dark:text-[#B8ABA0]">
                           {item.category}
                         </span>
                         {item.tag && (
-                          <span className="rounded-md bg-[#E9B44C]/30 px-1.5 py-0.5 text-[10px] font-bold text-[#2D3748] dark:bg-[#E9B44C]/20 dark:text-[#E9B44C]">
+                          <span className="rounded-md bg-[#C48B28]/25 px-1.5 py-0.5 text-[10px] font-bold text-[#1F1A17] dark:bg-[#C48B28]/20 dark:text-[#D8A243]">
                             {item.tag}
                           </span>
                         )}
                       </div>
 
-                      <h2 className="mt-1.5 font-display text-base font-bold leading-snug text-[#2D3748] dark:text-[#F4EFE6] sm:text-lg">
+                      <h2 className="mt-1.5 font-display text-base font-bold leading-snug text-[#1F1A17] dark:text-[#F6EFE6] sm:text-lg">
                         {item.name}
                       </h2>
 
-                      <p className="mt-1 text-xs leading-relaxed text-[#2D3748]/75 dark:text-[#F4EFE6]/70 sm:text-sm">
+                      <p className="mt-1 text-xs leading-relaxed text-[#5E544E] dark:text-[#B8ABA0] sm:text-sm">
                         {item.description}
                       </p>
                     </div>
                   </div>
 
                   {/* Bottom Price + 44px Quantity Controls */}
-                  <div className="flex items-center justify-between gap-3 border-t border-[#E6DFD1] px-4 py-3 dark:border-[#36302A]">
-                    <span className="font-sans text-lg font-bold tabular-nums text-[#2D3748] dark:text-[#F4EFE6]">
+                  <div className="flex items-center justify-between gap-3 border-t border-[#E2D7C5] px-4 py-3 dark:border-[#352C27]">
+                    <span className="font-sans text-lg font-bold tabular-nums text-[#1F1A17] dark:text-[#F6EFE6]">
                       ₹{item.price}
                     </span>
 
                     {qty > 0 ? (
-                      <div className="inline-flex items-center rounded-xl border border-[#D64045]/35 bg-[#FDFBF7] p-0.5 dark:border-[#D64045]/45 dark:bg-[#181512]">
+                      <div className="inline-flex items-center rounded-xl border border-[#8E2929]/35 bg-[#FBF8F3] p-0.5 dark:border-[#B83B3B]/45 dark:bg-[#171311]">
                         <button
                           type="button"
                           onClick={() => decrementItem(item.id)}
                           aria-label={`Remove one ${item.name}`}
-                          className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#D64045] transition-colors hover:bg-[#D64045]/10 active:bg-[#D64045]/20 dark:text-[#EA5E63]"
+                          className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#8E2929] transition-colors hover:bg-[#8E2929]/10 active:bg-[#8E2929]/20 dark:text-[#E06464]"
                         >
                           <Minus className="h-4 w-4" />
                         </button>
                         <span
                           aria-live="polite"
-                          className="min-w-[28px] text-center font-sans text-sm font-bold tabular-nums text-[#2D3748] dark:text-[#F4EFE6]"
+                          className="min-w-[28px] text-center font-sans text-sm font-bold tabular-nums text-[#1F1A17] dark:text-[#F6EFE6]"
                         >
                           {qty}
                         </span>
@@ -276,7 +276,7 @@ export function MenuPage() {
                           type="button"
                           onClick={() => incrementItem(item.id)}
                           aria-label={`Add one more ${item.name}`}
-                          className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#D64045] text-[#FDFBF7] transition-colors hover:bg-[#c1353a]"
+                          className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#8E2929] text-[#FBF8F3] transition-colors hover:bg-[#752020]"
                         >
                           <Plus className="h-4 w-4" />
                         </button>
@@ -286,7 +286,7 @@ export function MenuPage() {
                         type="button"
                         onClick={() => incrementItem(item.id)}
                         aria-label={`Add ${item.name} to order`}
-                        className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E8DFD1] bg-[#FDFBF7] px-4 text-xs font-bold text-[#D64045] transition-colors hover:border-[#D64045] hover:bg-[#D64045] hover:text-[#FDFBF7] dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#EA5E63] dark:hover:border-[#D64045] dark:hover:bg-[#D64045] dark:hover:text-[#FDFBF7]"
+                        className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#DFD4C0] bg-[#FBF8F3] px-4 text-xs font-bold text-[#8E2929] transition-colors hover:border-[#8E2929] hover:bg-[#8E2929] hover:text-[#FBF8F3] dark:border-[#3A302B] dark:bg-[#171311] dark:text-[#D8A243] dark:hover:border-[#8E2929] dark:hover:bg-[#8E2929] dark:hover:text-[#FBF8F3]"
                       >
                         <Plus className="h-4 w-4" />
                         <span>Add</span>
@@ -298,8 +298,8 @@ export function MenuPage() {
             })}
           </div>
         ) : (
-          <div className="mt-6 rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-8 text-center dark:border-[#36302A] dark:bg-[#231F1B]">
-            <p className="font-display text-lg font-bold text-[#2D3748] dark:text-[#F4EFE6]">
+          <div className="mt-6 rounded-2xl border border-[#E5DBC9] bg-[#F3ECE1] p-8 text-center dark:border-[#352C27] dark:bg-[#221C19]">
+            <p className="font-display text-lg font-bold text-[#1F1A17] dark:text-[#F6EFE6]">
               No dishes found matching your filter.
             </p>
             <button
@@ -309,7 +309,7 @@ export function MenuPage() {
                 setActiveCategory('All')
                 setVegOnly(false)
               }}
-              className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#D64045] px-5 py-2.5 text-xs font-bold text-[#FDFBF7]"
+              className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#8E2929] px-5 py-2.5 text-xs font-bold text-[#FBF8F3]"
             >
               Reset Filters
             </button>

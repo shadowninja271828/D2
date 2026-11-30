@@ -24,7 +24,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import { useCafe } from './context/useCafe'
 import { MenuPage } from './pages/MenuPage'
 
-// Lazy-load AdminPage so regular café visitors never download admin or QR generator code
+// Lazy-load AdminPage so regular guests never download admin or QR generator code
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 
 function ScrollToTop() {
@@ -39,7 +39,7 @@ function HomePage() {
   const { tableNumber, openTableModal } = useCafe()
 
   return (
-    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#FDFBF7] text-[#2D3748] transition-colors duration-200 dark:bg-[#181512] dark:text-[#F4EFE6]">
+    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#FBF8F3] text-[#1F1A17] transition-colors duration-200 dark:bg-[#171311] dark:text-[#F6EFE6]">
       <SpecialOfferBanner />
       <Header />
       <TableBanner tableNumber={tableNumber} onChangeTable={openTableModal} />
@@ -57,8 +57,8 @@ function HomePage() {
 
 function AdminLoadingFallback() {
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-[#FDFBF7] text-sm font-bold text-[#2D3748]/70 dark:bg-[#181512] dark:text-[#F4EFE6]/70">
-      Loading Admin Panel…
+    <div className="flex min-h-[100dvh] items-center justify-center bg-[#FBF8F3] text-sm font-bold text-[#5E544E] dark:bg-[#171311] dark:text-[#B8ABA0]">
+      Loading Zarvera Admin…
     </div>
   )
 }
@@ -78,7 +78,7 @@ function AppShell() {
 
   const isAdminRoute = location.pathname === '/admin'
 
-  // If user landed via a scanned table QR URL (?tc=SNS-...), automatically open /menu
+  // If guest landed via a scanned table QR URL (?tc=ZRV-...), automatically open /menu
   useEffect(() => {
     if (didAutoOpenMenuRef.current) return
     didAutoOpenMenuRef.current = true
@@ -111,7 +111,7 @@ function AppShell() {
           aria-live="polite"
           className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center px-4"
         >
-          <div className="rounded-xl border border-[#2F855A]/40 bg-[#2D3748] px-4 py-2.5 text-xs font-bold text-[#FDFBF7] shadow-lg dark:bg-[#F4EFE6] dark:text-[#181512] sm:text-sm">
+          <div className="rounded-xl border border-[#C48B28]/45 bg-[#1F1A17] px-4 py-2.5 text-xs font-bold text-[#FBF8F3] shadow-lg dark:bg-[#F3ECE1] dark:text-[#1F1A17] sm:text-sm">
             {toastMessage}
           </div>
         </div>
@@ -134,13 +134,11 @@ function AppShell() {
 }
 
 export default function App() {
-  const basename = window.location.hostname.endsWith('github.io') ? '/D2' : '/'
-
   return (
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
         <CafeProvider>
-          <BrowserRouter basename={basename}>
+          <BrowserRouter>
             <AppShell />
           </BrowserRouter>
         </CafeProvider>

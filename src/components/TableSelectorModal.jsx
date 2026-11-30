@@ -35,7 +35,6 @@ export function TableSelectorModal({
     setScannerLoading(false)
   }
 
-  // Cleanup camera whenever modal closes or unmounts
   useEffect(() => {
     if (!isOpen) return
     const onKeyDown = (e) => {
@@ -70,7 +69,6 @@ export function TableSelectorModal({
         throw new Error('NO_CAMERA_API')
       }
 
-      // Dynamically import qr-scanner ONLY when user clicks "Scan QR"
       const { default: QrScanner } = await import('qr-scanner')
 
       await new Promise((resolve) => window.requestAnimationFrame(resolve))
@@ -93,9 +91,8 @@ export function TableSelectorModal({
             onTableUnlocked?.(decodedTable)
             onClose()
           } else {
-            // Keep camera active and show a clean inline message
             setInvalidQrNotice(
-              'Invalid table QR code. Please scan a Slice N Sip table QR or enter your table number below.'
+              'Invalid table QR code. Please scan a Zarvera Restaurant table QR or enter your table number below.'
             )
           }
         },
@@ -170,7 +167,7 @@ export function TableSelectorModal({
               stopScanner()
               onClose()
             }}
-            className="fixed inset-0 bg-[#2D3748]/50 dark:bg-black/70"
+            className="fixed inset-0 bg-[#1F1A17]/55 dark:bg-black/75"
           />
 
           {/* Modal Sheet */}
@@ -179,20 +176,20 @@ export function TableSelectorModal({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative z-10 w-full max-w-md overflow-hidden rounded-t-2xl border border-[#E4DDD0] bg-[#FDFBF7] pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl dark:border-[#36302A] dark:bg-[#181512] sm:rounded-2xl sm:pb-5"
+            className="relative z-10 w-full max-w-md overflow-hidden rounded-t-2xl border border-[#DFD4C0] bg-[#FBF8F3] pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl dark:border-[#352C27] dark:bg-[#171311] sm:rounded-2xl sm:pb-5"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#EAE3D5] bg-[#F4F1EA] px-5 py-4 dark:border-[#36302A] dark:bg-[#231F1B]">
+            <div className="flex items-center justify-between border-b border-[#E5DBC9] bg-[#F3ECE1] px-5 py-4 dark:border-[#352C27] dark:bg-[#221C19]">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E9B44C]/35 text-[#D64045] dark:bg-[#E9B44C]/20 dark:text-[#E9B44C]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C48B28]/30 text-[#8E2929] dark:bg-[#C48B28]/20 dark:text-[#D8A243]">
                   <QrCode className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="font-display text-lg font-bold leading-tight text-[#2D3748] dark:text-[#F4EFE6]">
+                  <h2 className="font-display text-lg font-bold leading-tight text-[#1F1A17] dark:text-[#F6EFE6]">
                     Select Your Table
                   </h2>
-                  <p className="text-xs text-[#2D3748]/65 dark:text-[#F4EFE6]/60">
-                    Scan the Slice N Sip table QR or enter your table number
+                  <p className="text-xs text-[#5E544E] dark:text-[#B8ABA0]">
+                    Scan the Zarvera table QR or enter your table number
                   </p>
                 </div>
               </div>
@@ -203,7 +200,7 @@ export function TableSelectorModal({
                   onClose()
                 }}
                 aria-label="Close table selector"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E2DBCC] bg-[#FDFBF7] text-[#2D3748] hover:bg-[#ebe5d8] dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#FBF8F3] text-[#1F1A17] hover:bg-[#ebe1d2] dark:border-[#3A302B] dark:bg-[#171311] dark:text-[#F6EFE6]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -211,17 +208,17 @@ export function TableSelectorModal({
 
             {/* Body */}
             <div className="space-y-5 p-5">
-              {/* Option A: Live QR Camera Scanner (Verified Table Code) */}
-              <div className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4 dark:border-[#36302A] dark:bg-[#231F1B]">
+              {/* Option A: Live QR Camera Scanner */}
+              <div className="rounded-2xl border border-[#E5DBC9] bg-[#F3ECE1] p-4 dark:border-[#352C27] dark:bg-[#221C19]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-sm font-bold text-[#2D3748] dark:text-[#F4EFE6]">
+                  <span className="font-display text-sm font-bold text-[#1F1A17] dark:text-[#F6EFE6]">
                     Option 1: Scan Table QR Code
                   </span>
                   {scannerActive && (
                     <button
                       type="button"
                       onClick={stopScanner}
-                      className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#2D3748]/10 px-2.5 text-xs font-semibold text-[#2D3748] dark:bg-[#F4EFE6]/10 dark:text-[#F4EFE6]"
+                      className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#1F1A17]/10 px-2.5 text-xs font-semibold text-[#1F1A17] dark:bg-[#F6EFE6]/10 dark:text-[#F6EFE6]"
                     >
                       <CameraOff className="h-3.5 w-3.5" />
                       <span>Stop</span>
@@ -233,7 +230,7 @@ export function TableSelectorModal({
                   <button
                     type="button"
                     onClick={startQrScanner}
-                    className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#D64045] px-4 py-3 text-sm font-bold text-[#FDFBF7] shadow-xs transition-colors hover:bg-[#c1353a]"
+                    className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#8E2929] px-4 py-3 text-sm font-bold text-[#FBF8F3] shadow-xs transition-colors hover:bg-[#752020]"
                   >
                     <Camera className="h-4 w-4" />
                     <span>Open Camera to Scan QR</span>
@@ -257,31 +254,31 @@ export function TableSelectorModal({
                 {invalidQrNotice && (
                   <p
                     role="alert"
-                    className="mt-2.5 rounded-xl border border-[#E9B44C]/60 bg-[#E9B44C]/20 px-3 py-2 text-xs font-semibold text-[#2D3748] dark:text-[#E9B44C]"
+                    className="mt-2.5 rounded-xl border border-[#C48B28]/60 bg-[#C48B28]/20 px-3 py-2 text-xs font-semibold text-[#1F1A17] dark:text-[#D8A243]"
                   >
                     {invalidQrNotice}
                   </p>
                 )}
 
                 {cameraError && (
-                  <p className="mt-2.5 rounded-xl border border-[#D64045]/30 bg-[#D64045]/10 px-3 py-2 text-xs font-medium text-[#D64045] dark:text-[#FC8181]">
+                  <p className="mt-2.5 rounded-xl border border-[#8E2929]/30 bg-[#8E2929]/10 px-3 py-2 text-xs font-medium text-[#8E2929] dark:text-[#E06464]">
                     {cameraError}
                   </p>
                 )}
               </div>
 
               {/* Option B: Manual Table Number Input Fallback */}
-              <div className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4 dark:border-[#36302A] dark:bg-[#231F1B]">
+              <div className="rounded-2xl border border-[#E5DBC9] bg-[#F3ECE1] p-4 dark:border-[#352C27] dark:bg-[#221C19]">
                 <label
                   htmlFor="manual-table-input"
-                  className="block font-display text-sm font-bold text-[#2D3748] dark:text-[#F4EFE6]"
+                  className="block font-display text-sm font-bold text-[#1F1A17] dark:text-[#F6EFE6]"
                 >
                   Option 2: Enter Table Number
                 </label>
 
                 <form onSubmit={handleManualSubmit} className="mt-2.5 flex gap-2">
                   <div className="relative flex-1">
-                    <Hash className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-[#2D3748]/50 dark:text-[#F4EFE6]/50" />
+                    <Hash className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-[#5E544E] dark:text-[#B8ABA0]" />
                     <input
                       id="manual-table-input"
                       type="text"
@@ -290,14 +287,14 @@ export function TableSelectorModal({
                       value={manualInput}
                       onChange={(e) => setManualInput(e.target.value)}
                       placeholder="e.g. 4"
-                      className="min-h-[44px] w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] py-2.5 pl-9 pr-3 text-sm font-bold text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
+                      className="min-h-[44px] w-full rounded-xl border border-[#DFD4C0] bg-[#FBF8F3] py-2.5 pl-9 pr-3 text-sm font-bold text-[#1F1A17] focus:border-[#8E2929] focus:outline-none dark:border-[#3A302B] dark:bg-[#171311] dark:text-[#F6EFE6]"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#2D3748] px-4 py-2.5 text-xs font-bold text-[#FDFBF7] transition-colors hover:bg-[#1e2633] dark:bg-[#F4EFE6] dark:text-[#181512]"
+                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#1F1A17] px-4 py-2.5 text-xs font-bold text-[#FBF8F3] transition-colors hover:bg-[#2d2521] dark:bg-[#F3ECE1] dark:text-[#1F1A17]"
                   >
-                    <Check className="h-4 w-4 text-[#E9B44C] dark:text-[#D64045]" />
+                    <Check className="h-4 w-4 text-[#C48B28] dark:text-[#8E2929]" />
                     <span>Confirm</span>
                   </button>
                 </form>
@@ -313,8 +310,8 @@ export function TableSelectorModal({
                         onClick={() => handleQuickPick(num)}
                         className={`inline-flex h-11 min-w-[44px] flex-1 items-center justify-center rounded-xl border text-xs font-bold transition-colors ${
                           isSelected
-                            ? 'border-[#D64045] bg-[#D64045] text-[#FDFBF7]'
-                            : 'border-[#E2DBCC] bg-[#FDFBF7] text-[#2D3748] hover:border-[#E9B44C] dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]'
+                            ? 'border-[#8E2929] bg-[#8E2929] text-[#FBF8F3]'
+                            : 'border-[#DFD4C0] bg-[#FBF8F3] text-[#1F1A17] hover:border-[#C48B28] dark:border-[#3A302B] dark:bg-[#171311] dark:text-[#F6EFE6]'
                         }`}
                       >
                         T{num}
@@ -328,9 +325,9 @@ export function TableSelectorModal({
                 <button
                   type="button"
                   onClick={handleClearTable}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#E2DBCC] bg-transparent px-4 py-2.5 text-xs font-semibold text-[#2D3748]/75 hover:border-[#D64045] hover:text-[#D64045] dark:border-[#3A332C] dark:text-[#F4EFE6]/70 dark:hover:text-[#E9B44C]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#DFD4C0] bg-transparent px-4 py-2.5 text-xs font-semibold text-[#5E544E] hover:border-[#8E2929] hover:text-[#8E2929] dark:border-[#3A302B] dark:text-[#B8ABA0] dark:hover:text-[#D8A243]"
                 >
-                  Switch to Takeaway / Delivery instead
+                  Switch to Home Delivery / Takeaway instead
                 </button>
               )}
             </div>

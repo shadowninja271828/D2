@@ -1,15 +1,15 @@
 /**
- * Stateless, tamper-checked hidden table code encoder & decoder for Slice N Sip.
+ * Stateless, tamper-checked hidden table code encoder & decoder for Zarvera Restaurant.
  * Uses a deterministic salt + weighted checksum + Base64 URL-safe encoding
  * so table QR codes work with zero database or backend storage.
  */
 
-const CODE_PREFIX = 'SNS-'
-const PAYLOAD_PREFIX = 'SNS_'
-const CHECKSUM_SALT = 'SLICE_N_SIP_TARAKESWAR_26'
+const CODE_PREFIX = 'ZRV-'
+const PAYLOAD_PREFIX = 'ZRV_'
+const CHECKSUM_SALT = 'ZARVERA_TARKESHWAR_26'
 
-function computeChecksum(tableValue) {
-  const salted = `${CHECKSUM_SALT}:${tableValue}`
+function computeChecksum(tableValue, salt = CHECKSUM_SALT) {
+  const salted = `${salt}:${tableValue}`
   let sum = 17
   for (let i = 0; i < salted.length; i += 1) {
     sum = (sum * 31 + salted.charCodeAt(i) * (i + 7)) % 97
@@ -33,7 +33,7 @@ function fromBase64Url(b64url) {
 
 /**
  * Encodes a table number (e.g. 4 or "4") into an opaque, verified token
- * such as "SNS-U05TXzQ6NDg".
+ * prefixed with "ZRV-".
  */
 export function encodeTableCode(tableNumber) {
   const clean = String(tableNumber ?? '')
@@ -49,8 +49,8 @@ export function encodeTableCode(tableNumber) {
 }
 
 /**
- * Decodes either a full URL (e.g. "https://slicensiptarakeswar.vercel.app/?tc=SNS-...")
- * or a raw code string ("SNS-..."). Returns the verified table string (e.g. "4")
+ * Decodes either a full URL (e.g. "https://example.vercel.app/?tc=ZRV-...")
+ * or a raw code string ("ZRV-..."). Returns the verified table string (e.g. "4")
  * or null if invalid or tampered with.
  */
 export function decodeTableCode(input) {
@@ -62,7 +62,9 @@ export function decodeTableCode(input) {
   if (/^https?:\/\//i.test(token) || token.includes('tc=')) {
     try {
       const parsed = new URL(
-        /^https?:\/\//i.test(token) ? token : `https://example.com/?${token.replace(/^\?/, '')}`
+        /^https?:\/\//i.test(token)
+          ? token
+          : `https://example.com/?${token.replace(/^\?/, '')}`
       )
       const fromParam = parsed.searchParams.get('tc')
       if (!fromParam) return null
@@ -79,7 +81,7 @@ export function decodeTableCode(input) {
 
   try {
     const decoded = fromBase64Url(encodedPart)
-    const match = decoded.match(/^SNS_([A-Z0-9]{1,8}):(\d{2})$/)
+    const match = decoded.match(/^ZRV_([A-Z0-9]{1,8}):(\d{2})$/)
     if (!match) return null
 
     const [, tableValue, providedChecksum] = match
@@ -93,12 +95,10 @@ export function decodeTableCode(input) {
 }
 
 /**
- * Builds the full QR URL for a table number respecting Vercel root ('/')
- * and GitHub Pages ('/D2/').
+ * Builds the full QR URL for a table number.
  */
 export function buildTableQrUrl(tableNumber) {
   const code = encodeTableCode(tableNumber)
   if (!code || typeof window === 'undefined') return ''
-  const pathPrefix = window.location.hostname.endsWith('github.io') ? '/D2/' : '/'
-  return `${window.location.origin}${pathPrefix}?tc=${code}`
+  return `${window.location.origin}/?tc=${code}`
 }

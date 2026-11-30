@@ -2,10 +2,10 @@ import { motion } from 'framer-motion'
 import {
   ArrowUpRight,
   Flame,
-  MapPin,
   MessageCircle,
   QrCode,
   Sparkles,
+  Star,
   UtensilsCrossed,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -22,16 +22,16 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative overflow-x-hidden bg-[#FDFBF7] pb-12 pt-6 transition-colors duration-200 dark:bg-[#181512] sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-16"
+      className="relative overflow-x-hidden bg-[#FBF8F3] pb-12 pt-6 transition-colors duration-200 dark:bg-[#171311] sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-16"
     >
-      {/* Subtle warm ambient accents */}
+      {/* Subtle warm brass ambient accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#E9B44C]/12 blur-3xl dark:bg-[#E9B44C]/8"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C48B28]/12 blur-3xl dark:bg-[#C48B28]/8"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-8 h-64 w-64 rounded-full bg-[#D64045]/8 blur-3xl dark:bg-[#D64045]/10"
+        className="pointer-events-none absolute -left-24 bottom-8 h-64 w-64 rounded-full bg-[#8E2929]/8 blur-3xl dark:bg-[#8E2929]/12"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
@@ -43,83 +43,72 @@ export function HeroSection() {
             transition={{ duration: 0.45, ease: 'easeOut' }}
             className="lg:col-span-6"
           >
-            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#E6DFD1] bg-[#F4F1EA] px-3.5 py-1.5 text-xs font-semibold text-[#2D3748]/85 dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]/85 sm:mb-4 sm:text-sm">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D64045] dark:text-[#E05257]" />
-              <span>{config.hero.eyebrow}</span>
+            {/* Trust Badge */}
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E2D7C5] bg-[#F3ECE1] px-3.5 py-1.5 text-xs font-semibold text-[#1F1A17] dark:border-[#352C27] dark:bg-[#221C19] dark:text-[#F6EFE6] sm:text-sm">
+              <Star className="h-3.5 w-3.5 shrink-0 fill-[#C48B28] text-[#C48B28]" />
+              <span>{config.hero.trustBadge}</span>
             </div>
 
-            <h1 className="font-display text-3xl font-bold leading-[1.15] tracking-tight text-[#2D3748] dark:text-[#F4EFE6] sm:text-4xl md:text-5xl lg:text-[3.5rem]">
-              Tarakeswar&apos;s{' '}
-              <span className="relative inline-block text-[#D64045] dark:text-[#EA5E63]">
-                Aesthetic Café.
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 220 12"
-                  fill="none"
-                  className="absolute -bottom-1.5 left-0 w-full text-[#E9B44C]"
-                >
-                  <path
-                    d="M3 8.5C52 2.5 162 2.5 217 8.5"
-                    stroke="currentColor"
-                    strokeWidth="4.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+            <h1 className="font-display text-3xl font-bold leading-[1.15] tracking-tight text-[#1F1A17] dark:text-[#F6EFE6] sm:text-4xl md:text-5xl lg:text-[3.35rem]">
+              Tarkeshwar’s Warmest{' '}
+              <span className="italic text-[#8E2929] dark:text-[#D8A243]">
+                Family Dining
+              </span>{' '}
+              Experience.
             </h1>
 
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#2D3748]/80 dark:text-[#F4EFE6]/75 sm:mt-5 sm:text-base md:text-lg">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#5E544E] dark:text-[#B8ABA0] sm:mt-5 sm:text-base md:text-lg">
               {config.hero.subheadline}
             </p>
 
-            {/* 3-Island Bento Action Widget (QR Focal Card + Menu & WhatsApp Islands) */}
+            {/* 3-Island Bento Action Widget */}
             <div className="mt-6 grid max-w-lg grid-cols-2 gap-3 sm:mt-7">
-              {/* Island 1 (Large Eye-Catching QR Table Box — Full Width) */}
+              {/* Island 1: Prominent Rounded Table QR Card */}
               <button
                 type="button"
                 onClick={openTableModal}
-                className="group col-span-2 flex min-h-[76px] w-full items-center justify-between gap-3.5 rounded-2xl border-2 border-[#D64045]/20 bg-[#E9B44C] p-4 text-left text-[#2D3748] shadow-[0_14px_30px_-14px_rgba(233,180,76,0.75)] transition-all hover:-translate-y-0.5 hover:bg-[#e3aa3a] active:translate-y-0 dark:border-[#E9B44C]/40 dark:shadow-[0_14px_30px_-14px_rgba(0,0,0,0.6)] sm:p-4.5"
+                className="group col-span-2 flex min-h-[76px] w-full items-center justify-between gap-3.5 rounded-2xl border border-[#C48B28]/60 bg-[#F3ECE1] p-4 text-left text-[#1F1A17] shadow-[0_14px_30px_-16px_rgba(31,26,23,0.22)] transition-all hover:-translate-y-0.5 hover:border-[#C48B28] hover:bg-[#ede3d3] active:translate-y-0 dark:border-[#C48B28]/45 dark:bg-[#251E1A] dark:text-[#F6EFE6] dark:hover:bg-[#2D241F] sm:p-4.5"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#2D3748] text-[#E9B44C] shadow-xs transition-transform duration-200 group-hover:scale-105">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#C48B28] text-[#1F1A17] shadow-xs transition-transform duration-200 group-hover:scale-105">
                     <QrCode className="h-6 w-6" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block font-display text-base font-bold leading-tight text-[#2D3748] sm:text-lg">
+                    <span className="block font-display text-base font-bold leading-tight text-[#1F1A17] dark:text-[#F6EFE6] sm:text-lg">
                       {tableNumber
                         ? `Table ${tableNumber} Unlocked`
                         : 'Scan Table QR to Order'}
                     </span>
-                    <span className="mt-0.5 block truncate text-xs font-semibold text-[#2D3748]/80">
+                    <span className="mt-0.5 block truncate text-xs font-medium text-[#5E544E] dark:text-[#B8ABA0]">
                       {tableNumber
-                        ? 'Tap to scan a different table or switch'
-                        : 'On-table ordering • Scan QR or pick table'}
+                        ? 'Tap to scan another table or switch to delivery'
+                        : 'Dining in? Scan table QR or enter table number'}
                     </span>
                   </div>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#2D3748] px-3 py-2 text-xs font-bold text-[#FDFBF7] shadow-xs">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#1F1A17] px-3 py-2 text-xs font-bold text-[#FBF8F3] shadow-xs dark:bg-[#C48B28] dark:text-[#1F1A17]">
                   <span>{tableNumber ? 'Change' : 'Scan'}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#E9B44C]" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#C48B28] dark:text-[#1F1A17]" />
                 </span>
               </button>
 
               {/* Island 2: Explore Full Menu */}
               <Link
                 to="/menu"
-                className="group flex min-h-[96px] flex-col justify-between rounded-2xl bg-[#2D3748] p-4 text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1f2733] active:translate-y-0 dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2]"
+                className="group flex min-h-[96px] flex-col justify-between rounded-2xl bg-[#1F1A17] p-4 text-[#FBF8F3] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#2d2521] active:translate-y-0 dark:bg-[#F3ECE1] dark:text-[#1F1A17] dark:hover:bg-[#e7dccb]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FDFBF7]/12 text-[#E9B44C] dark:bg-[#181512]/10 dark:text-[#D64045]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FBF8F3]/12 text-[#C48B28] dark:bg-[#1F1A17]/10 dark:text-[#8E2929]">
                     <UtensilsCrossed className="h-4 w-4" />
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#E9B44C] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-[#D64045]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#C48B28] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-[#8E2929]" />
                 </div>
                 <div className="mt-3">
                   <span className="block font-display text-sm font-bold leading-tight sm:text-base">
                     Explore Full Menu
                   </span>
                   <span className="mt-0.5 block text-[11px] font-medium opacity-75">
-                    All 7 categories
+                    {config.menuCategories.length} dining sections
                   </span>
                 </div>
               </Link>
@@ -128,37 +117,37 @@ export function HeroSection() {
               <a
                 href={whatsappHref}
                 {...externalLinkProps()}
-                className="group flex min-h-[96px] flex-col justify-between rounded-2xl bg-[#D64045] p-4 text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#c1353a] active:translate-y-0"
+                className="group flex min-h-[96px] flex-col justify-between rounded-2xl bg-[#8E2929] p-4 text-[#FBF8F3] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#752020] active:translate-y-0"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FDFBF7]/18 text-[#FDFBF7]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FBF8F3]/15 text-[#FBF8F3]">
                     <MessageCircle className="h-4 w-4" />
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#FDFBF7]/85 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="h-4 w-4 text-[#FBF8F3]/85 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </div>
                 <div className="mt-3">
                   <span className="block font-display text-sm font-bold leading-tight sm:text-base">
                     Order on WhatsApp
                   </span>
-                  <span className="mt-0.5 block text-[11px] font-medium text-[#FDFBF7]/80">
-                    Quick dine-in &amp; pickup
+                  <span className="mt-0.5 block text-[11px] font-medium text-[#FBF8F3]/80">
+                    Dine-in &amp; home delivery
                   </span>
                 </div>
               </a>
             </div>
 
-            {/* Warm Brand Motto & Perks */}
-            <div className="mt-7 border-t border-[#EAE3D5] pt-5 dark:border-[#36302A] sm:mt-8">
-              <p className="font-display text-sm font-bold tracking-wide text-[#2D3748]/75 dark:text-[#F4EFE6]/75">
-                {config.business.tagline}
+            {/* Price Range & Highlights */}
+            <div className="mt-7 border-t border-[#E5DBC9] pt-5 dark:border-[#352C27] sm:mt-8">
+              <p className="text-xs font-bold tracking-wide text-[#5E544E] dark:text-[#B8ABA0] sm:text-sm">
+                {config.business.priceRangeNote}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {config.hero.quickPerks.map((perk) => (
                   <span
                     key={perk}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#F4F1EA] px-3 py-1.5 text-xs font-medium text-[#2D3748]/85 dark:bg-[#231F1B] dark:text-[#F4EFE6]/85"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#F3ECE1] px-3 py-1.5 text-xs font-medium text-[#1F1A17]/85 dark:bg-[#221C19] dark:text-[#F6EFE6]/85"
                   >
-                    <Sparkles className="h-3 w-3 text-[#E9B44C]" />
+                    <Sparkles className="h-3 w-3 text-[#C48B28]" />
                     {perk}
                   </span>
                 ))}
@@ -166,15 +155,15 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Right Visual Column (Bottom on Mobile) */}
+          {/* Right Visual Column */}
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.08, ease: 'easeOut' }}
             className="relative pb-4 lg:col-span-6 lg:pb-0"
           >
-            <div className="relative rounded-2xl border border-[#E7E0D2] bg-[#F4F1EA] p-2 shadow-[0_20px_50px_-24px_rgba(45,55,72,0.28)] dark:border-[#36302A] dark:bg-[#231F1B] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] sm:p-3">
-              <div className="overflow-hidden rounded-xl bg-[#EDE7DB] dark:bg-[#2D2722]">
+            <div className="relative rounded-2xl border border-[#E2D7C5] bg-[#F3ECE1] p-2 shadow-[0_22px_50px_-24px_rgba(31,26,23,0.3)] dark:border-[#352C27] dark:bg-[#221C19] dark:shadow-[0_22px_50px_-20px_rgba(0,0,0,0.65)] sm:p-3">
+              <div className="overflow-hidden rounded-xl bg-[#EAE0D0] dark:bg-[#2A221E]">
                 <img
                   src={config.hero.image}
                   alt={config.hero.imageAlt}
@@ -184,28 +173,28 @@ export function HeroSection() {
                 />
               </div>
 
-              {/* Floating Badge: "Crispy Break." */}
+              {/* Floating Heritage Dish Badge */}
               <motion.div
-                initial={{ opacity: 0, y: 12, rotate: -2 }}
-                animate={{ opacity: 1, y: 0, rotate: -2 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.25, ease: 'easeOut' }}
-                className="absolute -bottom-4 left-3 flex items-center gap-2.5 rounded-2xl border-2 border-[#FDFBF7] bg-[#E9B44C] px-3.5 py-2 text-[#2D3748] shadow-[0_12px_28px_-10px_rgba(45,55,72,0.35)] dark:border-[#181512] sm:-bottom-5 sm:left-6 sm:px-5 sm:py-3"
+                className="absolute -bottom-4 left-3 flex items-center gap-2.5 rounded-2xl border-2 border-[#FBF8F3] bg-[#1F1A17] px-3.5 py-2.5 text-[#FBF8F3] shadow-[0_14px_30px_-10px_rgba(31,26,23,0.45)] dark:border-[#171311] dark:bg-[#2B221D] sm:-bottom-5 sm:left-6 sm:px-5 sm:py-3"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#D64045] text-[#FDFBF7] shadow-xs">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#8E2929] text-[#C48B28] shadow-xs">
                   <Flame className="h-4 w-4" />
                 </span>
                 <div>
-                  <span className="block font-display text-sm font-bold leading-none text-[#2D3748] sm:text-lg">
+                  <span className="block font-display text-sm font-bold leading-none text-[#FBF8F3] sm:text-base">
                     {config.hero.floatingBadge}
                   </span>
-                  <span className="mt-0.5 block text-[11px] font-semibold text-[#2D3748]/80">
+                  <span className="mt-0.5 block text-[11px] font-medium text-[#C48B28]">
                     {config.hero.floatingBadgeSub}
                   </span>
                 </div>
               </motion.div>
 
-              {/* Subtle Top-Right Hours Pill */}
-              <div className="absolute right-5 top-5 hidden rounded-xl bg-[#FDFBF7]/95 px-3 py-1.5 text-xs font-semibold text-[#2D3748] shadow-xs dark:bg-[#181512]/90 dark:text-[#F4EFE6] sm:block">
+              {/* Top-Right Hours Pill */}
+              <div className="absolute right-5 top-5 hidden rounded-xl bg-[#FBF8F3]/95 px-3 py-1.5 text-xs font-semibold text-[#1F1A17] shadow-xs dark:bg-[#171311]/90 dark:text-[#F6EFE6] sm:block">
                 {config.business.hours}
               </div>
             </div>

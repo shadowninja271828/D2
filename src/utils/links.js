@@ -3,9 +3,11 @@
  * inside mobile in-app browsers such as Instagram and Facebook WebViews.
  */
 
+const FALLBACK_WHATSAPP = '919339954211'
+
 export function sanitizeWhatsappNumber(raw) {
   const digits = String(raw || '').replace(/[^\d]/g, '')
-  if (!digits) return '918972365233'
+  if (!digits) return FALLBACK_WHATSAPP
   if (digits.length === 10) return `91${digits}`
   return digits
 }
@@ -19,8 +21,11 @@ export function buildWhatsappUrl(rawNumber, message = '') {
 
 export function buildTelHref(rawPhone) {
   const digits = String(rawPhone || '').replace(/[^\d+]/g, '')
-  if (!digits) return 'tel:+918972365233'
+  if (!digits) return `tel:+${FALLBACK_WHATSAPP}`
   if (digits.startsWith('+')) return `tel:${digits}`
+  if (digits.length === 11 && digits.startsWith('0')) {
+    return `tel:+91${digits.slice(1)}`
+  }
   if (digits.length === 10) return `tel:+91${digits}`
   return `tel:+${digits}`
 }
@@ -33,10 +38,6 @@ export function isInAppBrowser() {
   )
 }
 
-/**
- * Inside Instagram/Facebook WebViews, target="_blank" often opens a stuck sub-tab
- * instead of handing off Universal Links (wa.me, Google Maps) to the native app.
- */
 export function externalLinkProps() {
   if (isInAppBrowser()) {
     return { rel: 'noopener noreferrer' }
@@ -44,9 +45,6 @@ export function externalLinkProps() {
   return { target: '_blank', rel: 'noopener noreferrer' }
 }
 
-/**
- * Opens an external URL reliably in both regular browsers and Instagram/Facebook IABs.
- */
 export function openExternalSafe(url) {
   if (isInAppBrowser()) {
     window.location.href = url

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Zarvera Restaurant">
+  <circle cx="60" cy="60" r="58" fill="#8E2929" />
+  <circle cx="60" cy="60" r="51" fill="none" stroke="#C48B28" stroke-width="2.5" />
+  <circle cx="60" cy="60" r="46" fill="none" stroke="#C48B28" stroke-width="1" stroke-opacity="0.55" />
+  <text
+    x="60"
+    y="78"
+    text-anchor="middle"
+    font-family="Georgia, 'Playfair Display', serif"
+    font-size="60"
+    font-weight="700"
+    fill="#FBF8F3"
+  >Z</text>
+  <circle cx="60" cy="22" r="3" fill="#C48B28" />
+  <circle cx="60" cy="98" r="3" fill="#C48B28" />
+</svg>
