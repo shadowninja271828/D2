@@ -79,6 +79,8 @@ export const restaurantConfig = {
     enabled: true,
     badge: 'Crispy Deal',
     text: 'Free Iced Tea on orders above ₹499 — Dine-in & WhatsApp Pickup!',
+    itemName: 'Crispy Deal (Free Iced Tea)',
+    price: 0,
   },
 
   hero: {

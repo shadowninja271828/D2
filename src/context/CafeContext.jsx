@@ -8,6 +8,7 @@ import { decodeTableCode, encodeTableCode } from '../utils/tableCode'
 import { CafeContext } from './useCafe'
 
 const TABLE_SESSION_KEY = 'slice_n_sip_table_session'
+const PROMO_ITEM_ID = 'promo-special-offer'
 
 function loadSavedOverrides() {
   try {
@@ -266,10 +267,41 @@ export function CafeProvider({ children }) {
     })
   }
 
+  const addPromoToCart = () => {
+    const label =
+      String(config.specialOffer.itemName || '').trim() ||
+      config.specialOffer.badge ||
+      'Special Offer'
+    setCart((prev) => ({
+      ...prev,
+      [PROMO_ITEM_ID]: (prev[PROMO_ITEM_ID] || 0) + 1,
+    }))
+    showToast(`✓ Added "${label}" to cart`)
+  }
+
   const { cartItems, totalCount, totalPrice } = useMemo(() => {
     const items = []
     let count = 0
     let price = 0
+
+    const promoQty = cart[PROMO_ITEM_ID] || 0
+    if (promoQty > 0) {
+      const promoPrice = Math.max(0, Number(config.specialOffer.price) || 0)
+      const promoName =
+        String(config.specialOffer.itemName || '').trim() ||
+        `${config.specialOffer.badge || 'Special Offer'} — ${config.specialOffer.text}`
+      items.push({
+        item: {
+          id: PROMO_ITEM_ID,
+          name: promoName,
+          price: promoPrice,
+        },
+        quantity: promoQty,
+      })
+      count += promoQty
+      price += promoPrice * promoQty
+    }
+
     for (const item of config.menuItems) {
       const qty = cart[item.id] || 0
       if (qty > 0) {
@@ -279,7 +311,7 @@ export function CafeProvider({ children }) {
       }
     }
     return { cartItems: items, totalCount: count, totalPrice: price }
-  }, [cart, config.menuItems])
+  }, [cart, config.menuItems, config.specialOffer])
 
   const value = useMemo(
     () => ({
@@ -300,6 +332,8 @@ export function CafeProvider({ children }) {
       totalPrice,
       incrementItem,
       decrementItem,
+      addPromoToCart,
+      promoCartQty: cart[PROMO_ITEM_ID] || 0,
       updateWhatsappNumber,
       updateSpecialOffer,
       updateMenuItem,

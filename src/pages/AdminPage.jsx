@@ -403,6 +403,38 @@ export default function AdminPage() {
                       className="mt-1 w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2.5 text-sm text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
                     />
                   </div>
+                  <div className="grid grid-cols-12 gap-2.5">
+                    <div className="col-span-8">
+                      <label className="block text-[11px] font-bold text-[#2D3748]/70 uppercase dark:text-[#F4EFE6]/65">
+                        Cart Item Name
+                      </label>
+                      <input
+                        type="text"
+                        value={config.specialOffer.itemName || ''}
+                        onChange={(e) =>
+                          updateSpecialOffer({ itemName: e.target.value })
+                        }
+                        placeholder="Crispy Deal (Free Iced Tea)"
+                        className="mt-1 min-h-[44px] w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-xs font-semibold text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
+                      />
+                    </div>
+                    <div className="col-span-4">
+                      <label className="block text-[11px] font-bold text-[#2D3748]/70 uppercase dark:text-[#F4EFE6]/65">
+                        Deal ₹ (0=Free)
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={config.specialOffer.price ?? 0}
+                        onChange={(e) =>
+                          updateSpecialOffer({
+                            price: Math.max(0, Number(e.target.value) || 0),
+                          })
+                        }
+                        className="mt-1 min-h-[44px] w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-xs font-bold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
+                      />
+                    </div>
+                  </div>
                 </div>
               </section>
 
