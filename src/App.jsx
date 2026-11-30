@@ -12,6 +12,7 @@ import { FloatingCheckoutButton } from './components/FloatingCheckoutButton'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { HeroSection } from './components/HeroSection'
+import { ReviewsSection } from './components/ReviewsSection'
 import { SpecialOfferBanner } from './components/SpecialOfferBanner'
 import { TableBanner } from './components/TableBanner'
 import { TableSelectorModal } from './components/TableSelectorModal'
@@ -46,6 +47,7 @@ function HomePage() {
         <HeroSection />
         <TrendingSection />
         <VibeGallery />
+        <ReviewsSection />
         <VisitSection />
       </main>
       <Footer />

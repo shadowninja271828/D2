@@ -49,14 +49,14 @@ export const restaurantConfig = {
     whatsappNumber: '918972365233',
     whatsappDefaultMessage:
       "Hi Slice N Sip! I'd like to place an order from your menu.",
-    hours: 'Open Daily • 11:00 AM – 10:30 PM',
+    hours: 'Open Daily • Closes 10:00 PM',
     instagramHandle: '@slicensip_tarakeswar',
     instagramUrl: 'https://www.instagram.com/',
-    mapsQuery: 'Padmapukur, Bhimpur Road, Tarakeswar',
+    mapsQuery: 'Slice n Sip, Padmapukur Road, Bhimpur, Tarkeshwar',
     mapsExternalUrl:
-      'https://www.google.com/maps/search/?api=1&query=Padmapukur%2C+Bhimpur+Road%2C+Tarakeswar',
+      'https://www.google.com/maps/search/?api=1&query=Slice+n+Sip+Padmapukur+Road+Bhimpur+Tarkeshwar',
     mapsEmbedUrl:
-      'https://maps.google.com/maps?q=Padmapukur%2C%20Bhimpur%20Road%2C%20Tarakeswar&t=&z=16&ie=UTF8&iwloc=&output=embed',
+      'https://maps.google.com/maps?q=Slice%20n%20Sip%2C%20Padmapukur%20Road%2C%20Bhimpur%2C%20Tarkeshwar&t=&z=16&ie=UTF8&iwloc=&output=embed',
   },
 
   brandColors: {
@@ -495,6 +495,44 @@ export const restaurantConfig = {
         'https://images.unsplash.com/photo-1583192396700-1b69002b6eb4?auto=format&fit=crop&q=60&w=600',
     },
   ],
+
+  googleReviews: {
+    rating: '4.7',
+    totalReviews: 64,
+    pricePerPerson: '₹1–200 per person',
+    serviceHighlights: ['Dine-in', 'Kerbside pickup', 'Delivery'],
+    reviewUrl:
+      'https://www.google.com/maps/search/?api=1&query=Slice+n+Sip+Padmapukur+Road+Bhimpur+Tarkeshwar',
+    items: [
+      {
+        id: 'rev-1',
+        author: 'Soham Chatterjee',
+        initials: 'SC',
+        rating: 5,
+        timeAgo: '2 weeks ago',
+        dishTag: 'Tandoori Paneer Pizza & Cold Coffee',
+        text: 'Hands down the most aesthetic hangout spot in Tarakeswar! Super cozy lighting, generous cheese on the pizza, and very pocket-friendly for college friends.',
+      },
+      {
+        id: 'rev-2',
+        author: 'Ananya Mukherjee',
+        initials: 'AM',
+        rating: 5,
+        timeAgo: '1 month ago',
+        dishTag: 'Crispy Kurkure Momo & Thick Shake',
+        text: 'Loved the vibe and quick service. The Kurkure Momos and Belgian Chocolate Shake were spot on—great place for evening adda and small birthday treats.',
+      },
+      {
+        id: 'rev-3',
+        author: 'Rohan Das',
+        initials: 'RD',
+        rating: 5,
+        timeAgo: '1 month ago',
+        dishTag: 'Crispy Chicken Burger & Pasta',
+        text: 'Clean interiors, warm staff, and genuinely tasty comfort food under ₹200 per person. Easy to find near Padmapukur on Bhimpur Road.',
+      },
+    ],
+  },
 
   admin: {
     demoPin: '1234',
