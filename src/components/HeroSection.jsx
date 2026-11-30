@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion'
 import { ArrowDownRight, Flame, MapPin, MessageCircle, Sparkles } from 'lucide-react'
-import { useRestaurant } from '../context/useRestaurant'
+import { Link } from 'react-router-dom'
+import { useCafe } from '../context/useCafe'
 import { buildWhatsappUrl, externalLinkProps } from '../utils/links'
 
-export function HeroSection({ tableNumber, onOpenTableModal }) {
-  const { config } = useRestaurant()
+export function HeroSection() {
+  const { config, tableNumber, openTableModal } = useCafe()
   const whatsappHref = buildWhatsappUrl(
     config.business.whatsappNumber,
     config.business.whatsappDefaultMessage
@@ -65,13 +66,13 @@ export function HeroSection({ tableNumber, onOpenTableModal }) {
 
             {/* Primary CTA Buttons (Stacked on 375px–430px, inline on sm+) */}
             <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
-              <a
-                href="#menu"
+              <Link
+                to="/menu"
                 className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#2D3748] px-6 py-3 text-sm font-semibold text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1f2733] dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2] sm:w-auto sm:py-3.5 sm:text-base"
               >
-                <span>Explore Menu</span>
+                <span>Explore Full Menu</span>
                 <ArrowDownRight className="h-4 w-4 text-[#E9B44C] dark:text-[#D64045]" />
-              </a>
+              </Link>
 
               <a
                 href={whatsappHref}
@@ -85,7 +86,7 @@ export function HeroSection({ tableNumber, onOpenTableModal }) {
               {!tableNumber && (
                 <button
                   type="button"
-                  onClick={onOpenTableModal}
+                  onClick={openTableModal}
                   className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E9B44C]/75 bg-[#F4F1EA] px-5 py-3 text-sm font-bold text-[#2D3748] shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#ebe5d8] dark:border-[#E9B44C]/45 dark:bg-[#231F1B] dark:text-[#F4EFE6] dark:hover:bg-[#2D2722] sm:w-auto sm:py-3.5 sm:text-base"
                 >
                   <span aria-hidden="true">📍</span>

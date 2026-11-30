@@ -1,18 +1,19 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, MessageCircle, Moon, Sun, X } from 'lucide-react'
 import { useState } from 'react'
-import { useRestaurant } from '../context/useRestaurant'
+import { Link } from 'react-router-dom'
+import { useCafe } from '../context/useCafe'
 import { useTheme } from '../context/useTheme'
 import { buildWhatsappUrl, externalLinkProps } from '../utils/links'
 
 const NAV_LINKS = [
-  { label: 'Menu', id: 'menu' },
+  { label: 'Menu', to: '/menu' },
   { label: 'Vibe', id: 'vibe' },
   { label: 'Visit', id: 'visit' },
 ]
 
 export function Header() {
-  const { config } = useRestaurant()
+  const { config } = useCafe()
   const { isDark, toggleTheme } = useTheme()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -74,16 +75,26 @@ export function Header() {
 
         {/* Desktop Nav Links */}
         <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              onClick={(e) => handleNavClick(e, link.id)}
-              className="inline-flex min-h-[44px] items-center rounded-xl px-4 py-2 text-sm font-semibold text-[#2D3748]/80 transition-colors hover:bg-[#F4F1EA] hover:text-[#D64045] dark:text-[#F4EFE6]/80 dark:hover:bg-[#231F1B] dark:hover:text-[#E9B44C]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) =>
+            link.to ? (
+              <Link
+                key={link.label}
+                to={link.to}
+                className="inline-flex min-h-[44px] items-center rounded-xl px-4 py-2 text-sm font-semibold text-[#2D3748]/80 transition-colors hover:bg-[#F4F1EA] hover:text-[#D64045] dark:text-[#F4EFE6]/80 dark:hover:bg-[#231F1B] dark:hover:text-[#E9B44C]"
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={(e) => handleNavClick(e, link.id)}
+                className="inline-flex min-h-[44px] items-center rounded-xl px-4 py-2 text-sm font-semibold text-[#2D3748]/80 transition-colors hover:bg-[#F4F1EA] hover:text-[#D64045] dark:text-[#F4EFE6]/80 dark:hover:bg-[#231F1B] dark:hover:text-[#E9B44C]"
+              >
+                {link.label}
+              </a>
+            )
+          )}
         </nav>
 
         {/* Right Actions: Theme Toggle + WhatsApp CTA + Mobile Menu Toggle */}
@@ -137,16 +148,27 @@ export function Header() {
             className="overflow-hidden border-t border-[#E8E2D6] bg-[#FDFBF7] dark:border-[#36302A] dark:bg-[#181512] md:hidden"
           >
             <div className="grid grid-cols-3 gap-2 px-4 py-3">
-              {NAV_LINKS.map((link) => (
-                <button
-                  key={link.id}
-                  type="button"
-                  onClick={(e) => handleNavClick(e, link.id)}
-                  className="flex min-h-[44px] items-center justify-center rounded-xl bg-[#F4F1EA] px-3 py-2.5 text-sm font-semibold text-[#2D3748] transition-colors active:bg-[#E9B44C]/30 dark:bg-[#231F1B] dark:text-[#F4EFE6]"
-                >
-                  {link.label}
-                </button>
-              ))}
+              {NAV_LINKS.map((link) =>
+                link.to ? (
+                  <Link
+                    key={link.label}
+                    to={link.to}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex min-h-[44px] items-center justify-center rounded-xl bg-[#F4F1EA] px-3 py-2.5 text-sm font-semibold text-[#2D3748] transition-colors active:bg-[#E9B44C]/30 dark:bg-[#231F1B] dark:text-[#F4EFE6]"
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <button
+                    key={link.id}
+                    type="button"
+                    onClick={(e) => handleNavClick(e, link.id)}
+                    className="flex min-h-[44px] items-center justify-center rounded-xl bg-[#F4F1EA] px-3 py-2.5 text-sm font-semibold text-[#2D3748] transition-colors active:bg-[#E9B44C]/30 dark:bg-[#231F1B] dark:text-[#F4EFE6]"
+                  >
+                    {link.label}
+                  </button>
+                )
+              )}
             </div>
           </motion.nav>
         )}

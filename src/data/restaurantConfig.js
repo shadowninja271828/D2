@@ -7,6 +7,28 @@
 const withBase = (path) =>
   `${import.meta.env.BASE_URL}${String(path).replace(/^\//, '')}`
 
+// Compressed external image URLs (Firebase free-tier bandwidth safe)
+const CATEGORY_IMAGES = {
+  Pizza:
+    'https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&q=60&w=600',
+  Burger:
+    'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=60&w=600',
+  Momo:
+    'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=60&w=600',
+  'Sandwiches & Pasta':
+    'https://images.unsplash.com/photo-1728910156510-77488f19b152?auto=format&fit=crop&q=60&w=600',
+  'Juice & Shakes':
+    'https://images.unsplash.com/photo-1583192396700-1b69002b6eb4?auto=format&fit=crop&q=60&w=600',
+  'Tea/Coffee':
+    'https://images.unsplash.com/photo-1583192396700-1b69002b6eb4?auto=format&fit=crop&q=60&w=600',
+  'Ice Cream':
+    'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=60&w=600',
+}
+
+export function getDefaultDishImage(category) {
+  return CATEGORY_IMAGES[category] || CATEGORY_IMAGES.Pizza
+}
+
 export const restaurantConfig = {
   business: {
     name: 'Slice N Sip',
@@ -91,8 +113,9 @@ export const restaurantConfig = {
         'Hand-stretched crust layered with tangy herb tomato sauce, melted mozzarella & fresh basil.',
       price: 149,
       isVeg: true,
-      featured: true,
+      isTrending: true,
       tag: 'Bestseller',
+      image: CATEGORY_IMAGES.Pizza,
     },
     {
       id: 'pizza-tandoori-paneer',
@@ -102,8 +125,9 @@ export const restaurantConfig = {
         'Smoky spiced paneer cubes, crunchy capsicum, red onions & creamy tandoori drizzle.',
       price: 219,
       isVeg: true,
-      featured: true,
+      isTrending: true,
       tag: "Chef's Pick",
+      image: CATEGORY_IMAGES.Pizza,
     },
     {
       id: 'pizza-farmhouse',
@@ -113,7 +137,8 @@ export const restaurantConfig = {
         'Sweet golden corn, bell peppers, black olives, mushrooms & generous cheese pull.',
       price: 199,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES.Pizza,
     },
     {
       id: 'pizza-bbq-chicken',
@@ -123,8 +148,9 @@ export const restaurantConfig = {
         'Juicy roasted chicken chunks, smoky barbecue glaze, jalapeños & bubbling mozzarella.',
       price: 249,
       isVeg: false,
-      featured: true,
+      isTrending: false,
       tag: 'Popular',
+      image: CATEGORY_IMAGES.Pizza,
     },
     {
       id: 'pizza-peri-peri-chicken',
@@ -134,7 +160,8 @@ export const restaurantConfig = {
         'Fiery peri-peri tossed chicken, charred onions & cool house garlic mayo swirl.',
       price: 259,
       isVeg: false,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES.Pizza,
     },
 
     // Burger
@@ -146,8 +173,9 @@ export const restaurantConfig = {
         'Golden herb-potato patty, crisp iceberg lettuce, juicy tomato & zesty house burger sauce.',
       price: 99,
       isVeg: true,
-      featured: true,
+      isTrending: false,
       tag: 'Crispy',
+      image: CATEGORY_IMAGES.Burger,
     },
     {
       id: 'burger-paneer-melt',
@@ -157,7 +185,8 @@ export const restaurantConfig = {
         'Crumb-fried cottage cheese fillet stacked with double cheddar melt & creamy mint mayo.',
       price: 139,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES.Burger,
     },
     {
       id: 'burger-crispy-chicken',
@@ -167,8 +196,9 @@ export const restaurantConfig = {
         'Crunchy spiced chicken fillet, fresh slaw, pickled gherkins & smoky chipotle dressing.',
       price: 129,
       isVeg: false,
-      featured: true,
+      isTrending: true,
       tag: 'Bestseller',
+      image: CATEGORY_IMAGES.Burger,
     },
     {
       id: 'burger-bbq-chicken',
@@ -178,7 +208,8 @@ export const restaurantConfig = {
         'Tender grilled chicken patty, caramelized onions, cheddar slice & rich barbecue sauce.',
       price: 159,
       isVeg: false,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES.Burger,
     },
 
     // Momo
@@ -190,7 +221,8 @@ export const restaurantConfig = {
         'Delicate hand-folded dumplings stuffed with seasoned garden veggies & fiery red chutney.',
       price: 79,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES.Momo,
     },
     {
       id: 'momo-kurkure-veg',
@@ -200,8 +232,9 @@ export const restaurantConfig = {
         'Crunchy golden-crusted momos served piping hot with creamy mayo & spicy Schezwan dip.',
       price: 109,
       isVeg: true,
-      featured: true,
+      isTrending: true,
       tag: 'Must Try',
+      image: CATEGORY_IMAGES.Momo,
     },
     {
       id: 'momo-chicken-steam',
@@ -211,8 +244,9 @@ export const restaurantConfig = {
         'Succulent herb-spiced minced chicken dumplings paired with our signature tomato-chili dip.',
       price: 99,
       isVeg: false,
-      featured: true,
+      isTrending: false,
       tag: 'Bestseller',
+      image: CATEGORY_IMAGES.Momo,
     },
     {
       id: 'momo-tandoori-chicken',
@@ -222,7 +256,8 @@ export const restaurantConfig = {
         'Wok-tossed chicken momos glazed in smoky spiced masala gravy & topped with fresh coriander.',
       price: 139,
       isVeg: false,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES.Momo,
     },
 
     // Sandwiches & Pasta
@@ -234,7 +269,8 @@ export const restaurantConfig = {
         'Golden-buttered triple-decker toast packed with fresh veggies, mint chutney & melted cheese.',
       price: 99,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Sandwiches & Pasta'],
     },
     {
       id: 'sp-chicken-club-sandwich',
@@ -244,7 +280,8 @@ export const restaurantConfig = {
         'Toasted sandwich layered with herb-shredded chicken, crisp lettuce & peppery house mayo.',
       price: 139,
       isVeg: false,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Sandwiches & Pasta'],
     },
     {
       id: 'sp-alfredo-pasta',
@@ -254,8 +291,9 @@ export const restaurantConfig = {
         'Penne tossed in velvety roasted-garlic cream sauce with sweet corn, olives & Italian herbs.',
       price: 169,
       isVeg: true,
-      featured: true,
+      isTrending: true,
       tag: 'Popular',
+      image: CATEGORY_IMAGES['Sandwiches & Pasta'],
     },
     {
       id: 'sp-arrabbiata-pasta',
@@ -265,7 +303,8 @@ export const restaurantConfig = {
         'Slow-simmered tomato-basil sauce with chili flakes, sautéed peppers & parmesan dust.',
       price: 159,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Sandwiches & Pasta'],
     },
     {
       id: 'sp-pink-chicken-pasta',
@@ -275,7 +314,8 @@ export const restaurantConfig = {
         'Creamy tomato-alfredo blend tossed with tender grilled chicken strips & toasted garlic bread.',
       price: 199,
       isVeg: false,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Sandwiches & Pasta'],
     },
 
     // Juice & Shakes
@@ -287,8 +327,9 @@ export const restaurantConfig = {
         'Rich dark cocoa and creamy ice cream blended ultra-thick with glossy chocolate fudge swirl.',
       price: 129,
       isVeg: true,
-      featured: true,
+      isTrending: false,
       tag: 'Bestseller',
+      image: CATEGORY_IMAGES['Juice & Shakes'],
     },
     {
       id: 'js-oreo-shake',
@@ -298,7 +339,8 @@ export const restaurantConfig = {
         'Crunchy Oreo cookies whipped into chilled vanilla cream and topped with cookie crumble.',
       price: 139,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Juice & Shakes'],
     },
     {
       id: 'js-virgin-mojito',
@@ -308,7 +350,8 @@ export const restaurantConfig = {
         'Muddled garden mint, tangy lime squeeze, chilled sparkling soda & crushed ice.',
       price: 89,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Juice & Shakes'],
     },
     {
       id: 'js-mango-cooler',
@@ -318,7 +361,8 @@ export const restaurantConfig = {
         'Bright tropical mango-berry cooler crafted for sunny Tarakeswar afternoons.',
       price: 99,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Juice & Shakes'],
     },
 
     // Tea/Coffee
@@ -330,8 +374,9 @@ export const restaurantConfig = {
         'Frothy chilled espresso blended silky smooth with creamy milk & a light cocoa dusting.',
       price: 109,
       isVeg: true,
-      featured: true,
+      isTrending: true,
       tag: 'Fan Fav',
+      image: CATEGORY_IMAGES['Tea/Coffee'],
     },
     {
       id: 'tc-hazelnut-latte',
@@ -341,7 +386,8 @@ export const restaurantConfig = {
         'Bold freshly pulled espresso over chilled milk & aromatic toasted hazelnut syrup.',
       price: 129,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Tea/Coffee'],
     },
     {
       id: 'tc-masala-chai',
@@ -351,7 +397,8 @@ export const restaurantConfig = {
         'Strong Assam tea simmered with crushed ginger, green cardamom & cozy evening warmth.',
       price: 49,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Tea/Coffee'],
     },
     {
       id: 'tc-cappuccino',
@@ -361,7 +408,8 @@ export const restaurantConfig = {
         'Balanced double-shot espresso crowned with velvety micro-foam for unhurried conversations.',
       price: 89,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Tea/Coffee'],
     },
 
     // Ice Cream
@@ -373,8 +421,9 @@ export const restaurantConfig = {
         'Gooey chocolate brownie topped with vanilla bean scoop, warm fudge sauce & roasted nuts.',
       price: 139,
       isVeg: true,
-      featured: true,
+      isTrending: false,
       tag: 'Sweet Hit',
+      image: CATEGORY_IMAGES['Ice Cream'],
     },
     {
       id: 'ic-double-scoop',
@@ -384,7 +433,8 @@ export const restaurantConfig = {
         'Pick any two scoops: Belgian Chocolate, Butterscotch Crunch, Vanilla Bean or Strawberry.',
       price: 89,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Ice Cream'],
     },
     {
       id: 'ic-waffle-bowl',
@@ -394,7 +444,8 @@ export const restaurantConfig = {
         'Creamy ice cream scoops nestled inside a crisp waffle bowl with salted caramel drizzle.',
       price: 119,
       isVeg: true,
-      featured: false,
+      isTrending: false,
+      image: CATEGORY_IMAGES['Ice Cream'],
     },
   ],
 
@@ -439,6 +490,6 @@ export const restaurantConfig = {
 
   admin: {
     demoPin: '1234',
-    storageKey: 'slice_n_sip_demo_config_v1',
+    storageKey: 'slice_n_sip_demo_config_v2',
   },
 }

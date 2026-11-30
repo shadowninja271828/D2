@@ -1,6 +1,6 @@
 import { Check, Copy, ShoppingCart } from 'lucide-react'
 import { useState } from 'react'
-import { useRestaurant } from '../context/useRestaurant'
+import { useCafe } from '../context/useCafe'
 import {
   buildWhatsappUrl,
   copyTextSafe,
@@ -8,13 +8,8 @@ import {
   openExternalSafe,
 } from '../utils/links'
 
-export function FloatingCheckoutButton({
-  cartItems,
-  totalCount,
-  totalPrice,
-  tableNumber,
-}) {
-  const { config } = useRestaurant()
+export function FloatingCheckoutButton() {
+  const { config, cartItems, totalCount, totalPrice, tableNumber } = useCafe()
   const [copied, setCopied] = useState(false)
   const [inApp] = useState(() => isInAppBrowser())
 
@@ -55,7 +50,7 @@ export function FloatingCheckoutButton({
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pb-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6">
       <div className="pointer-events-auto flex w-full max-w-md items-center gap-2 sm:w-auto">
         <button
           type="button"

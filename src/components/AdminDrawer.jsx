@@ -8,13 +8,14 @@ import {
   Plus,
   RotateCcw,
   Sparkles,
+  Star,
   Trash2,
   Utensils,
   X,
 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useRestaurant } from '../context/useRestaurant'
+import { useCafe } from '../context/useCafe'
 import { buildWhatsappUrl } from '../utils/links'
 
 export function AdminDrawer({ isOpen }) {
@@ -23,13 +24,15 @@ export function AdminDrawer({ isOpen }) {
     config,
     defaultConfig,
     hasCustomOverrides,
+    hasCustomMenu,
     updateWhatsappNumber,
     updateSpecialOffer,
     updateMenuItem,
     addMenuItem,
     removeMenuItem,
+    resetMenuToDefaults,
     resetToDefaults,
-  } = useRestaurant()
+  } = useCafe()
 
   const [unlocked, setUnlocked] = useState(false)
   const [pinInput, setPinInput] = useState('')
@@ -37,7 +40,7 @@ export function AdminDrawer({ isOpen }) {
 
   const [whatsappInput, setWhatsappInput] = useState(config.business.whatsappNumber)
   const [savedNotice, setSavedNotice] = useState('')
-  const [showAllMenu, setShowAllMenu] = useState(false)
+  const [trendingFilterOnly, setTrendingFilterOnly] = useState(false)
   const [showAddForm, setShowAddForm] = useState(false)
 
   const [newDish, setNewDish] = useState({
@@ -46,10 +49,9 @@ export function AdminDrawer({ isOpen }) {
     price: '',
     description: '',
     isVeg: true,
-    tag: '',
+    isTrending: true,
   })
 
-  // Close on Escape
   useEffect(() => {
     if (!isOpen) return
     const onKeyDown = (e) => {
@@ -60,9 +62,16 @@ export function AdminDrawer({ isOpen }) {
   }, [isOpen, navigate])
 
   const editableItems = useMemo(() => {
-    if (showAllMenu) return config.menuItems
-    return config.menuItems.filter((item) => item.featured)
-  }, [config.menuItems, showAllMenu])
+    if (trendingFilterOnly) {
+      return config.menuItems.filter((item) => item.isTrending)
+    }
+    return config.menuItems
+  }, [config.menuItems, trendingFilterOnly])
+
+  const trendingCount = useMemo(
+    () => config.menuItems.filter((item) => item.isTrending).length,
+    [config.menuItems]
+  )
 
   const flashSaved = (label) => {
     setSavedNotice(label)
@@ -96,7 +105,7 @@ export function AdminDrawer({ isOpen }) {
       price: '',
       description: '',
       isVeg: true,
-      tag: '',
+      isTrending: true,
     })
     setShowAddForm(false)
     flashSaved(`Added "${created.name}" to ${created.category}!`)
@@ -107,10 +116,15 @@ export function AdminDrawer({ isOpen }) {
     flashSaved(`Removed "${item.name}" from menu`)
   }
 
-  const handleReset = () => {
+  const handleResetMenu = () => {
+    resetMenuToDefaults()
+    flashSaved('Restored default menu items')
+  }
+
+  const handleResetAll = () => {
     resetToDefaults()
     setWhatsappInput(defaultConfig.business.whatsappNumber)
-    flashSaved('Restored default restaurantConfig.js values')
+    flashSaved('Restored all default restaurantConfig.js values')
   }
 
   return (
@@ -178,8 +192,8 @@ export function AdminDrawer({ isOpen }) {
                     Enter Demo PIN
                   </h3>
                   <p className="mt-1.5 text-sm text-[#2D3748]/70 dark:text-[#F4EFE6]/70">
-                    Unlock quick live editing for the WhatsApp number, Special Offer
-                    banner, and menu dishes.
+                    Unlock live editing for WhatsApp, Special Offer banner, and the full
+                    Menu &amp; Trending Manager.
                   </p>
 
                   <form onSubmit={handlePinSubmit} className="mt-6 space-y-3">
@@ -342,39 +356,62 @@ export function AdminDrawer({ isOpen }) {
                     </div>
                   </section>
 
-                  {/* 3. Manage Menu Dishes (Add, Edit & Remove) */}
+                  {/* 3. Menu & Trending Manager */}
                   <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4 dark:border-[#36302A] dark:bg-[#231F1B]">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <Utensils className="h-4 w-4 text-[#D64045] dark:text-[#EA5E63]" />
                         <h3 className="font-display text-base font-bold text-[#2D3748] dark:text-[#F4EFE6]">
-                          Manage Menu Dishes
+                          Menu &amp; Trending Manager
                         </h3>
                       </div>
-                      <div className="flex items-center gap-1.5">
+
+                      <button
+                        type="button"
+                        onClick={() => setShowAddForm((prev) => !prev)}
+                        className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-[#D64045] px-3 py-1.5 text-xs font-bold text-[#FDFBF7] hover:bg-[#c1353a]"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        <span>{showAddForm ? 'Cancel' : 'Add Dish'}</span>
+                      </button>
+                    </div>
+
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                      <div className="inline-flex rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] p-0.5 dark:border-[#3A332C] dark:bg-[#181512]">
                         <button
                           type="button"
-                          onClick={() => setShowAddForm((prev) => !prev)}
-                          className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-[#D64045] px-3 py-1.5 text-xs font-bold text-[#FDFBF7] hover:bg-[#c1353a]"
+                          onClick={() => setTrendingFilterOnly(false)}
+                          className={`min-h-[32px] rounded-lg px-2.5 text-[11px] font-bold transition-colors ${
+                            !trendingFilterOnly
+                              ? 'bg-[#2D3748] text-[#FDFBF7] dark:bg-[#F4EFE6] dark:text-[#181512]'
+                              : 'text-[#2D3748]/70 dark:text-[#F4EFE6]/70'
+                          }`}
                         >
-                          <Plus className="h-3.5 w-3.5" />
-                          <span>{showAddForm ? 'Cancel' : 'Add Dish'}</span>
+                          All ({config.menuItems.length})
                         </button>
                         <button
                           type="button"
-                          onClick={() => setShowAllMenu((prev) => !prev)}
-                          className="min-h-[36px] rounded-xl bg-[#FDFBF7] px-2.5 py-1.5 text-[11px] font-bold text-[#2D3748]/75 hover:text-[#D64045] dark:bg-[#181512] dark:text-[#F4EFE6]/75 dark:hover:text-[#E9B44C]"
+                          onClick={() => setTrendingFilterOnly(true)}
+                          className={`min-h-[32px] rounded-lg px-2.5 text-[11px] font-bold transition-colors ${
+                            trendingFilterOnly
+                              ? 'bg-[#E9B44C] text-[#2D3748]'
+                              : 'text-[#2D3748]/70 dark:text-[#F4EFE6]/70'
+                          }`}
                         >
-                          {showAllMenu
-                            ? 'Top Only'
-                            : `All (${config.menuItems.length})`}
+                          Trending ({trendingCount})
                         </button>
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={handleResetMenu}
+                        disabled={!hasCustomMenu}
+                        className="inline-flex min-h-[32px] items-center gap-1 rounded-lg px-2 text-[11px] font-bold text-[#D64045] hover:underline disabled:opacity-40 dark:text-[#E9B44C]"
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        <span>Reset to Default Menu</span>
+                      </button>
                     </div>
-                    <p className="mt-1 text-xs text-[#2D3748]/70 dark:text-[#F4EFE6]/65">
-                      Add, edit, or remove dishes—updates save automatically to
-                      localStorage.
-                    </p>
 
                     {/* Add New Dish Form */}
                     {showAddForm && (
@@ -383,7 +420,7 @@ export function AdminDrawer({ isOpen }) {
                         className="mt-3 space-y-2.5 rounded-xl border border-[#D64045]/35 bg-[#FDFBF7] p-3.5 dark:border-[#D64045]/45 dark:bg-[#181512]"
                       >
                         <p className="font-display text-xs font-bold text-[#D64045] uppercase dark:text-[#E9B44C]">
-                          New Menu Dish
+                          Add New Dish
                         </p>
 
                         <div className="grid grid-cols-12 gap-2">
@@ -454,7 +491,7 @@ export function AdminDrawer({ isOpen }) {
 
                         <textarea
                           rows={2}
-                          placeholder="Short appetizing description..."
+                          placeholder="Short description..."
                           value={newDish.description}
                           onChange={(e) =>
                             setNewDish((prev) => ({
@@ -464,6 +501,22 @@ export function AdminDrawer({ isOpen }) {
                           }
                           className="w-full rounded-xl border border-[#E4DDD0] bg-[#F4F1EA]/70 px-3 py-2 text-xs text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]"
                         />
+
+                        <label className="flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-xl bg-[#F4F1EA]/70 px-3 py-2 text-xs font-bold text-[#2D3748] dark:bg-[#231F1B] dark:text-[#F4EFE6]">
+                          <input
+                            type="checkbox"
+                            checked={newDish.isTrending}
+                            onChange={(e) =>
+                              setNewDish((prev) => ({
+                                ...prev,
+                                isTrending: e.target.checked,
+                              }))
+                            }
+                            className="h-4 w-4 accent-[#D64045]"
+                          />
+                          <Star className="h-3.5 w-3.5 text-[#E9B44C]" />
+                          <span>Show in Trending on Home Page</span>
+                        </label>
 
                         <button
                           type="submit"
@@ -475,23 +528,51 @@ export function AdminDrawer({ isOpen }) {
                       </form>
                     )}
 
+                    {/* Editable Menu List */}
                     <div className="mt-3 space-y-3">
                       {editableItems.map((item) => (
                         <div
                           key={item.id}
                           className="rounded-xl border border-[#E4DDD0] bg-[#FDFBF7] p-3 dark:border-[#3A332C] dark:bg-[#181512]"
                         >
-                          <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
                             <span className="text-[11px] font-bold text-[#D64045] dark:text-[#E9B44C]">
                               {item.category}
                             </span>
+
                             <div className="flex items-center gap-1.5">
+                              {/* Trending ON/OFF Toggle */}
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateMenuItem(item.id, {
+                                    isTrending: !item.isTrending,
+                                  })
+                                }
+                                aria-pressed={Boolean(item.isTrending)}
+                                className={`inline-flex min-h-[32px] items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold transition-colors ${
+                                  item.isTrending
+                                    ? 'bg-[#E9B44C] text-[#2D3748]'
+                                    : 'border border-[#E4DDD0] text-[#2D3748]/65 dark:border-[#3A332C] dark:text-[#F4EFE6]/60'
+                                }`}
+                              >
+                                <Star
+                                  className={`h-3 w-3 ${
+                                    item.isTrending ? 'fill-current' : ''
+                                  }`}
+                                />
+                                <span>
+                                  Trending: {item.isTrending ? 'ON' : 'OFF'}
+                                </span>
+                              </button>
+
+                              {/* Veg / Non-Veg Toggle */}
                               <button
                                 type="button"
                                 onClick={() =>
                                   updateMenuItem(item.id, { isVeg: !item.isVeg })
                                 }
-                                className={`min-h-[32px] rounded-lg px-2.5 py-1 text-[10px] font-bold ${
+                                className={`min-h-[32px] rounded-lg px-2 py-1 text-[10px] font-bold ${
                                   item.isVeg
                                     ? 'bg-[#2F855A]/15 text-[#2F855A] dark:bg-[#48BB78]/20 dark:text-[#68D391]'
                                     : 'bg-[#C53030]/15 text-[#C53030] dark:bg-[#F56565]/20 dark:text-[#FC8181]'
@@ -499,6 +580,8 @@ export function AdminDrawer({ isOpen }) {
                               >
                                 {item.isVeg ? '● Veg' : '● Non-Veg'}
                               </button>
+
+                              {/* Remove Dish */}
                               <button
                                 type="button"
                                 onClick={() => handleRemoveDish(item)}
@@ -564,12 +647,12 @@ export function AdminDrawer({ isOpen }) {
               <div className="flex items-center justify-between gap-3 border-t border-[#EAE3D5] bg-[#F4F1EA] px-5 pb-20 pt-3.5 dark:border-[#36302A] dark:bg-[#231F1B] sm:pb-3.5">
                 <button
                   type="button"
-                  onClick={handleReset}
+                  onClick={handleResetAll}
                   disabled={!hasCustomOverrides}
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3.5 py-2 text-xs font-semibold text-[#2D3748] transition-colors hover:border-[#D64045] hover:text-[#D64045] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6] dark:hover:border-[#E9B44C] dark:hover:text-[#E9B44C]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  <span>Reset Defaults</span>
+                  <span>Reset All</span>
                 </button>
                 <button
                   type="button"

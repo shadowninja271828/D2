@@ -52,10 +52,7 @@ export function TableSelectorModal({
 
   // Cleanup camera whenever modal closes or unmounts
   useEffect(() => {
-    if (!isOpen) {
-      stopScanner()
-      return
-    }
+    if (!isOpen) return
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         stopScanner()
@@ -65,7 +62,15 @@ export function TableSelectorModal({
     window.addEventListener('keydown', onKeyDown)
     return () => {
       window.removeEventListener('keydown', onKeyDown)
-      stopScanner()
+      if (scannerRef.current) {
+        try {
+          scannerRef.current.stop()
+          scannerRef.current.destroy()
+        } catch {
+          // Ignore teardown errors
+        }
+        scannerRef.current = null
+      }
     }
   }, [isOpen, onClose])
 

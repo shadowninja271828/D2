@@ -37,12 +37,12 @@ export function Footer() {
 
           {/* Navigation & Demo Admin Trigger (44px+ Mobile Touch Targets) */}
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold sm:gap-x-4">
-            <a
-              href="#menu"
+            <Link
+              to="/menu"
               className="inline-flex min-h-[44px] items-center rounded-xl px-2.5 text-[#2D3748]/80 hover:text-[#D64045] dark:text-[#F4EFE6]/80 dark:hover:text-[#E9B44C]"
             >
               Menu
-            </a>
+            </Link>
             <a
               href="#vibe"
               className="inline-flex min-h-[44px] items-center rounded-xl px-2.5 text-[#2D3748]/80 hover:text-[#D64045] dark:text-[#F4EFE6]/80 dark:hover:text-[#E9B44C]"
