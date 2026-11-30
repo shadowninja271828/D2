@@ -1,5 +1,5 @@
 import { MotionConfig } from 'framer-motion'
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import {
   BrowserRouter,
   Navigate,
@@ -8,7 +8,6 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router-dom'
-import { AdminDrawer } from './components/AdminDrawer'
 import { FloatingCheckoutButton } from './components/FloatingCheckoutButton'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
@@ -24,6 +23,9 @@ import { ThemeProvider } from './context/ThemeContext'
 import { useCafe } from './context/useCafe'
 import { MenuPage } from './pages/MenuPage'
 
+// Lazy-load AdminPage so regular café visitors never download admin or QR generator code
+const AdminPage = lazy(() => import('./pages/AdminPage'))
+
 function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
@@ -32,7 +34,7 @@ function ScrollToTop() {
   return null
 }
 
-function HomePage({ adminOpen = false }) {
+function HomePage() {
   const { tableNumber, openTableModal } = useCafe()
 
   return (
@@ -47,7 +49,14 @@ function HomePage({ adminOpen = false }) {
         <VisitSection />
       </main>
       <Footer />
-      <AdminDrawer isOpen={adminOpen} />
+    </div>
+  )
+}
+
+function AdminLoadingFallback() {
+  return (
+    <div className="flex min-h-[100dvh] items-center justify-center bg-[#FDFBF7] text-sm font-bold text-[#2D3748]/70 dark:bg-[#181512] dark:text-[#F4EFE6]/70">
+      Loading Admin Panel…
     </div>
   )
 }
@@ -65,6 +74,8 @@ function AppShell() {
   const location = useLocation()
   const didAutoOpenMenuRef = useRef(false)
 
+  const isAdminRoute = location.pathname === '/admin'
+
   // If user landed via a scanned table QR URL (?tc=SNS-...), automatically open /menu
   useEffect(() => {
     if (didAutoOpenMenuRef.current) return
@@ -80,9 +91,16 @@ function AppShell() {
     <>
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<HomePage adminOpen={false} />} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/menu" element={<MenuPage />} />
-        <Route path="/admin" element={<HomePage adminOpen={true} />} />
+        <Route
+          path="/admin"
+          element={
+            <Suspense fallback={<AdminLoadingFallback />}>
+              <AdminPage />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       {toastMessage && (
@@ -96,7 +114,7 @@ function AppShell() {
           </div>
         </div>
       )}
-      <FloatingCheckoutButton />
+      {!isAdminRoute && <FloatingCheckoutButton />}
       <TableSelectorModal
         isOpen={tableModalOpen}
         currentTable={tableNumber}
