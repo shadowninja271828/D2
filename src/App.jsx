@@ -1,6 +1,13 @@
 import { MotionConfig } from 'framer-motion'
-import { useEffect } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
 import { AdminDrawer } from './components/AdminDrawer'
 import { FloatingCheckoutButton } from './components/FloatingCheckoutButton'
 import { Footer } from './components/Footer'
@@ -54,6 +61,20 @@ function AppShell() {
     toastMessage,
     showToast,
   } = useCafe()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const didAutoOpenMenuRef = useRef(false)
+
+  // If user landed via a scanned table QR URL (?tc=SNS-...), automatically open /menu
+  useEffect(() => {
+    if (didAutoOpenMenuRef.current) return
+    didAutoOpenMenuRef.current = true
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('tc') && tableNumber && location.pathname === '/') {
+      showToast(`✓ Unlocked Table ${tableNumber}`)
+      navigate('/menu', { replace: true })
+    }
+  }, [location.pathname, navigate, showToast, tableNumber])
 
   return (
     <>
@@ -80,7 +101,12 @@ function AppShell() {
         isOpen={tableModalOpen}
         currentTable={tableNumber}
         onSelectTable={setTableNumber}
-        onTableUnlocked={(table) => showToast(`✓ Unlocked Table ${table}`)}
+        onTableUnlocked={(table) => {
+          showToast(`✓ Unlocked Table ${table}`)
+          if (location.pathname !== '/menu') {
+            navigate('/menu')
+          }
+        }}
         onClose={closeTableModal}
       />
     </>
