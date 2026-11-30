@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowDownRight, Flame, MapPin, MessageCircle, Sparkles } from 'lucide-react'
 import { useRestaurant } from '../context/useRestaurant'
-import { buildWhatsappUrl } from '../utils/links'
+import { buildWhatsappUrl, externalLinkProps } from '../utils/links'
 
 export function HeroSection() {
   const { config } = useRestaurant()
@@ -75,8 +75,7 @@ export function HeroSection() {
 
               <a
                 href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...externalLinkProps()}
                 className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#D64045] px-6 py-3 text-sm font-semibold text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#c1353a] sm:w-auto sm:py-3.5 sm:text-base"
               >
                 <MessageCircle className="h-4 w-4" />

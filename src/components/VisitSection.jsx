@@ -16,15 +16,16 @@ import {
   buildTelHref,
   buildWhatsappUrl,
   copyTextSafe,
+  externalLinkProps,
   isInAppBrowser,
 } from '../utils/links'
 
 export function VisitSection() {
   const { config } = useRestaurant()
-  const [mapLoaded, setMapLoaded] = useState(false)
-  const [mapFailed, setMapFailed] = useState(false)
-  const [copiedField, setCopiedField] = useState(null)
   const [inAppDetected] = useState(() => isInAppBrowser())
+  const [mapLoaded, setMapLoaded] = useState(false)
+  const [mapFailed, setMapFailed] = useState(() => isInAppBrowser())
+  const [copiedField, setCopiedField] = useState(null)
 
   useEffect(() => {
     if (mapLoaded || mapFailed) return
@@ -174,8 +175,7 @@ export function VisitSection() {
 
               <a
                 href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...externalLinkProps()}
                 className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#D64045] px-5 py-3 text-sm font-semibold text-[#FDFBF7] shadow-xs transition-all hover:bg-[#c1353a]"
               >
                 <MessageCircle className="h-4 w-4" />
@@ -269,8 +269,7 @@ export function VisitSection() {
               </div>
               <a
                 href={config.business.mapsExternalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...externalLinkProps()}
                 className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#E9B44C] px-4 py-3 text-sm font-bold text-[#2D3748] shadow-xs transition-colors hover:bg-[#dfa73a] sm:w-auto sm:py-2.5"
               >
                 <Navigation className="h-4 w-4 text-[#D64045]" />

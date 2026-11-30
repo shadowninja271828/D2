@@ -139,7 +139,7 @@ export function AdminDrawer({ isOpen }) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 360, damping: 34 }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E4DDD0] bg-[#FDFBF7] shadow-2xl dark:border-[#36302A] dark:bg-[#181512]"
+            className="relative z-10 flex h-[100dvh] w-full max-w-md flex-col border-l border-[#E4DDD0] bg-[#FDFBF7] shadow-2xl dark:border-[#36302A] dark:bg-[#181512]"
           >
             {/* Drawer Header */}
             <div className="flex items-center justify-between border-b border-[#EAE3D5] bg-[#F4F1EA] px-5 py-4 dark:border-[#36302A] dark:bg-[#231F1B]">

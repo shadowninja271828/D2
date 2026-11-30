@@ -9,7 +9,7 @@ export function Footer() {
   const { config } = useRestaurant()
 
   return (
-    <footer className="border-t border-[#E8E2D6] bg-[#F4F1EA] pb-24 pt-10 text-[#2D3748] transition-colors duration-200 dark:border-[#36302A] dark:bg-[#201C18] dark:text-[#F4EFE6] md:pb-10">
+    <footer className="border-t border-[#E8E2D6] bg-[#F4F1EA] pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-10 text-[#2D3748] transition-colors duration-200 dark:border-[#36302A] dark:bg-[#201C18] dark:text-[#F4EFE6] md:pb-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center md:gap-8">
           {/* Brand Block */}

@@ -3,7 +3,7 @@ import { Menu, MessageCircle, Moon, Sun, X } from 'lucide-react'
 import { useState } from 'react'
 import { useRestaurant } from '../context/useRestaurant'
 import { useTheme } from '../context/useTheme'
-import { buildWhatsappUrl } from '../utils/links'
+import { buildWhatsappUrl, externalLinkProps } from '../utils/links'
 
 const NAV_LINKS = [
   { label: 'Menu', id: 'menu' },
@@ -45,7 +45,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E8E2D6] bg-[#FDFBF7]/95 backdrop-blur-sm transition-colors duration-200 dark:border-[#36302A] dark:bg-[#181512]/95">
+    <header className="sticky top-0 z-40 border-b border-[#E8E2D6] bg-[#FDFBF7] transition-colors duration-200 dark:border-[#36302A] dark:bg-[#181512] md:bg-[#FDFBF7]/95 md:backdrop-blur-sm md:dark:bg-[#181512]/95">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:h-[72px] sm:gap-3 sm:px-6">
         {/* Brand Logo & Name */}
         <a
@@ -104,8 +104,7 @@ export function Header() {
 
           <a
             href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...externalLinkProps()}
             className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#D64045] px-3.5 py-2.5 text-xs font-semibold text-[#FDFBF7] shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#c1353a] active:translate-y-0 sm:px-4 sm:text-sm"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />

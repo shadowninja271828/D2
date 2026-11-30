@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, MessageCircle, Sparkles } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useRestaurant } from '../context/useRestaurant'
-import { buildWhatsappUrl } from '../utils/links'
+import { buildWhatsappUrl, externalLinkProps } from '../utils/links'
 
 function VibeCardImage({ src, alt, fallbackSrc }) {
   const [imgSrc, setImgSrc] = useState(src)
@@ -121,8 +121,7 @@ export function VibeGallery() {
                 {card.id === 'vibe-events' && (
                   <a
                     href={eventBookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...externalLinkProps()}
                     className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-[#D64045] transition-colors hover:text-[#b42f34] dark:text-[#E9B44C] dark:hover:text-[#f2c975]"
                   >
                     <MessageCircle className="h-3.5 w-3.5 shrink-0" />

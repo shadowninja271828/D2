@@ -19,7 +19,13 @@
     background-color: #FDFBF7;
     color: #2D3748;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: rgba(214, 64, 69, 0.14);
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 
   html.dark {

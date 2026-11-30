@@ -1,12 +1,11 @@
 /**
  * Helpers for reliable external links (WhatsApp, Phone, Google Maps)
- * inside mobile in-app browsers such as Instagram WebViews.
+ * inside mobile in-app browsers such as Instagram and Facebook WebViews.
  */
 
 export function sanitizeWhatsappNumber(raw) {
   const digits = String(raw || '').replace(/[^\d]/g, '')
   if (!digits) return '918972365233'
-  // If user entered a 10-digit Indian mobile number, automatically prepend 91
   if (digits.length === 10) return `91${digits}`
   return digits
 }
@@ -29,7 +28,34 @@ export function buildTelHref(rawPhone) {
 export function isInAppBrowser() {
   if (typeof navigator === 'undefined') return false
   const ua = navigator.userAgent || ''
-  return /Instagram|FBAN|FBAV|FB_IAB|Line|Snapchat|Twitter|WebView/i.test(ua)
+  return /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Line|Snapchat|Twitter|WebView|wv\)/i.test(
+    ua
+  )
+}
+
+/**
+ * Inside Instagram/Facebook WebViews, target="_blank" often opens a stuck sub-tab
+ * instead of handing off Universal Links (wa.me, Google Maps) to the native app.
+ */
+export function externalLinkProps() {
+  if (isInAppBrowser()) {
+    return { rel: 'noopener noreferrer' }
+  }
+  return { target: '_blank', rel: 'noopener noreferrer' }
+}
+
+/**
+ * Opens an external URL reliably in both regular browsers and Instagram/Facebook IABs.
+ */
+export function openExternalSafe(url) {
+  if (isInAppBrowser()) {
+    window.location.href = url
+    return
+  }
+  const win = window.open(url, '_blank', 'noopener,noreferrer')
+  if (!win) {
+    window.location.href = url
+  }
 }
 
 export async function copyTextSafe(text) {

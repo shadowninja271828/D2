@@ -58,7 +58,7 @@ function CafeBrochurePage({ adminOpen = false }) {
   }, [cart, config.menuItems])
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#FDFBF7] text-[#2D3748] transition-colors duration-200 dark:bg-[#181512] dark:text-[#F4EFE6]">
+    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#FDFBF7] text-[#2D3748] transition-colors duration-200 dark:bg-[#181512] dark:text-[#F4EFE6]">
       <SpecialOfferBanner />
       <Header />
       <TableBanner tableNumber={tableNumber} />
