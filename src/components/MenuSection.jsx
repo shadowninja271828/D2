@@ -40,17 +40,17 @@ export function MenuSection() {
   return (
     <section
       id="menu"
-      className="bg-[#FDFBF7] py-14 transition-colors duration-200 dark:bg-[#181512] sm:py-20"
+      className="bg-[#FDFBF7] py-12 transition-colors duration-200 dark:bg-[#181512] md:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F1EA] px-3 py-1 text-xs font-bold tracking-wide text-[#D64045] uppercase dark:bg-[#231F1B] dark:text-[#EA5E63]">
               <UtensilsCrossed className="h-3.5 w-3.5" />
               <span>Digital Menu</span>
             </div>
-            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#2D3748] dark:text-[#F4EFE6] sm:text-4xl">
+            <h2 className="mt-2.5 font-display text-2xl font-bold tracking-tight text-[#2D3748] dark:text-[#F4EFE6] sm:text-3xl md:text-4xl">
               Crafted for Every Craving
             </h2>
             <p className="mt-1.5 max-w-lg text-sm text-[#2D3748]/75 dark:text-[#F4EFE6]/70 sm:text-base">
@@ -59,8 +59,8 @@ export function MenuSection() {
           </div>
 
           {/* Dietary Legend + Quick Veg-Only Toggle */}
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-3 rounded-xl border border-[#EAE3D5] bg-[#F4F1EA]/70 px-3 py-2 text-xs font-medium text-[#2D3748]/80 dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]/80">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="flex min-h-[44px] items-center gap-3 rounded-xl border border-[#EAE3D5] bg-[#F4F1EA]/70 px-3.5 py-2 text-xs font-medium text-[#2D3748]/80 dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]/80">
               <span className="inline-flex items-center gap-1.5">
                 <DietaryDot isVeg={true} />
                 Veg
@@ -75,7 +75,7 @@ export function MenuSection() {
               type="button"
               onClick={() => setVegOnly((prev) => !prev)}
               aria-pressed={vegOnly}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors ${
                 vegOnly
                   ? 'border-[#2F855A] bg-[#2F855A] text-[#FDFBF7]'
                   : 'border-[#E5DFD2] bg-[#F4F1EA] text-[#2D3748] hover:border-[#2F855A]/50 dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6] dark:hover:border-[#48BB78]/60'
@@ -87,12 +87,12 @@ export function MenuSection() {
           </div>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="-mx-4 mt-7 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:px-0">
+        {/* Category Filter Tabs (Swipeable Horizontal Row on Mobile) */}
+        <div className="-mx-4 mt-6 overflow-x-auto whitespace-nowrap px-4 pb-2 scrollbar-hide sm:mx-0 sm:mt-7 sm:px-0">
           <div
             role="tablist"
             aria-label="Menu categories"
-            className="inline-flex min-w-full gap-2 sm:flex sm:flex-wrap"
+            className="inline-flex gap-2 md:flex md:flex-wrap"
           >
             {config.menuCategories.map((category) => {
               const isActive = category === activeCategory
@@ -103,7 +103,7 @@ export function MenuSection() {
                   type="button"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`relative shrink-0 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
+                  className={`relative inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
                     isActive
                       ? 'text-[#FDFBF7]'
                       : 'border border-[#E7E0D2] bg-[#F4F1EA] text-[#2D3748]/85 hover:bg-[#ebe5d8] hover:text-[#2D3748] dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]/80 dark:hover:bg-[#2D2722] dark:hover:text-[#F4EFE6]'
@@ -123,7 +123,7 @@ export function MenuSection() {
           </div>
         </div>
 
-        {/* Menu Grid */}
+        {/* Menu Grid (Single-Column on Mobile, 2-Col Tablet, 3-Col Desktop) */}
         <AnimatePresence mode="wait">
           <motion.div
             key={`${activeCategory}-${vegOnly ? 'veg' : 'all'}`}
@@ -131,7 +131,7 @@ export function MenuSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-5 grid grid-cols-1 gap-4 md:mt-6 md:grid-cols-2 lg:grid-cols-3"
           >
             {filteredItems.map((item) => {
               const itemOrderUrl = buildWhatsappUrl(
@@ -142,7 +142,7 @@ export function MenuSection() {
               return (
                 <article
                   key={item.id}
-                  className="group flex flex-col justify-between rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA]/75 p-5 transition-all duration-200 hover:border-[#E9B44C]/70 hover:bg-[#F4F1EA] hover:shadow-[0_12px_28px_-16px_rgba(45,55,72,0.2)] dark:border-[#36302A] dark:bg-[#231F1B] dark:hover:border-[#E9B44C]/55 dark:hover:bg-[#29241F]"
+                  className="group flex flex-col justify-between rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA]/75 p-4 transition-all duration-200 hover:border-[#E9B44C]/70 hover:bg-[#F4F1EA] hover:shadow-[0_12px_28px_-16px_rgba(45,55,72,0.2)] dark:border-[#36302A] dark:bg-[#231F1B] dark:hover:border-[#E9B44C]/55 dark:hover:bg-[#29241F] sm:p-5"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
@@ -168,7 +168,7 @@ export function MenuSection() {
                     </p>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-[#E6DFD1] pt-3.5 dark:border-[#36302A]">
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#E6DFD1] pt-3 dark:border-[#36302A]">
                     <span className="text-xs font-medium text-[#2D3748]/55 dark:text-[#F4EFE6]/50">
                       {item.category}
                     </span>
@@ -176,7 +176,7 @@ export function MenuSection() {
                       href={itemOrderUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E8DFD1] bg-[#FDFBF7] px-3 py-1.5 text-xs font-semibold text-[#D64045] transition-colors hover:border-[#D64045] hover:bg-[#D64045] hover:text-[#FDFBF7] dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#EA5E63] dark:hover:border-[#D64045] dark:hover:bg-[#D64045] dark:hover:text-[#FDFBF7]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E8DFD1] bg-[#FDFBF7] px-3.5 py-2 text-xs font-semibold text-[#D64045] transition-colors hover:border-[#D64045] hover:bg-[#D64045] hover:text-[#FDFBF7] dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#EA5E63] dark:hover:border-[#D64045] dark:hover:bg-[#D64045] dark:hover:text-[#FDFBF7]"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       <span>Quick Order</span>
@@ -189,14 +189,14 @@ export function MenuSection() {
         </AnimatePresence>
 
         {filteredItems.length === 0 && (
-          <div className="mt-6 rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-8 text-center dark:border-[#36302A] dark:bg-[#231F1B]">
+          <div className="mt-6 rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-6 text-center dark:border-[#36302A] dark:bg-[#231F1B] sm:p-8">
             <p className="font-display text-lg font-bold text-[#2D3748] dark:text-[#F4EFE6]">
               No items match this filter in {activeCategory}.
             </p>
             <button
               type="button"
               onClick={() => setVegOnly(false)}
-              className="mt-3 rounded-xl bg-[#D64045] px-4 py-2 text-xs font-semibold text-[#FDFBF7]"
+              className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#D64045] px-5 py-2.5 text-xs font-semibold text-[#FDFBF7]"
             >
               Show All Dishes
             </button>

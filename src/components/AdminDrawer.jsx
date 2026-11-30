@@ -125,9 +125,9 @@ export function AdminDrawer({ isOpen }) {
                 type="button"
                 onClick={() => navigate('/')}
                 aria-label="Close admin panel"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2DBCC] bg-[#FDFBF7] text-[#2D3748] hover:bg-[#ebe5d8] dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6] dark:hover:bg-[#2D2722]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E2DBCC] bg-[#FDFBF7] text-[#2D3748] hover:bg-[#ebe5d8] dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6] dark:hover:bg-[#2D2722]"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
@@ -405,12 +405,12 @@ export function AdminDrawer({ isOpen }) {
 
             {/* Drawer Footer */}
             {unlocked && (
-              <div className="flex items-center justify-between gap-3 border-t border-[#EAE3D5] bg-[#F4F1EA] px-5 py-3.5 dark:border-[#36302A] dark:bg-[#231F1B]">
+              <div className="flex items-center justify-between gap-3 border-t border-[#EAE3D5] bg-[#F4F1EA] px-5 pb-20 pt-3.5 dark:border-[#36302A] dark:bg-[#231F1B] sm:pb-3.5">
                 <button
                   type="button"
                   onClick={handleReset}
                   disabled={!hasCustomOverrides}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3.5 py-2 text-xs font-semibold text-[#2D3748] transition-colors hover:border-[#D64045] hover:text-[#D64045] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6] dark:hover:border-[#E9B44C] dark:hover:text-[#E9B44C]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3.5 py-2 text-xs font-semibold text-[#2D3748] transition-colors hover:border-[#D64045] hover:text-[#D64045] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6] dark:hover:border-[#E9B44C] dark:hover:text-[#E9B44C]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Reset Defaults</span>
@@ -418,7 +418,7 @@ export function AdminDrawer({ isOpen }) {
                 <button
                   type="button"
                   onClick={() => navigate('/')}
-                  className="rounded-xl bg-[#2D3748] px-4 py-2 text-xs font-bold text-[#FDFBF7] hover:bg-[#1e2633] dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#2D3748] px-4 py-2 text-xs font-bold text-[#FDFBF7] hover:bg-[#1e2633] dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2]"
                 >
                   Done &amp; View Site
                 </button>

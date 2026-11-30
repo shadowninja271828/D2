@@ -36,11 +36,13 @@
   }
 }
 
-/* Soft custom scrollbar for horizontal menu tabs & vibe gallery */
-.no-scrollbar::-webkit-scrollbar {
+/* Soft custom scrollbar hiding for horizontal menu tabs & vibe gallery */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
-.no-scrollbar {
+.no-scrollbar,
+.scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }

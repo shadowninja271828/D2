@@ -13,7 +13,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative overflow-x-clip bg-[#FDFBF7] pb-12 pt-8 transition-colors duration-200 dark:bg-[#181512] sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-16"
+      className="relative overflow-x-hidden bg-[#FDFBF7] pb-12 pt-6 transition-colors duration-200 dark:bg-[#181512] sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-16"
     >
       {/* Subtle warm ambient accents */}
       <div
@@ -26,7 +26,7 @@ export function HeroSection() {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 md:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Copy Column */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -34,12 +34,12 @@ export function HeroSection() {
             transition={{ duration: 0.45, ease: 'easeOut' }}
             className="lg:col-span-6"
           >
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E6DFD1] bg-[#F4F1EA] px-3.5 py-1.5 text-xs font-semibold text-[#2D3748]/85 dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]/85 sm:text-sm">
-              <MapPin className="h-3.5 w-3.5 text-[#D64045] dark:text-[#E05257]" />
+            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#E6DFD1] bg-[#F4F1EA] px-3.5 py-1.5 text-xs font-semibold text-[#2D3748]/85 dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]/85 sm:mb-4 sm:text-sm">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D64045] dark:text-[#E05257]" />
               <span>{config.hero.eyebrow}</span>
             </div>
 
-            <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-[#2D3748] dark:text-[#F4EFE6] sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="font-display text-3xl font-bold leading-[1.15] tracking-tight text-[#2D3748] dark:text-[#F4EFE6] sm:text-4xl md:text-5xl lg:text-[3.5rem]">
               Tarakeswar&apos;s{' '}
               <span className="relative inline-block text-[#D64045] dark:text-[#EA5E63]">
                 Aesthetic Café.
@@ -59,15 +59,15 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#2D3748]/80 dark:text-[#F4EFE6]/75 sm:text-lg">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#2D3748]/80 dark:text-[#F4EFE6]/75 sm:mt-5 sm:text-base md:text-lg">
               {config.hero.subheadline}
             </p>
 
-            {/* Primary CTA Buttons */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            {/* Primary CTA Buttons (Stacked on 375px–430px, inline on sm+) */}
+            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href="#menu"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#2D3748] px-6 py-3.5 text-sm font-semibold text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1f2733] dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2] sm:flex-none sm:text-base"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#2D3748] px-6 py-3 text-sm font-semibold text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1f2733] dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2] sm:w-auto sm:py-3.5 sm:text-base"
               >
                 <span>Explore Menu</span>
                 <ArrowDownRight className="h-4 w-4 text-[#E9B44C] dark:text-[#D64045]" />
@@ -77,7 +77,7 @@ export function HeroSection() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#D64045] px-6 py-3.5 text-sm font-semibold text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#c1353a] sm:flex-none sm:text-base"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#D64045] px-6 py-3 text-sm font-semibold text-[#FDFBF7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#c1353a] sm:w-auto sm:py-3.5 sm:text-base"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Order on WhatsApp</span>
@@ -85,7 +85,7 @@ export function HeroSection() {
             </div>
 
             {/* Warm Brand Motto & Perks */}
-            <div className="mt-8 border-t border-[#EAE3D5] pt-5 dark:border-[#36302A]">
+            <div className="mt-7 border-t border-[#EAE3D5] pt-5 dark:border-[#36302A] sm:mt-8">
               <p className="font-display text-sm font-bold tracking-wide text-[#2D3748]/75 dark:text-[#F4EFE6]/75">
                 {config.business.tagline}
               </p>
@@ -108,9 +108,9 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.08, ease: 'easeOut' }}
-            className="relative lg:col-span-6"
+            className="relative pb-4 lg:col-span-6 lg:pb-0"
           >
-            <div className="relative rounded-2xl border border-[#E7E0D2] bg-[#F4F1EA] p-2.5 shadow-[0_20px_50px_-24px_rgba(45,55,72,0.28)] dark:border-[#36302A] dark:bg-[#231F1B] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] sm:p-3">
+            <div className="relative rounded-2xl border border-[#E7E0D2] bg-[#F4F1EA] p-2 shadow-[0_20px_50px_-24px_rgba(45,55,72,0.28)] dark:border-[#36302A] dark:bg-[#231F1B] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] sm:p-3">
               <div className="overflow-hidden rounded-xl bg-[#EDE7DB] dark:bg-[#2D2722]">
                 <img
                   src={config.hero.image}
@@ -125,13 +125,13 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 12, rotate: -2 }}
                 animate={{ opacity: 1, y: 0, rotate: -2 }}
                 transition={{ duration: 0.45, delay: 0.25, ease: 'easeOut' }}
-                className="absolute -bottom-4 left-4 flex items-center gap-2.5 rounded-2xl border-2 border-[#FDFBF7] bg-[#E9B44C] px-4 py-2.5 text-[#2D3748] shadow-[0_12px_28px_-10px_rgba(45,55,72,0.35)] dark:border-[#181512] sm:-bottom-5 sm:left-6 sm:px-5 sm:py-3"
+                className="absolute -bottom-4 left-3 flex items-center gap-2.5 rounded-2xl border-2 border-[#FDFBF7] bg-[#E9B44C] px-3.5 py-2 text-[#2D3748] shadow-[0_12px_28px_-10px_rgba(45,55,72,0.35)] dark:border-[#181512] sm:-bottom-5 sm:left-6 sm:px-5 sm:py-3"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#D64045] text-[#FDFBF7] shadow-xs">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#D64045] text-[#FDFBF7] shadow-xs">
                   <Flame className="h-4 w-4" />
                 </span>
                 <div>
-                  <span className="block font-display text-base font-bold leading-none text-[#2D3748] sm:text-lg">
+                  <span className="block font-display text-sm font-bold leading-none text-[#2D3748] sm:text-lg">
                     {config.hero.floatingBadge}
                   </span>
                   <span className="mt-0.5 block text-[11px] font-semibold text-[#2D3748]/80">

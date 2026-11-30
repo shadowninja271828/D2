@@ -4,12 +4,15 @@
  * and menu items right here for effortless client customization.
  */
 
+const withBase = (path) =>
+  `${import.meta.env.BASE_URL}${String(path).replace(/^\//, '')}`
+
 export const restaurantConfig = {
   business: {
     name: 'Slice N Sip',
     tagline: 'Good Slice. Good Sip. Good Times.',
     city: 'Tarakeswar',
-    logoUrl: '/logo.jpg',
+    logoUrl: withBase('logo.jpg'),
     address: 'Padmapukur, Bhimpur Road, Tarakeswar',
     fullAddress: 'Padmapukur, Bhimpur Road, Tarakeswar, West Bengal 712410',
     landmark: 'Near Padmapukur, Bhimpur Road',
@@ -57,7 +60,7 @@ export const restaurantConfig = {
       'Multi-cuisine comfort food—Pizza, Burger, Momo, Sandwich & Pasta.',
     floatingBadge: 'Crispy Break.',
     floatingBadgeSub: 'Freshly baked & brewed',
-    image: '/images/hero-cafe.jpg',
+    image: withBase('images/hero-cafe.jpg'),
     imageAlt:
       'Warm table at Slice N Sip cafe with cheesy pizza, crispy burger, momos, and chilled drinks',
     quickPerks: [
@@ -401,7 +404,7 @@ export const restaurantConfig = {
       title: 'Warm Glow & Cozy Corners',
       description:
         'Soft pendant lighting, rustic wood seating, and leafy corners designed for slow evenings and great photos.',
-      image: '/images/vibe-interiors.jpg',
+      image: withBase('images/vibe-interiors.jpg'),
     },
     {
       id: 'vibe-hangouts',
@@ -409,7 +412,7 @@ export const restaurantConfig = {
       title: 'One Table, Every Craving',
       description:
         'Cheesy pizzas, crispy burgers, steaming momos, grilled sandwiches & creamy pasta—made for sharing with your squad.',
-      image: '/images/vibe-hangouts.jpg',
+      image: withBase('images/vibe-hangouts.jpg'),
     },
     {
       id: 'vibe-events',
@@ -417,7 +420,7 @@ export const restaurantConfig = {
       title: 'Birthdays & Mini Celebrations',
       description:
         'Planning a birthday surprise, college reunion, or evening get-together? Book a cozy decorated corner with custom platters.',
-      image: '/images/vibe-events.jpg',
+      image: withBase('images/vibe-events.jpg'),
     },
     {
       id: 'vibe-sips',
@@ -425,7 +428,7 @@ export const restaurantConfig = {
       title: 'Cold Coffee, Shakes & Chai',
       description:
         'From thick Belgian chocolate shakes to frothy cold coffee and kulhad chai—always a good time to sip.',
-      image: '/images/vibe-sips.jpg',
+      image: withBase('images/vibe-sips.jpg'),
     },
   ],
 

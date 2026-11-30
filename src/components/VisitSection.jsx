@@ -51,15 +51,15 @@ export function VisitSection() {
   return (
     <section
       id="visit"
-      className="bg-[#FDFBF7] py-14 transition-colors duration-200 dark:bg-[#181512] sm:py-20"
+      className="bg-[#FDFBF7] py-12 transition-colors duration-200 dark:bg-[#181512] md:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-8 max-w-2xl">
+        <div className="mb-7 max-w-2xl md:mb-8">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F1EA] px-3 py-1 text-xs font-bold tracking-wide text-[#D64045] uppercase dark:bg-[#231F1B] dark:text-[#EA5E63]">
             <MapPin className="h-3.5 w-3.5" />
             <span>Visit Us</span>
           </div>
-          <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#2D3748] dark:text-[#F4EFE6] sm:text-4xl">
+          <h2 className="mt-2.5 font-display text-2xl font-bold tracking-tight text-[#2D3748] dark:text-[#F4EFE6] sm:text-3xl md:text-4xl">
             Drop By Slice N Sip
           </h2>
           <p className="mt-1.5 text-sm text-[#2D3748]/75 dark:text-[#F4EFE6]/70 sm:text-base">
@@ -68,32 +68,32 @@ export function VisitSection() {
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Contact & Address Card */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.35, ease: 'easeOut' }}
-            className="flex flex-col justify-between rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-6 dark:border-[#36302A] dark:bg-[#231F1B] sm:p-7 lg:col-span-5"
+            className="flex flex-col justify-between rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-5 dark:border-[#36302A] dark:bg-[#231F1B] sm:p-7 lg:col-span-5"
           >
-            <div className="space-y-5">
+            <div className="space-y-4 sm:space-y-5">
               {/* Address */}
               <div className="flex items-start gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDFBF7] text-[#D64045] shadow-xs dark:bg-[#181512] dark:text-[#EA5E63]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FDFBF7] text-[#D64045] shadow-xs dark:bg-[#181512] dark:text-[#EA5E63]">
                   <MapPin className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold tracking-wide text-[#2D3748]/60 uppercase dark:text-[#F4EFE6]/55">
                     Address
                   </p>
-                  <p className="mt-0.5 font-display text-lg font-bold text-[#2D3748] dark:text-[#F4EFE6]">
+                  <p className="mt-0.5 font-display text-base font-bold text-[#2D3748] dark:text-[#F4EFE6] sm:text-lg">
                     {config.business.address}
                   </p>
                   <button
                     type="button"
                     onClick={() => handleCopy('address', config.business.fullAddress)}
-                    className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#D64045] hover:underline dark:text-[#E9B44C]"
+                    className="-ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-[#D64045] hover:underline dark:text-[#E9B44C]"
                   >
                     {copiedField === 'address' ? (
                       <>
@@ -114,7 +114,7 @@ export function VisitSection() {
 
               {/* Hours */}
               <div className="flex items-start gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDFBF7] text-[#E9B44C] shadow-xs dark:bg-[#181512]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FDFBF7] text-[#E9B44C] shadow-xs dark:bg-[#181512]">
                   <Clock className="h-5 w-5" />
                 </span>
                 <div>
@@ -129,7 +129,7 @@ export function VisitSection() {
 
               {/* Phone */}
               <div className="flex items-start gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDFBF7] text-[#2D3748] shadow-xs dark:bg-[#181512] dark:text-[#F4EFE6]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FDFBF7] text-[#2D3748] shadow-xs dark:bg-[#181512] dark:text-[#F4EFE6]">
                   <Phone className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -142,7 +142,7 @@ export function VisitSection() {
                   <button
                     type="button"
                     onClick={() => handleCopy('phone', config.business.phoneDisplay)}
-                    className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#2D3748]/70 hover:text-[#D64045] dark:text-[#F4EFE6]/65 dark:hover:text-[#E9B44C]"
+                    className="-ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-[#2D3748]/70 hover:text-[#D64045] dark:text-[#F4EFE6]/65 dark:hover:text-[#E9B44C]"
                   >
                     {copiedField === 'phone' ? (
                       <>
@@ -163,10 +163,10 @@ export function VisitSection() {
             </div>
 
             {/* Action Buttons */}
-            <div className="mt-7 space-y-2.5 border-t border-[#E4DDD0] pt-5 dark:border-[#36302A]">
+            <div className="mt-6 space-y-2.5 border-t border-[#E4DDD0] pt-5 dark:border-[#36302A]">
               <a
                 href={telHref}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2D3748] px-5 py-3 text-sm font-semibold text-[#FDFBF7] shadow-xs transition-all hover:bg-[#1e2633] dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2]"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#2D3748] px-5 py-3 text-sm font-semibold text-[#FDFBF7] shadow-xs transition-all hover:bg-[#1e2633] dark:bg-[#F4EFE6] dark:text-[#181512] dark:hover:bg-[#e7dfd2]"
               >
                 <Phone className="h-4 w-4 text-[#E9B44C] dark:text-[#D64045]" />
                 <span>Call {config.business.phoneDisplay}</span>
@@ -176,7 +176,7 @@ export function VisitSection() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#D64045] px-5 py-3 text-sm font-semibold text-[#FDFBF7] shadow-xs transition-all hover:bg-[#c1353a]"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#D64045] px-5 py-3 text-sm font-semibold text-[#FDFBF7] shadow-xs transition-all hover:bg-[#c1353a]"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Order on WhatsApp</span>
@@ -249,7 +249,7 @@ export function VisitSection() {
                       setMapFailed(false)
                       setMapLoaded(false)
                     }}
-                    className="mt-4 text-xs font-semibold text-[#2D3748]/65 underline underline-offset-4 hover:text-[#D64045] dark:text-[#F4EFE6]/65 dark:hover:text-[#E9B44C]"
+                    className="mt-3 inline-flex min-h-[44px] items-center px-3 text-xs font-semibold text-[#2D3748]/65 underline underline-offset-4 hover:text-[#D64045] dark:text-[#F4EFE6]/65 dark:hover:text-[#E9B44C]"
                   >
                     Retry embedded map
                   </button>
@@ -263,7 +263,7 @@ export function VisitSection() {
                 <p className="font-display text-sm font-bold text-[#2D3748] dark:text-[#F4EFE6]">
                   {config.business.landmark}
                 </p>
-                <p className="truncate text-xs text-[#2D3748]/65 dark:text-[#F4EFE6]/60">
+                <p className="text-xs text-[#2D3748]/65 dark:text-[#F4EFE6]/60 sm:truncate">
                   Direct navigation works reliably in Instagram &amp; mobile browsers
                 </p>
               </div>
@@ -271,7 +271,7 @@ export function VisitSection() {
                 href={config.business.mapsExternalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#E9B44C] px-4 py-2.5 text-sm font-bold text-[#2D3748] shadow-xs transition-colors hover:bg-[#dfa73a] sm:w-auto"
+                className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#E9B44C] px-4 py-3 text-sm font-bold text-[#2D3748] shadow-xs transition-colors hover:bg-[#dfa73a] sm:w-auto sm:py-2.5"
               >
                 <Navigation className="h-4 w-4 text-[#D64045]" />
                 <span>Open in Google Maps</span>
