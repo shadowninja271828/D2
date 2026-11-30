@@ -116,7 +116,8 @@ export function HeroSection() {
                   src={config.hero.image}
                   alt={config.hero.imageAlt}
                   className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
 

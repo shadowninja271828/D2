@@ -17,6 +17,8 @@ export function Footer() {
             <img
               src={config.business.logoUrl}
               alt={`${config.business.name} logo`}
+              loading="lazy"
+              decoding="async"
               className="h-14 w-14 shrink-0 rounded-full border-2 border-[#E9B44C]/60 bg-white object-cover shadow-xs"
             />
             <div className="min-w-0">

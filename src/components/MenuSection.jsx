@@ -1,8 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Leaf, MessageCircle, UtensilsCrossed } from 'lucide-react'
+import { Leaf, Minus, Plus, UtensilsCrossed } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useRestaurant } from '../context/useRestaurant'
-import { buildWhatsappUrl } from '../utils/links'
 
 function DietaryDot({ isVeg }) {
   return (
@@ -10,7 +9,9 @@ function DietaryDot({ isVeg }) {
       title={isVeg ? 'Vegetarian' : 'Non-Vegetarian'}
       aria-label={isVeg ? 'Vegetarian' : 'Non-Vegetarian'}
       className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border-[1.5px] bg-[#FDFBF7] dark:bg-[#181512] ${
-        isVeg ? 'border-[#2F855A] dark:border-[#48BB78]' : 'border-[#C53030] dark:border-[#F56565]'
+        isVeg
+          ? 'border-[#2F855A] dark:border-[#48BB78]'
+          : 'border-[#C53030] dark:border-[#F56565]'
       }`}
     >
       <span
@@ -22,7 +23,7 @@ function DietaryDot({ isVeg }) {
   )
 }
 
-export function MenuSection() {
+export function MenuSection({ cart = {}, onIncrement, onDecrement }) {
   const { config } = useRestaurant()
   const [activeCategory, setActiveCategory] = useState(
     config.menuCategories[0] || 'Pizza'
@@ -54,7 +55,8 @@ export function MenuSection() {
               Crafted for Every Craving
             </h2>
             <p className="mt-1.5 max-w-lg text-sm text-[#2D3748]/75 dark:text-[#F4EFE6]/70 sm:text-base">
-              Pick a category below and tap any dish to order directly on WhatsApp.
+              Pick a category below, tap + to build your order, and checkout directly on
+              WhatsApp.
             </p>
           </div>
 
@@ -134,10 +136,7 @@ export function MenuSection() {
             className="mt-5 grid grid-cols-1 gap-4 md:mt-6 md:grid-cols-2 lg:grid-cols-3"
           >
             {filteredItems.map((item) => {
-              const itemOrderUrl = buildWhatsappUrl(
-                config.business.whatsappNumber,
-                `Hi ${config.business.name}! I'd like to order: ${item.name} (₹${item.price}).`
-              )
+              const qty = cart[item.id] || 0
 
               return (
                 <article
@@ -145,18 +144,13 @@ export function MenuSection() {
                   className="group flex flex-col justify-between rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA]/75 p-4 transition-all duration-200 hover:border-[#E9B44C]/70 hover:bg-[#F4F1EA] hover:shadow-[0_12px_28px_-16px_rgba(45,55,72,0.2)] dark:border-[#36302A] dark:bg-[#231F1B] dark:hover:border-[#E9B44C]/55 dark:hover:bg-[#29241F] sm:p-5"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2">
-                        <DietaryDot isVeg={item.isVeg} />
-                        {item.tag && (
-                          <span className="rounded-lg bg-[#E9B44C]/30 px-2 py-0.5 text-[11px] font-bold text-[#2D3748] dark:bg-[#E9B44C]/20 dark:text-[#E9B44C]">
-                            {item.tag}
-                          </span>
-                        )}
-                      </div>
-                      <span className="font-sans text-lg font-bold tabular-nums text-[#2D3748] dark:text-[#F4EFE6]">
-                        ₹{item.price}
-                      </span>
+                    <div className="flex items-center gap-2">
+                      <DietaryDot isVeg={item.isVeg} />
+                      {item.tag && (
+                        <span className="rounded-lg bg-[#E9B44C]/30 px-2 py-0.5 text-[11px] font-bold text-[#2D3748] dark:bg-[#E9B44C]/20 dark:text-[#E9B44C]">
+                          {item.tag}
+                        </span>
+                      )}
                     </div>
 
                     <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#2D3748] transition-colors group-hover:text-[#D64045] dark:text-[#F4EFE6] dark:group-hover:text-[#E9B44C]">
@@ -168,19 +162,50 @@ export function MenuSection() {
                     </p>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#E6DFD1] pt-3 dark:border-[#36302A]">
-                    <span className="text-xs font-medium text-[#2D3748]/55 dark:text-[#F4EFE6]/50">
-                      {item.category}
+                  {/* Price + Touch-Friendly 44px Cart Controls */}
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E6DFD1] pt-3.5 dark:border-[#36302A]">
+                    <span className="font-sans text-lg font-bold tabular-nums text-[#2D3748] dark:text-[#F4EFE6]">
+                      ₹{item.price}
                     </span>
-                    <a
-                      href={itemOrderUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E8DFD1] bg-[#FDFBF7] px-3.5 py-2 text-xs font-semibold text-[#D64045] transition-colors hover:border-[#D64045] hover:bg-[#D64045] hover:text-[#FDFBF7] dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#EA5E63] dark:hover:border-[#D64045] dark:hover:bg-[#D64045] dark:hover:text-[#FDFBF7]"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" />
-                      <span>Quick Order</span>
-                    </a>
+
+                    <div className="flex items-center gap-1.5">
+                      {qty > 0 ? (
+                        <div className="inline-flex items-center rounded-xl border border-[#D64045]/35 bg-[#FDFBF7] p-0.5 dark:border-[#D64045]/45 dark:bg-[#181512]">
+                          <button
+                            type="button"
+                            onClick={() => onDecrement?.(item.id)}
+                            aria-label={`Remove one ${item.name}`}
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#D64045] transition-colors hover:bg-[#D64045]/10 active:bg-[#D64045]/20 dark:text-[#EA5E63]"
+                          >
+                            <Minus className="h-4 w-4" />
+                          </button>
+                          <span
+                            aria-live="polite"
+                            className="min-w-[28px] text-center font-sans text-sm font-bold tabular-nums text-[#2D3748] dark:text-[#F4EFE6]"
+                          >
+                            {qty}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => onIncrement?.(item.id)}
+                            aria-label={`Add one more ${item.name}`}
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#D64045] text-[#FDFBF7] transition-colors hover:bg-[#c1353a]"
+                          >
+                            <Plus className="h-4 w-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onIncrement?.(item.id)}
+                          aria-label={`Add ${item.name} to order`}
+                          className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E8DFD1] bg-[#FDFBF7] px-3.5 text-xs font-bold text-[#D64045] transition-colors hover:border-[#D64045] hover:bg-[#D64045] hover:text-[#FDFBF7] dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#EA5E63] dark:hover:border-[#D64045] dark:hover:bg-[#D64045] dark:hover:text-[#FDFBF7]"
+                        >
+                          <Plus className="h-4 w-4" />
+                          <span>Add</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </article>
               )

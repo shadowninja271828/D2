@@ -12,6 +12,7 @@ function VibeCardImage({ src, alt, fallbackSrc }) {
       src={imgSrc}
       alt={alt}
       loading="lazy"
+      decoding="async"
       onError={() => {
         if (imgSrc !== fallbackSrc) setImgSrc(fallbackSrc)
       }}

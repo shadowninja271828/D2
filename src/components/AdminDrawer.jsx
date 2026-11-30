@@ -5,8 +5,10 @@ import {
   KeyRound,
   Lock,
   MessageCircle,
+  Plus,
   RotateCcw,
   Sparkles,
+  Trash2,
   Utensils,
   X,
 } from 'lucide-react'
@@ -24,6 +26,8 @@ export function AdminDrawer({ isOpen }) {
     updateWhatsappNumber,
     updateSpecialOffer,
     updateMenuItem,
+    addMenuItem,
+    removeMenuItem,
     resetToDefaults,
   } = useRestaurant()
 
@@ -34,6 +38,16 @@ export function AdminDrawer({ isOpen }) {
   const [whatsappInput, setWhatsappInput] = useState(config.business.whatsappNumber)
   const [savedNotice, setSavedNotice] = useState('')
   const [showAllMenu, setShowAllMenu] = useState(false)
+  const [showAddForm, setShowAddForm] = useState(false)
+
+  const [newDish, setNewDish] = useState({
+    name: '',
+    category: defaultConfig.menuCategories[0],
+    price: '',
+    description: '',
+    isVeg: true,
+    tag: '',
+  })
 
   // Close on Escape
   useEffect(() => {
@@ -52,7 +66,7 @@ export function AdminDrawer({ isOpen }) {
 
   const flashSaved = (label) => {
     setSavedNotice(label)
-    window.setTimeout(() => setSavedNotice(''), 2000)
+    window.setTimeout(() => setSavedNotice(''), 2200)
   }
 
   const handlePinSubmit = (e) => {
@@ -70,6 +84,27 @@ export function AdminDrawer({ isOpen }) {
     e.preventDefault()
     updateWhatsappNumber(whatsappInput)
     flashSaved('WhatsApp number updated live!')
+  }
+
+  const handleAddDish = (e) => {
+    e.preventDefault()
+    const created = addMenuItem(newDish)
+    if (!created) return
+    setNewDish({
+      name: '',
+      category: newDish.category,
+      price: '',
+      description: '',
+      isVeg: true,
+      tag: '',
+    })
+    setShowAddForm(false)
+    flashSaved(`Added "${created.name}" to ${created.category}!`)
+  }
+
+  const handleRemoveDish = (item) => {
+    removeMenuItem(item.id)
+    flashSaved(`Removed "${item.name}" from menu`)
   }
 
   const handleReset = () => {
@@ -144,7 +179,7 @@ export function AdminDrawer({ isOpen }) {
                   </h3>
                   <p className="mt-1.5 text-sm text-[#2D3748]/70 dark:text-[#F4EFE6]/70">
                     Unlock quick live editing for the WhatsApp number, Special Offer
-                    banner, and top menu items.
+                    banner, and menu dishes.
                   </p>
 
                   <form onSubmit={handlePinSubmit} className="mt-6 space-y-3">
@@ -174,7 +209,7 @@ export function AdminDrawer({ isOpen }) {
 
                     <button
                       type="submit"
-                      className="w-full rounded-xl bg-[#D64045] px-4 py-3 text-sm font-bold text-[#FDFBF7] transition-colors hover:bg-[#c1353a]"
+                      className="min-h-[44px] w-full rounded-xl bg-[#D64045] px-4 py-3 text-sm font-bold text-[#FDFBF7] transition-colors hover:bg-[#c1353a]"
                     >
                       Unlock Demo Controls
                     </button>
@@ -214,11 +249,11 @@ export function AdminDrawer({ isOpen }) {
                         value={whatsappInput}
                         onChange={(e) => setWhatsappInput(e.target.value)}
                         placeholder="918972365233"
-                        className="min-w-0 flex-1 rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm font-semibold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
+                        className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm font-semibold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
                       />
                       <button
                         type="submit"
-                        className="shrink-0 rounded-xl bg-[#D64045] px-4 py-2 text-xs font-bold text-[#FDFBF7] hover:bg-[#c1353a]"
+                        className="min-h-[44px] shrink-0 rounded-xl bg-[#D64045] px-4 py-2 text-xs font-bold text-[#FDFBF7] hover:bg-[#c1353a]"
                       >
                         Apply
                       </button>
@@ -261,14 +296,14 @@ export function AdminDrawer({ isOpen }) {
                               : 'Special Offer banner hidden'
                           )
                         }}
-                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${
                           config.specialOffer.enabled
                             ? 'bg-[#D64045]'
                             : 'bg-[#CBC4B5] dark:bg-[#49413A]'
                         }`}
                       >
                         <span
-                          className={`inline-block h-4 w-4 rounded-full bg-[#FDFBF7] shadow-xs transition-transform ${
+                          className={`inline-block h-5 w-5 rounded-full bg-[#FDFBF7] shadow-xs transition-transform ${
                             config.specialOffer.enabled
                               ? 'translate-x-6'
                               : 'translate-x-1'
@@ -288,7 +323,7 @@ export function AdminDrawer({ isOpen }) {
                           onChange={(e) =>
                             updateSpecialOffer({ badge: e.target.value })
                           }
-                          className="mt-1 w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm font-medium text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
+                          className="mt-1 min-h-[44px] w-full rounded-xl border border-[#DFD8C8] bg-[#FDFBF7] px-3 py-2 text-sm font-medium text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#3A332C] dark:bg-[#181512] dark:text-[#F4EFE6]"
                         />
                       </div>
                       <div>
@@ -307,28 +342,138 @@ export function AdminDrawer({ isOpen }) {
                     </div>
                   </section>
 
-                  {/* 3. Edit Top Menu Items */}
+                  {/* 3. Manage Menu Dishes (Add, Edit & Remove) */}
                   <section className="rounded-2xl border border-[#EAE3D5] bg-[#F4F1EA] p-4 dark:border-[#36302A] dark:bg-[#231F1B]">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <Utensils className="h-4 w-4 text-[#D64045] dark:text-[#EA5E63]" />
                         <h3 className="font-display text-base font-bold text-[#2D3748] dark:text-[#F4EFE6]">
-                          Edit Top Menu Items
+                          Manage Menu Dishes
                         </h3>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => setShowAllMenu((prev) => !prev)}
-                        className="rounded-lg bg-[#FDFBF7] px-2.5 py-1 text-[11px] font-bold text-[#2D3748]/75 hover:text-[#D64045] dark:bg-[#181512] dark:text-[#F4EFE6]/75 dark:hover:text-[#E9B44C]"
-                      >
-                        {showAllMenu
-                          ? 'Top Items Only'
-                          : `Show All (${config.menuItems.length})`}
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setShowAddForm((prev) => !prev)}
+                          className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-[#D64045] px-3 py-1.5 text-xs font-bold text-[#FDFBF7] hover:bg-[#c1353a]"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          <span>{showAddForm ? 'Cancel' : 'Add Dish'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setShowAllMenu((prev) => !prev)}
+                          className="min-h-[36px] rounded-xl bg-[#FDFBF7] px-2.5 py-1.5 text-[11px] font-bold text-[#2D3748]/75 hover:text-[#D64045] dark:bg-[#181512] dark:text-[#F4EFE6]/75 dark:hover:text-[#E9B44C]"
+                        >
+                          {showAllMenu
+                            ? 'Top Only'
+                            : `All (${config.menuItems.length})`}
+                        </button>
+                      </div>
                     </div>
                     <p className="mt-1 text-xs text-[#2D3748]/70 dark:text-[#F4EFE6]/65">
-                      Changes save automatically to localStorage and update the menu live.
+                      Add, edit, or remove dishes—updates save automatically to
+                      localStorage.
                     </p>
+
+                    {/* Add New Dish Form */}
+                    {showAddForm && (
+                      <form
+                        onSubmit={handleAddDish}
+                        className="mt-3 space-y-2.5 rounded-xl border border-[#D64045]/35 bg-[#FDFBF7] p-3.5 dark:border-[#D64045]/45 dark:bg-[#181512]"
+                      >
+                        <p className="font-display text-xs font-bold text-[#D64045] uppercase dark:text-[#E9B44C]">
+                          New Menu Dish
+                        </p>
+
+                        <div className="grid grid-cols-12 gap-2">
+                          <select
+                            aria-label="New dish category"
+                            value={newDish.category}
+                            onChange={(e) =>
+                              setNewDish((prev) => ({
+                                ...prev,
+                                category: e.target.value,
+                              }))
+                            }
+                            className="col-span-7 min-h-[44px] rounded-xl border border-[#E4DDD0] bg-[#F4F1EA]/70 px-2.5 py-2 text-xs font-semibold text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]"
+                          >
+                            {config.menuCategories.map((cat) => (
+                              <option key={cat} value={cat}>
+                                {cat}
+                              </option>
+                            ))}
+                          </select>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setNewDish((prev) => ({ ...prev, isVeg: !prev.isVeg }))
+                            }
+                            className={`col-span-5 min-h-[44px] rounded-xl text-xs font-bold ${
+                              newDish.isVeg
+                                ? 'bg-[#2F855A]/15 text-[#2F855A] dark:bg-[#48BB78]/20 dark:text-[#68D391]'
+                                : 'bg-[#C53030]/15 text-[#C53030] dark:bg-[#F56565]/20 dark:text-[#FC8181]'
+                            }`}
+                          >
+                            {newDish.isVeg ? '● Veg' : '● Non-Veg'}
+                          </button>
+                        </div>
+
+                        <div className="grid grid-cols-12 gap-2">
+                          <input
+                            type="text"
+                            required
+                            placeholder="Dish name (e.g. Cheese Corn Pizza)"
+                            value={newDish.name}
+                            onChange={(e) =>
+                              setNewDish((prev) => ({ ...prev, name: e.target.value }))
+                            }
+                            className="col-span-8 min-h-[44px] rounded-xl border border-[#E4DDD0] bg-[#F4F1EA]/70 px-3 py-2 text-xs font-semibold text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]"
+                          />
+                          <div className="relative col-span-4">
+                            <span className="pointer-events-none absolute left-2.5 top-3 text-xs font-bold text-[#2D3748]/60 dark:text-[#F4EFE6]/60">
+                              ₹
+                            </span>
+                            <input
+                              type="number"
+                              required
+                              min={1}
+                              placeholder="149"
+                              value={newDish.price}
+                              onChange={(e) =>
+                                setNewDish((prev) => ({
+                                  ...prev,
+                                  price: e.target.value,
+                                }))
+                              }
+                              className="min-h-[44px] w-full rounded-xl border border-[#E4DDD0] bg-[#F4F1EA]/70 py-2 pl-6 pr-2 text-xs font-bold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]"
+                            />
+                          </div>
+                        </div>
+
+                        <textarea
+                          rows={2}
+                          placeholder="Short appetizing description..."
+                          value={newDish.description}
+                          onChange={(e) =>
+                            setNewDish((prev) => ({
+                              ...prev,
+                              description: e.target.value,
+                            }))
+                          }
+                          className="w-full rounded-xl border border-[#E4DDD0] bg-[#F4F1EA]/70 px-3 py-2 text-xs text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]"
+                        />
+
+                        <button
+                          type="submit"
+                          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#D64045] px-4 py-2.5 text-xs font-bold text-[#FDFBF7] hover:bg-[#c1353a]"
+                        >
+                          <Plus className="h-4 w-4" />
+                          <span>Save Dish to Menu</span>
+                        </button>
+                      </form>
+                    )}
 
                     <div className="mt-3 space-y-3">
                       {editableItems.map((item) => (
@@ -340,19 +485,30 @@ export function AdminDrawer({ isOpen }) {
                             <span className="text-[11px] font-bold text-[#D64045] dark:text-[#E9B44C]">
                               {item.category}
                             </span>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                updateMenuItem(item.id, { isVeg: !item.isVeg })
-                              }
-                              className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
-                                item.isVeg
-                                  ? 'bg-[#2F855A]/15 text-[#2F855A] dark:bg-[#48BB78]/20 dark:text-[#68D391]'
-                                  : 'bg-[#C53030]/15 text-[#C53030] dark:bg-[#F56565]/20 dark:text-[#FC8181]'
-                              }`}
-                            >
-                              {item.isVeg ? '● Veg' : '● Non-Veg'}
-                            </button>
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateMenuItem(item.id, { isVeg: !item.isVeg })
+                                }
+                                className={`min-h-[32px] rounded-lg px-2.5 py-1 text-[10px] font-bold ${
+                                  item.isVeg
+                                    ? 'bg-[#2F855A]/15 text-[#2F855A] dark:bg-[#48BB78]/20 dark:text-[#68D391]'
+                                    : 'bg-[#C53030]/15 text-[#C53030] dark:bg-[#F56565]/20 dark:text-[#FC8181]'
+                                }`}
+                              >
+                                {item.isVeg ? '● Veg' : '● Non-Veg'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveDish(item)}
+                                aria-label={`Remove ${item.name}`}
+                                title={`Remove ${item.name}`}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4DDD0] text-[#D64045] transition-colors hover:border-[#D64045] hover:bg-[#D64045] hover:text-[#FDFBF7] dark:border-[#3A332C] dark:text-[#EA5E63]"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
                           </div>
 
                           <div className="mt-2 grid grid-cols-12 gap-2">
@@ -363,10 +519,10 @@ export function AdminDrawer({ isOpen }) {
                               onChange={(e) =>
                                 updateMenuItem(item.id, { name: e.target.value })
                               }
-                              className="col-span-8 rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 px-2.5 py-1.5 text-xs font-semibold text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]"
+                              className="col-span-8 min-h-[40px] rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 px-2.5 py-1.5 text-xs font-semibold text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]"
                             />
                             <div className="relative col-span-4">
-                              <span className="pointer-events-none absolute left-2.5 top-1.5 text-xs font-bold text-[#2D3748]/60 dark:text-[#F4EFE6]/60">
+                              <span className="pointer-events-none absolute left-2.5 top-2.5 text-xs font-bold text-[#2D3748]/60 dark:text-[#F4EFE6]/60">
                                 ₹
                               </span>
                               <input
@@ -379,7 +535,7 @@ export function AdminDrawer({ isOpen }) {
                                     price: Math.max(0, Number(e.target.value) || 0),
                                   })
                                 }
-                                className="w-full rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 py-1.5 pl-6 pr-2 text-xs font-bold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]"
+                                className="min-h-[40px] w-full rounded-lg border border-[#E4DDD0] bg-[#F4F1EA]/70 py-1.5 pl-6 pr-2 text-xs font-bold tabular-nums text-[#2D3748] focus:border-[#D64045] focus:outline-none dark:border-[#36302A] dark:bg-[#231F1B] dark:text-[#F4EFE6]"
                               />
                             </div>
                           </div>

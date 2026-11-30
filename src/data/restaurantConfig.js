@@ -60,7 +60,8 @@ export const restaurantConfig = {
       'Multi-cuisine comfort food—Pizza, Burger, Momo, Sandwich & Pasta.',
     floatingBadge: 'Crispy Break.',
     floatingBadgeSub: 'Freshly baked & brewed',
-    image: withBase('images/hero-cafe.jpg'),
+    image:
+      'https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&q=60&w=600',
     imageAlt:
       'Warm table at Slice N Sip cafe with cheesy pizza, crispy burger, momos, and chilled drinks',
     quickPerks: [
@@ -404,7 +405,8 @@ export const restaurantConfig = {
       title: 'Warm Glow & Cozy Corners',
       description:
         'Soft pendant lighting, rustic wood seating, and leafy corners designed for slow evenings and great photos.',
-      image: withBase('images/vibe-interiors.jpg'),
+      image:
+        'https://images.unsplash.com/photo-1767973162267-045128c9a991?auto=format&fit=crop&q=60&w=600',
     },
     {
       id: 'vibe-hangouts',
@@ -412,7 +414,8 @@ export const restaurantConfig = {
       title: 'One Table, Every Craving',
       description:
         'Cheesy pizzas, crispy burgers, steaming momos, grilled sandwiches & creamy pasta—made for sharing with your squad.',
-      image: withBase('images/vibe-hangouts.jpg'),
+      image:
+        'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=60&w=600',
     },
     {
       id: 'vibe-events',
@@ -420,7 +423,8 @@ export const restaurantConfig = {
       title: 'Birthdays & Mini Celebrations',
       description:
         'Planning a birthday surprise, college reunion, or evening get-together? Book a cozy decorated corner with custom platters.',
-      image: withBase('images/vibe-events.jpg'),
+      image:
+        'https://images.unsplash.com/photo-1728910156510-77488f19b152?auto=format&fit=crop&q=60&w=600',
     },
     {
       id: 'vibe-sips',
@@ -428,7 +432,8 @@ export const restaurantConfig = {
       title: 'Cold Coffee, Shakes & Chai',
       description:
         'From thick Belgian chocolate shakes to frothy cold coffee and kulhad chai—always a good time to sip.',
-      image: withBase('images/vibe-sips.jpg'),
+      image:
+        'https://images.unsplash.com/photo-1583192396700-1b69002b6eb4?auto=format&fit=crop&q=60&w=600',
     },
   ],
 

@@ -27,20 +27,19 @@ function mergeConfig(base, overrides) {
     ...(overrides.specialOffer || {}),
   }
 
-  let mergedMenu = base.menuItems
-  if (overrides.menuEdits && typeof overrides.menuEdits === 'object') {
-    mergedMenu = base.menuItems.map((item) =>
-      overrides.menuEdits[item.id]
-        ? { ...item, ...overrides.menuEdits[item.id] }
-        : item
-    )
-  }
+  const removedSet = new Set(Array.isArray(overrides.removedIds) ? overrides.removedIds : [])
+  const menuEdits = overrides.menuEdits && typeof overrides.menuEdits === 'object' ? overrides.menuEdits : {}
+  const addedItems = Array.isArray(overrides.addedItems) ? overrides.addedItems : []
+
+  const combinedMenu = [...base.menuItems, ...addedItems]
+    .filter((item) => !removedSet.has(item.id))
+    .map((item) => (menuEdits[item.id] ? { ...item, ...menuEdits[item.id] } : item))
 
   return {
     ...base,
     business: mergedBusiness,
     specialOffer: mergedOffer,
-    menuItems: mergedMenu,
+    menuItems: combinedMenu,
   }
 }
 
@@ -112,6 +111,46 @@ export function RestaurantProvider({ children }) {
     })
   }
 
+  const addMenuItem = ({ name, category, price, description, isVeg, tag }) => {
+    const newItem = {
+      id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      category: category || defaultConfig.menuCategories[0],
+      name: String(name || '').trim(),
+      description:
+        String(description || '').trim() || 'Freshly prepared to order at Slice N Sip.',
+      price: Math.max(1, Number(price) || 99),
+      isVeg: Boolean(isVeg),
+      featured: true,
+      tag: String(tag || '').trim() || undefined,
+    }
+    if (!newItem.name) return null
+
+    setOverrides((prev) => ({
+      ...(prev || {}),
+      addedItems: [newItem, ...((prev && prev.addedItems) || [])],
+    }))
+    return newItem
+  }
+
+  const removeMenuItem = (itemId) => {
+    setOverrides((prev) => {
+      const prevAdded = (prev && prev.addedItems) || []
+      const isCustom = prevAdded.some((item) => item.id === itemId)
+      const prevRemoved = (prev && prev.removedIds) || []
+      const nextEdits = { ...((prev && prev.menuEdits) || {}) }
+      delete nextEdits[itemId]
+
+      return {
+        ...(prev || {}),
+        addedItems: isCustom ? prevAdded.filter((item) => item.id !== itemId) : prevAdded,
+        removedIds: isCustom
+          ? prevRemoved
+          : Array.from(new Set([...prevRemoved, itemId])),
+        menuEdits: nextEdits,
+      }
+    })
+  }
+
   const resetToDefaults = () => {
     setOverrides(null)
   }
@@ -124,6 +163,8 @@ export function RestaurantProvider({ children }) {
       updateWhatsappNumber,
       updateSpecialOffer,
       updateMenuItem,
+      addMenuItem,
+      removeMenuItem,
       resetToDefaults,
     }),
     [config, overrides]
